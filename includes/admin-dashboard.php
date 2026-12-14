@@ -8,9 +8,11 @@
 
 namespace DDWCAdvancedCAPTCHA\Includes;
 
+use DDWCAdvancedCAPTCHA\Helper\Logs\DDWCAC_Logs_Helper;
 use DDWCAdvancedCAPTCHA\Templates\Admin;
 use DevDiggers\Framework\Includes\DDFW_Assets;
 use DevDiggers\Framework\Includes\DDFW_Plugin_Dashboard;
+use DevDiggers\Framework\Includes\DDFW_Search;
 use DevDiggers\Framework\Includes\DDFW_SVG;
 
 defined( 'ABSPATH' ) || exit();
@@ -94,6 +96,11 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 					'capability'              => ddwcac_get_capability(),
 					'upgrade_url'             => 'https://devdiggers.com/product/woocommerce-advanced-captcha/',
 					'screen_options_callback' => [ $this, 'ddwcac_add_screen_options' ],
+					'search'                  => [
+						'placeholder' => esc_html__( 'Search visitor IPs, firewall actions and settings', 'advanced-captcha' ),
+						'index'       => [ $this, 'ddwcac_search_index' ],
+						'callback'    => [ $this, 'ddwcac_search_find' ],
+					],
 					'menus'                   => [
 						'dashboard'     => [
 							'label'    => esc_html__( 'Dashboard', 'advanced-captcha' ),
@@ -123,6 +130,69 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 					],
 				]
 			);
+		}
+
+		/**
+		 * Firewall actions for the header search; screens and settings come from the framework.
+		 *
+		 * @return array Items.
+		 */
+		public function ddwcac_search_index() {
+			$url   = ddwcac_get_dashboard_url( [ 'menu' => 'firewall' ] );
+			$group = __( 'Actions', 'advanced-captcha' );
+
+			return [
+				[
+					'title'    => __( 'Trust an IP address', 'advanced-captcha' ),
+					'url'      => $url,
+					'group'    => $group,
+					'keywords' => __( 'allow whitelist allowlist skip captcha office staff range', 'advanced-captcha' ),
+				],
+			];
+		}
+
+		/**
+		 * Visitor IPs in the verification log matching a term: each opens the log filtered to that IP.
+		 *
+		 * @param string $term What was typed.
+		 * @return array Groups.
+		 */
+		public function ddwcac_search_find( $term ) {
+			// Only an IP fragment (digits, dots, colons, hex) can match the log's IP column.
+			if ( ! current_user_can( ddwcac_get_capability() ) || ! preg_match( '/^(?=.*[0-9:])[0-9a-f.:]+$/i', $term ) ) {
+				return [];
+			}
+
+			$statuses = ddwcac_get_status_labels();
+			$items    = [];
+
+			foreach ( ( new DDWCAC_Logs_Helper() )->ddwcac_search_ips( $term, DDFW_Search::LIMIT ) as $row ) {
+				$items[] = [
+					'title' => $row['ip'],
+					'meta'  => implode(
+						' · ',
+						[
+							/* translators: %s: number of attempts */
+							sprintf( _n( '%s attempt', '%s attempts', (int) $row['total'], 'advanced-captcha' ), number_format_i18n( $row['total'] ) ),
+							$statuses[ $row['status'] ] ?? $row['status'],
+							date_i18n( get_option( 'date_format' ), strtotime( $row['created_at'] ) ),
+						]
+					),
+					'url'   => ddwcac_get_dashboard_url(
+						[
+							'menu' => 'logs',
+							's'    => $row['ip'],
+						]
+					),
+				];
+			}
+
+			return [
+				[
+					'label' => __( 'Visitor IPs', 'advanced-captcha' ),
+					'items' => $items,
+				],
+			];
 		}
 
 		/**
