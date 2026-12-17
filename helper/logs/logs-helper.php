@@ -2,7 +2,7 @@
 /**
  * Verification log data access.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 

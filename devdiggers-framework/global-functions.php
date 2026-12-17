@@ -314,7 +314,7 @@ if ( ! function_exists( 'ddfw_pro_tag' ) ) {
 	 */
 	function ddfw_pro_tag() {
 		?>
-		<span class="ddfw-pro-tag"><span class="dashicons dashicons-lock"></span> <?php esc_html_e( 'PRO', 'advanced-captcha' ); ?></span>
+		<span class="ddfw-pro-tag"><span class="dashicons dashicons-lock"></span> <?php esc_html_e( 'PRO', 'devdiggers-captcha' ); ?></span>
 		<?php
 	}
 }
@@ -377,7 +377,7 @@ if ( ! function_exists( 'ddfw_drawer_start' ) ) {
 						<p><?php echo esc_html( $args['description'] ); ?></p>
 					<?php endif; ?>
 				</div>
-				<button type="button" class="ddfw-drawer-close" data-ddfw-drawer-close aria-label="<?php esc_attr_e( 'Close', 'advanced-captcha' ); ?>">
+				<button type="button" class="ddfw-drawer-close" data-ddfw-drawer-close aria-label="<?php esc_attr_e( 'Close', 'devdiggers-captcha' ); ?>">
 					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
 				</button>
 			</div>
@@ -420,7 +420,7 @@ if ( ! function_exists( 'ddfw_print_empty_state' ) ) {
 		$args = wp_parse_args(
 			$args,
 			[
-				'title'       => __( 'Nothing here yet', 'advanced-captcha' ),
+				'title'       => __( 'Nothing here yet', 'devdiggers-captcha' ),
 				'description' => '',
 				'icon'        => '',
 				'button_url'  => '',

@@ -3,7 +3,7 @@
  * Form builder hooks. Each is registered only when that plugin is active and switched on in the
  * Integrations screen.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 

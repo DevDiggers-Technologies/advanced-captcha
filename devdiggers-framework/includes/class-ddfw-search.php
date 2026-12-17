@@ -139,17 +139,17 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 				'live'        => (bool) static::live( $slug ),
 				'placeholder' => $settings['placeholder'] ? wp_strip_all_tags( $settings['placeholder'] ) : static::placeholder( $name ),
 				'i18n'        => [
-					'recent'     => __( 'Recent', 'advanced-captcha' ),
-					'clear'      => __( 'Clear', 'advanced-captcha' ),
-					'goTo'       => __( 'Go to', 'advanced-captcha' ),
-					'onThisPage' => __( 'On this page', 'advanced-captcha' ),
-					'searching'  => __( 'Searching…', 'advanced-captcha' ),
-					'loading'    => __( 'Loading…', 'advanced-captcha' ),
-					'failed'     => __( 'Search is not available right now. Reload the page and try again.', 'advanced-captcha' ),
+					'recent'     => __( 'Recent', 'devdiggers-captcha' ),
+					'clear'      => __( 'Clear', 'devdiggers-captcha' ),
+					'goTo'       => __( 'Go to', 'devdiggers-captcha' ),
+					'onThisPage' => __( 'On this page', 'devdiggers-captcha' ),
+					'searching'  => __( 'Searching…', 'devdiggers-captcha' ),
+					'loading'    => __( 'Loading…', 'devdiggers-captcha' ),
+					'failed'     => __( 'Search is not available right now. Reload the page and try again.', 'devdiggers-captcha' ),
 					/* translators: %s: what was typed */
-					'none'       => __( 'Nothing matches “%s”.', 'advanced-captcha' ),
+					'none'       => __( 'Nothing matches “%s”.', 'devdiggers-captcha' ),
 					/* translators: %d: number of results */
-					'count'      => __( 'Results: %d', 'advanced-captcha' ),
+					'count'      => __( 'Results: %d', 'devdiggers-captcha' ),
 				],
 			];
 
@@ -164,7 +164,7 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 		 */
 		protected static function placeholder( $name ) {
 			/* translators: %s: plugin name */
-			return $name ? sprintf( __( 'Search %s screens and settings', 'advanced-captcha' ), $name ) : __( 'Search screens and settings', 'advanced-captcha' );
+			return $name ? sprintf( __( 'Search %s screens and settings', 'devdiggers-captcha' ), $name ) : __( 'Search screens and settings', 'devdiggers-captcha' );
 		}
 
 		/**
@@ -205,7 +205,7 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 		public static function index( $slug ) {
 			$args     = static::$dashboards[ $slug ];
 			$settings = static::settings( $slug );
-			$screens  = __( 'Screens', 'advanced-captcha' );
+			$screens  = __( 'Screens', 'devdiggers-captcha' );
 			$items    = [];
 
 			foreach ( (array) ( $args['menus'] ?? [] ) as $menu => $data ) {
@@ -350,7 +350,7 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 		 */
 		protected static function tab_settings( $slug ) {
 			$items = [];
-			$group = __( 'Settings', 'advanced-captcha' );
+			$group = __( 'Settings', 'devdiggers-captcha' );
 			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Tabs read their own menu and tab from the request; set for the read, then put back.
 			$saved = $_GET;
 
@@ -402,7 +402,7 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 		 * @return array Items.
 		 */
 		public static function from_sections( $sections, $url, $group = '', $context = '' ) {
-			$group = $group ? $group : __( 'Settings', 'advanced-captcha' );
+			$group = $group ? $group : __( 'Settings', 'devdiggers-captcha' );
 			$items = [];
 
 			foreach ( (array) $sections as $section ) {
@@ -500,17 +500,17 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 
 			return [
 				'products'  => [
-					'label'      => __( 'Products', 'advanced-captcha' ),
+					'label'      => __( 'Products', 'devdiggers-captcha' ),
 					'capability' => 'edit_products',
 					'callback'   => [ __CLASS__, 'find_products' ],
 				],
 				'orders'    => [
-					'label'      => __( 'Orders', 'advanced-captcha' ),
+					'label'      => __( 'Orders', 'devdiggers-captcha' ),
 					'capability' => 'edit_shop_orders',
 					'callback'   => [ __CLASS__, 'find_orders' ],
 				],
 				'customers' => [
-					'label'      => __( 'Customers', 'advanced-captcha' ),
+					'label'      => __( 'Customers', 'devdiggers-captcha' ),
 					'capability' => 'list_users',
 					'callback'   => [ __CLASS__, 'find_customers' ],
 				],
@@ -529,7 +529,7 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 
 			foreach ( array_filter( array_map( 'wc_get_product', array_filter( $ids ) ) ) as $product ) {
 				/* translators: %s: stock quantity */
-				$stock   = $product->managing_stock() ? sprintf( __( '%s in stock', 'advanced-captcha' ), wc_stock_amount( $product->get_stock_quantity() ) ) : ( wc_get_product_stock_status_options()[ $product->get_stock_status() ] ?? '' );
+				$stock   = $product->managing_stock() ? sprintf( __( '%s in stock', 'devdiggers-captcha' ), wc_stock_amount( $product->get_stock_quantity() ) ) : ( wc_get_product_stock_status_options()[ $product->get_stock_status() ] ?? '' );
 				$items[] = [
 					'title' => wp_strip_all_tags( $product->get_formatted_name() ),
 					'url'   => get_edit_post_link( $product->get_parent_id() ? $product->get_parent_id() : $product->get_id(), 'raw' ),
@@ -571,7 +571,7 @@ if ( ! class_exists( 'DDFW_Search' ) ) {
 
 				$items[] = [
 					/* translators: 1: order number, 2: customer name */
-					'title' => trim( sprintf( __( '#%1$s %2$s', 'advanced-captcha' ), $order->get_order_number(), $order->get_formatted_billing_full_name() ) ),
+					'title' => trim( sprintf( __( '#%1$s %2$s', 'devdiggers-captcha' ), $order->get_order_number(), $order->get_formatted_billing_full_name() ) ),
 					'url'   => $order->get_edit_order_url(),
 					'meta'  => implode( ' · ', array_filter( [ wc_get_order_status_name( $order->get_status() ), wp_strip_all_tags( wc_price( $order->get_total(), [ 'currency' => $order->get_currency() ] ) ), $order->get_date_created() ? $order->get_date_created()->date_i18n( get_option( 'date_format' ) ) : '' ] ) ),
 				];

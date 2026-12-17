@@ -2,7 +2,7 @@
 /**
  * Dashboard data.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -105,9 +105,9 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Helper' ) ) {
 			$config    = $this->configuration;
 			$type      = $config['captcha_type'];
 			$providers = [
-				'google'     => __( 'Google reCAPTCHA', 'advanced-captcha' ),
-				'cloudflare' => __( 'Cloudflare Turnstile', 'advanced-captcha' ),
-				'h'          => __( 'hCaptcha', 'advanced-captcha' ),
+				'google'     => __( 'Google reCAPTCHA', 'devdiggers-captcha' ),
+				'cloudflare' => __( 'Cloudflare Turnstile', 'devdiggers-captcha' ),
+				'h'          => __( 'hCaptcha', 'devdiggers-captcha' ),
 			];
 			$tabs      = [
 				'builtin'    => 'builtin',
@@ -132,49 +132,35 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Helper' ) ) {
 			return [
 				[
 					'ok'    => 'yes' === $config['enabled'],
-					'title' => __( 'Protection switched on', 'advanced-captcha' ),
-					'desc'  => __( 'Advanced CAPTCHA is enabled in General settings.', 'advanced-captcha' ),
+					'title' => __( 'Protection switched on', 'devdiggers-captcha' ),
+					'desc'  => __( 'DevDiggers CAPTCHA is enabled in General settings.', 'devdiggers-captcha' ),
 					'url'   => $tab_url( 'general' ),
 				],
 				[
 					'ok'    => ddwcac_is_provider_ready( $type, $config ),
 					/* translators: %s: provider name. */
-					'title' => 'builtin' === $type ? __( 'Built-in CAPTCHA active', 'advanced-captcha' ) : sprintf( __( '%s keys saved', 'advanced-captcha' ), $providers[ $type ] ?? $type ),
-					'desc'  => 'builtin' === $type ? __( 'Self-hosted, so it needs no keys. Switch to a hosted provider any time.', 'advanced-captcha' ) : __( 'Both the site key and secret are required before any widget shows.', 'advanced-captcha' ),
+					'title' => 'builtin' === $type ? __( 'Built-in CAPTCHA active', 'devdiggers-captcha' ) : sprintf( __( '%s keys saved', 'devdiggers-captcha' ), $providers[ $type ] ?? $type ),
+					'desc'  => 'builtin' === $type ? __( 'Self-hosted, so it needs no keys. Switch to a hosted provider any time.', 'devdiggers-captcha' ) : __( 'Both the site key and secret are required before any widget shows.', 'devdiggers-captcha' ),
 					'url'   => $tab_url( $tabs[ $type ] ?? 'general' ),
 				],
 				[
 					'ok'    => $forms > 0,
 					/* translators: %d: number of protected forms. */
-					'title' => sprintf( _n( '%d form protected', '%d forms protected', $forms, 'advanced-captcha' ), $forms ),
-					'desc'  => __( 'Login, registration and store forms bots target.', 'advanced-captcha' ),
+					'title' => sprintf( _n( '%d form protected', '%d forms protected', $forms, 'devdiggers-captcha' ), $forms ),
+					'desc'  => __( 'Login, registration and store forms bots target.', 'devdiggers-captcha' ),
 					'url'   => $tab_url( 'forms' ),
 				],
 				[
 					'ok'    => ! empty( $checkout ),
-					'title' => __( 'Checkout protected', 'advanced-captcha' ),
-					'desc'  => __( 'Blocks card-testing bots on classic and block checkout.', 'advanced-captcha' ),
+					'title' => __( 'Checkout protected', 'devdiggers-captcha' ),
+					'desc'  => __( 'Blocks card-testing bots on classic and block checkout.', 'devdiggers-captcha' ),
 					'url'   => $tab_url( 'forms' ),
 				],
 				[
 					'ok'    => 'yes' === $config['honeypot_enabled'],
-					'title' => __( 'Invisible honeypot on', 'advanced-captcha' ),
-					'desc'  => __( 'Catches form-filling bots before the CAPTCHA runs.', 'advanced-captcha' ),
+					'title' => __( 'Invisible honeypot on', 'devdiggers-captcha' ),
+					'desc'  => __( 'Catches form-filling bots before the CAPTCHA runs.', 'devdiggers-captcha' ),
 					'url'   => $tab_url( 'defense' ),
-				],
-				[
-					'ok'    => false,
-					'pro'   => true,
-					'title' => __( 'Card-testing shield', 'advanced-captcha' ),
-					'desc'  => __( 'Repeated failed payments lock the IP and email out of checkout.', 'advanced-captcha' ),
-					'url'   => $tab_url( 'fraud' ),
-				],
-				[
-					'ok'    => false,
-					'pro'   => true,
-					'title' => __( 'Brute-force lockout', 'advanced-captcha' ),
-					'desc'  => __( 'Repeat offenders are locked out instead of retrying forever.', 'advanced-captcha' ),
-					'url'   => $tab_url( 'lockout' ),
 				],
 			];
 		}

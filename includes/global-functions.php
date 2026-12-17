@@ -2,7 +2,7 @@
 /**
  * Global Functions
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -23,7 +23,7 @@ if ( ! function_exists( 'ddwcac_get_option_defaults' ) ) {
 			'enabled'                            => 'yes',
 			'captcha_type'                       => 'builtin',
 			'language'                           => 'auto',
-			'error_message'                      => esc_html__( 'Please complete the CAPTCHA to verify that you are not a robot.', 'advanced-captcha' ),
+			'error_message'                      => esc_html__( 'Please complete the CAPTCHA to verify that you are not a robot.', 'devdiggers-captcha' ),
 			'excluded_user_roles'                => [],
 			'whitelisted_ips'                    => '',
 
@@ -45,10 +45,11 @@ if ( ! function_exists( 'ddwcac_get_option_defaults' ) ) {
 			// Advanced.
 			'fail_open'                          => 'yes',
 			'logging_enabled'                    => 'yes',
+			'log_retention'                      => 30,
 
 			// Built-in CAPTCHA.
 			'builtin_mode'                       => 'math',
-			'builtin_label'                      => esc_html__( 'Prove you are human', 'advanced-captcha' ),
+			'builtin_label'                      => esc_html__( 'Prove you are human', 'devdiggers-captcha' ),
 
 			// Google reCAPTCHA.
 			'google_captcha_version'             => 'v2_checkbox',
@@ -242,7 +243,7 @@ if ( ! function_exists( 'ddwcac_get_captcha_field' ) ) {
 					'<span class="ddwcac-recaptcha-notice">%s</span>',
 					wp_kses(
 						/* translators: 1: privacy policy link, 2: terms link. */
-						sprintf( __( 'This site is protected by reCAPTCHA and the Google %1$s and %2$s apply.', 'advanced-captcha' ), '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">' . __( 'Privacy Policy', 'advanced-captcha' ) . '</a>', '<a href="https://policies.google.com/terms" target="_blank" rel="noopener">' . __( 'Terms of Service', 'advanced-captcha' ) . '</a>' ),
+						sprintf( __( 'This site is protected by reCAPTCHA and the Google %1$s and %2$s apply.', 'devdiggers-captcha' ), '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">' . __( 'Privacy Policy', 'devdiggers-captcha' ) . '</a>', '<a href="https://policies.google.com/terms" target="_blank" rel="noopener">' . __( 'Terms of Service', 'devdiggers-captcha' ) . '</a>' ),
 						[
 							'a' => [
 								'href'   => true,
@@ -296,7 +297,7 @@ if ( ! function_exists( 'ddwcac_get_honeypot_field' ) ) {
 
 		$time = time();
 
-		return '<span class="ddwcac-hp" aria-hidden="true" style="display:none"><label for="ddwcac-hp-' . esc_attr( $time ) . '">' . esc_html__( 'Leave this field empty', 'advanced-captcha' ) . '</label><input type="text" id="ddwcac-hp-' . esc_attr( $time ) . '" name="ddwcac_hp" value="" tabindex="-1" autocomplete="off" /></span><input type="hidden" name="ddwcac_ts" value="' . esc_attr( $time . '.' . ddwcac_sign( (string) $time ) ) . '" />';
+		return '<span class="ddwcac-hp" aria-hidden="true" style="display:none"><label for="ddwcac-hp-' . esc_attr( $time ) . '">' . esc_html__( 'Leave this field empty', 'devdiggers-captcha' ) . '</label><input type="text" id="ddwcac-hp-' . esc_attr( $time ) . '" name="ddwcac_hp" value="" tabindex="-1" autocomplete="off" /></span><input type="hidden" name="ddwcac_ts" value="' . esc_attr( $time . '.' . ddwcac_sign( (string) $time ) ) . '" />';
 	}
 }
 
@@ -362,7 +363,7 @@ if ( ! function_exists( 'ddwcac_get_builtin_image' ) ) {
 		$chars  = preg_split( '//u', $question, -1, PREG_SPLIT_NO_EMPTY );
 		$width  = max( 120, count( $chars ) * 18 + 20 );
 		$colors = [ '#1e3a8a', '#0f766e', '#7c2d12', '#581c87', '#1f2937' ];
-		$svg    = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' . $width . ' 44" width="' . $width . '" height="44" role="img" aria-label="' . esc_attr__( 'CAPTCHA challenge', 'advanced-captcha' ) . '">';
+		$svg    = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' . $width . ' 44" width="' . $width . '" height="44" role="img" aria-label="' . esc_attr__( 'CAPTCHA challenge', 'devdiggers-captcha' ) . '">';
 
 		for ( $i = 0; $i < 6; $i++ ) {
 			$svg .= '<line x1="' . wp_rand( 0, $width ) . '" y1="' . wp_rand( 0, 44 ) . '" x2="' . wp_rand( 0, $width ) . '" y2="' . wp_rand( 0, 44 ) . '" stroke="' . $colors[ wp_rand( 0, 4 ) ] . '" stroke-width="1" />';
@@ -406,8 +407,8 @@ if ( ! function_exists( 'ddwcac_get_builtin_field' ) ) {
 			<label class="ddwcac-builtin-label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $ddwcac_configuration['builtin_label'] ); ?></label>
 			<span class="ddwcac-builtin-row">
 				<span class="ddwcac-builtin-image"><?php echo ddwcac_get_builtin_image( $challenge['question'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above. ?></span>
-				<button type="button" class="ddwcac-builtin-refresh" title="<?php esc_attr_e( 'New challenge', 'advanced-captcha' ); ?>" aria-label="<?php esc_attr_e( 'New challenge', 'advanced-captcha' ); ?>"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-				<input type="text" id="<?php echo esc_attr( $id ); ?>" class="ddwcac-builtin-answer" name="ddwcac_builtin_answer" value="" autocomplete="off" spellcheck="false" maxlength="6" inputmode="<?php echo esc_attr( $numeric ? 'numeric' : 'text' ); ?>" placeholder="<?php echo $numeric ? esc_attr__( 'Answer', 'advanced-captcha' ) : esc_attr__( 'Type the characters', 'advanced-captcha' ); ?>" required />
+				<button type="button" class="ddwcac-builtin-refresh" title="<?php esc_attr_e( 'New challenge', 'devdiggers-captcha' ); ?>" aria-label="<?php esc_attr_e( 'New challenge', 'devdiggers-captcha' ); ?>"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+				<input type="text" id="<?php echo esc_attr( $id ); ?>" class="ddwcac-builtin-answer" name="ddwcac_builtin_answer" value="" autocomplete="off" spellcheck="false" maxlength="6" inputmode="<?php echo esc_attr( $numeric ? 'numeric' : 'text' ); ?>" placeholder="<?php echo $numeric ? esc_attr__( 'Answer', 'devdiggers-captcha' ) : esc_attr__( 'Type the characters', 'devdiggers-captcha' ); ?>" required />
 			</span>
 			<input type="hidden" class="ddwcac-builtin-token" name="ddwcac_builtin_token" value="<?php echo esc_attr( $challenge['token'] ); ?>" />
 		</div>
@@ -640,24 +641,24 @@ if ( ! function_exists( 'ddwcac_get_form_labels' ) ) {
 	 */
 	function ddwcac_get_form_labels() {
 		$labels = [
-			'login'              => esc_html__( 'Login', 'advanced-captcha' ),
-			'registration'       => esc_html__( 'Registration', 'advanced-captcha' ),
-			'lost_password'      => esc_html__( 'Lost Password', 'advanced-captcha' ),
-			'comment'            => esc_html__( 'Comment', 'advanced-captcha' ),
-			'review'             => esc_html__( 'Product Review', 'advanced-captcha' ),
-			'checkout'           => esc_html__( 'Checkout', 'advanced-captcha' ),
-			'pay_for_order'      => esc_html__( 'Pay for Order', 'advanced-captcha' ),
-			'add_payment_method' => esc_html__( 'Add Payment Method', 'advanced-captcha' ),
-			'account_details'    => esc_html__( 'Account Details', 'advanced-captcha' ),
-			'address'            => esc_html__( 'Address', 'advanced-captcha' ),
-			'contact_form_7'     => esc_html__( 'Contact Form 7', 'advanced-captcha' ),
+			'login'              => esc_html__( 'Login', 'devdiggers-captcha' ),
+			'registration'       => esc_html__( 'Registration', 'devdiggers-captcha' ),
+			'lost_password'      => esc_html__( 'Lost Password', 'devdiggers-captcha' ),
+			'comment'            => esc_html__( 'Comment', 'devdiggers-captcha' ),
+			'review'             => esc_html__( 'Product Review', 'devdiggers-captcha' ),
+			'checkout'           => esc_html__( 'Checkout', 'devdiggers-captcha' ),
+			'pay_for_order'      => esc_html__( 'Pay for Order', 'devdiggers-captcha' ),
+			'add_payment_method' => esc_html__( 'Add Payment Method', 'devdiggers-captcha' ),
+			'account_details'    => esc_html__( 'Account Details', 'devdiggers-captcha' ),
+			'address'            => esc_html__( 'Address', 'devdiggers-captcha' ),
+			'contact_form_7'     => esc_html__( 'Contact Form 7', 'devdiggers-captcha' ),
 		];
 
 		foreach ( ddwcac_get_integrations() as $key => $integration ) {
 			$labels[ $key ] = $integration[0];
 		}
 
-		$labels['other'] = esc_html__( 'Other', 'advanced-captcha' );
+		$labels['other'] = esc_html__( 'Other', 'devdiggers-captcha' );
 
 		/**
 		 * Filter the form labels used in logs and the dashboard.
@@ -676,9 +677,9 @@ if ( ! function_exists( 'ddwcac_get_status_labels' ) ) {
 	 */
 	function ddwcac_get_status_labels() {
 		return [
-			'passed' => esc_html__( 'Passed', 'advanced-captcha' ),
-			'failed' => esc_html__( 'Failed', 'advanced-captcha' ),
-			'error'  => esc_html__( 'Provider Error', 'advanced-captcha' ),
+			'passed' => esc_html__( 'Passed', 'devdiggers-captcha' ),
+			'failed' => esc_html__( 'Failed', 'devdiggers-captcha' ),
+			'error'  => esc_html__( 'Provider Error', 'devdiggers-captcha' ),
 		];
 	}
 }
@@ -691,20 +692,20 @@ if ( ! function_exists( 'ddwcac_get_reason_labels' ) ) {
 	 */
 	function ddwcac_get_reason_labels() {
 		return [
-			''                        => esc_html__( 'Verified', 'advanced-captcha' ),
-			'missing-input-response'  => esc_html__( 'CAPTCHA not completed', 'advanced-captcha' ),
-			'invalid-input-response'  => esc_html__( 'Invalid or expired token', 'advanced-captcha' ),
-			'timeout-or-duplicate'    => esc_html__( 'Token expired or reused', 'advanced-captcha' ),
-			'missing-input-secret'    => esc_html__( 'Secret key missing', 'advanced-captcha' ),
-			'invalid-input-secret'    => esc_html__( 'Secret key invalid', 'advanced-captcha' ),
-			'sitekey-secret-mismatch' => esc_html__( 'Site key and secret do not match', 'advanced-captcha' ),
-			'low-score'               => esc_html__( 'reCAPTCHA v3 score too low', 'advanced-captcha' ),
-			'provider-unreachable'    => esc_html__( 'Provider unreachable', 'advanced-captcha' ),
-			'builtin-wrong'           => esc_html__( 'Wrong answer', 'advanced-captcha' ),
-			'builtin-expired'         => esc_html__( 'Challenge expired', 'advanced-captcha' ),
-			'builtin-reused'          => esc_html__( 'Challenge reused', 'advanced-captcha' ),
-			'honeypot'                => esc_html__( 'Honeypot filled', 'advanced-captcha' ),
-			'too-fast'                => esc_html__( 'Submitted too fast', 'advanced-captcha' ),
+			''                        => esc_html__( 'Verified', 'devdiggers-captcha' ),
+			'missing-input-response'  => esc_html__( 'CAPTCHA not completed', 'devdiggers-captcha' ),
+			'invalid-input-response'  => esc_html__( 'Invalid or expired token', 'devdiggers-captcha' ),
+			'timeout-or-duplicate'    => esc_html__( 'Token expired or reused', 'devdiggers-captcha' ),
+			'missing-input-secret'    => esc_html__( 'Secret key missing', 'devdiggers-captcha' ),
+			'invalid-input-secret'    => esc_html__( 'Secret key invalid', 'devdiggers-captcha' ),
+			'sitekey-secret-mismatch' => esc_html__( 'Site key and secret do not match', 'devdiggers-captcha' ),
+			'low-score'               => esc_html__( 'reCAPTCHA v3 score too low', 'devdiggers-captcha' ),
+			'provider-unreachable'    => esc_html__( 'Provider unreachable', 'devdiggers-captcha' ),
+			'builtin-wrong'           => esc_html__( 'Wrong answer', 'devdiggers-captcha' ),
+			'builtin-expired'         => esc_html__( 'Challenge expired', 'devdiggers-captcha' ),
+			'builtin-reused'          => esc_html__( 'Challenge reused', 'devdiggers-captcha' ),
+			'honeypot'                => esc_html__( 'Honeypot filled', 'devdiggers-captcha' ),
+			'too-fast'                => esc_html__( 'Submitted too fast', 'devdiggers-captcha' ),
 		];
 	}
 }
@@ -730,7 +731,7 @@ if ( ! function_exists( 'ddwcac_get_capability' ) ) {
 	 */
 	function ddwcac_get_capability() {
 		/**
-		 * Filter the capability needed to manage Advanced CAPTCHA.
+		 * Filter the capability needed to manage DevDiggers CAPTCHA.
 		 *
 		 * @since 1.0.0
 		 *

@@ -7,14 +7,14 @@
  * Author URI: https://devdiggers.com/
  * Version: 1.3.2
  * DDFW Build: free
- * Text Domain: advanced-captcha
+ * Text Domain: devdiggers-captcha
  * License: GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
  * Requires at least: 5.0
  * Requires PHP: 7.0
  * Tested up to: 6.x.x
  * Stable tag: 1.3.2
- * Text Domain: advanced-captcha
+ * Text Domain: devdiggers-captcha
  * Framework Domain Path - /i18n
  *
  * @author  DevDiggers
@@ -151,4 +151,4 @@ if ( ! empty( $ddfw_topup_dir ) ) {
 	require_once $ddfw_topup_dir . 'global-functions.php';
 }
 
-load_textdomain( 'advanced-captcha', dirname( __FILE__ ) . '/i18n/advanced-captcha-' . apply_filters( 'plugin_locale', determine_locale(), 'advanced-captcha' ) . '.mo' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress hook.
+load_textdomain( 'devdiggers-captcha', dirname( __FILE__ ) . '/i18n/devdiggers-captcha-' . apply_filters( 'plugin_locale', determine_locale(), 'devdiggers-captcha' ) . '.mo' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress hook.

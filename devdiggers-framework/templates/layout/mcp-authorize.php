@@ -32,7 +32,7 @@ foreach ( $hub->get_abilities() as $slug => $abilities ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="robots" content="noindex, nofollow" />
-	<title><?php esc_html_e( 'Connect an AI app', 'advanced-captcha' ); ?></title>
+	<title><?php esc_html_e( 'Connect an AI app', 'devdiggers-captcha' ); ?></title>
 	<style>
 		* { box-sizing: border-box; }
 		body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #f6f7f9; color: #111827; font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -57,12 +57,12 @@ foreach ( $hub->get_abilities() as $slug => $abilities ) {
 </head>
 <body>
 	<form class="card" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-		<p class="site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> &middot; <?php esc_html_e( 'DevDiggers MCP', 'advanced-captcha' ); ?></p>
+		<p class="site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> &middot; <?php esc_html_e( 'DevDiggers MCP', 'devdiggers-captcha' ); ?></p>
 
 		<h1>
 			<?php
 			/* translators: %s: name the AI app gave itself. */
-			echo esc_html( sprintf( __( '"%s" wants to connect to your store', 'advanced-captcha' ), $client['name'] ) );
+			echo esc_html( sprintf( __( '"%s" wants to connect to your store', 'devdiggers-captcha' ), $client['name'] ) );
 			?>
 		</h1>
 		<p class="muted">
@@ -70,9 +70,9 @@ foreach ( $hub->get_abilities() as $slug => $abilities ) {
 			echo wp_kses(
 				sprintf(
 					/* translators: 1: user name, 2: log out link. */
-					__( 'It will act as %1$s. Not you? %2$s', 'advanced-captcha' ),
+					__( 'It will act as %1$s. Not you? %2$s', 'devdiggers-captcha' ),
 					'<strong>' . esc_html( $user->display_name ) . '</strong>',
-					'<a href="' . esc_url( wp_logout_url( $back_url ) ) . '">' . esc_html__( 'Switch account', 'advanced-captcha' ) . '</a>'
+					'<a href="' . esc_url( wp_logout_url( $back_url ) ) . '">' . esc_html__( 'Switch account', 'devdiggers-captcha' ) . '</a>'
 				),
 				[
 					'strong' => [],
@@ -88,13 +88,13 @@ foreach ( $hub->get_abilities() as $slug => $abilities ) {
 				echo esc_html(
 					$plugin_list
 						/* translators: %s: plugin names. */
-						? sprintf( __( 'Use the AI tools of %s, with your permissions', 'advanced-captcha' ), implode( ', ', $plugin_list ) )
-						: __( 'Use the DevDiggers AI tools you turn on, with your permissions', 'advanced-captcha' )
+						? sprintf( __( 'Use the AI tools of %s, with your permissions', 'devdiggers-captcha' ), implode( ', ', $plugin_list ) )
+						: __( 'Use the DevDiggers AI tools you turn on, with your permissions', 'devdiggers-captcha' )
 				);
 				?>
 			</li>
-			<li><?php esc_html_e( 'Change data only with tools you allowed to make changes', 'advanced-captcha' ); ?></li>
-			<li><?php esc_html_e( 'Nothing else on your site: no password, no other API', 'advanced-captcha' ); ?></li>
+			<li><?php esc_html_e( 'Change data only with tools you allowed to make changes', 'devdiggers-captcha' ); ?></li>
+			<li><?php esc_html_e( 'Nothing else on your site: no password, no other API', 'devdiggers-captcha' ); ?></li>
 		</ul>
 
 		<p class="muted">
@@ -102,7 +102,7 @@ foreach ( $hub->get_abilities() as $slug => $abilities ) {
 			echo wp_kses(
 				sprintf(
 					/* translators: %s: where the person goes back to, such as claude.ai. */
-					__( 'After you allow it, you go back to %s. Revoke it any time under DevDiggers Plugins > AI & MCP.', 'advanced-captcha' ),
+					__( 'After you allow it, you go back to %s. Revoke it any time under DevDiggers Plugins > AI & MCP.', 'devdiggers-captcha' ),
 					'<strong>' . esc_html( $destination[0] ) . '</strong>'
 				),
 				[ 'strong' => [] ]
@@ -111,7 +111,7 @@ foreach ( $hub->get_abilities() as $slug => $abilities ) {
 		</p>
 
 		<?php if ( ! $destination[1] ) : ?>
-			<p class="warn"><?php esc_html_e( 'This is not an address of a known AI app. Allow it only if you started this connection yourself, just now.', 'advanced-captcha' ); ?></p>
+			<p class="warn"><?php esc_html_e( 'This is not an address of a known AI app. Allow it only if you started this connection yourself, just now.', 'devdiggers-captcha' ); ?></p>
 		<?php endif; ?>
 
 		<?php foreach ( $params as $key => $value ) : ?>
@@ -121,8 +121,8 @@ foreach ( $hub->get_abilities() as $slug => $abilities ) {
 		<?php wp_nonce_field( DDFW_MCP_OAuth::ACTION . $params['client_id'] ); ?>
 
 		<div class="actions">
-			<button type="submit" class="deny" name="allow" value=""><?php esc_html_e( 'Cancel', 'advanced-captcha' ); ?></button>
-			<button type="submit" class="allow" name="allow" value="1"><?php esc_html_e( 'Allow', 'advanced-captcha' ); ?></button>
+			<button type="submit" class="deny" name="allow" value=""><?php esc_html_e( 'Cancel', 'devdiggers-captcha' ); ?></button>
+			<button type="submit" class="allow" name="allow" value="1"><?php esc_html_e( 'Allow', 'devdiggers-captcha' ); ?></button>
 		</div>
 	</form>
 </body>

@@ -2,7 +2,7 @@
 /**
  * Activation handler.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -24,9 +24,9 @@ if ( ! class_exists( 'DDWCAC_Install' ) ) {
 
 			// A fresh install goes through the setup wizard; a store that was already configured never does.
 			if ( false === get_option( '_ddwcac_enabled', false ) ) {
-				set_transient( 'ddfw_activation_redirect_advanced-captcha', true, 30 );
+				set_transient( 'ddfw_activation_redirect_devdiggers-captcha', true, 30 );
 			} else {
-				update_option( 'ddfw_setup_wizard_completed_advanced-captcha', true );
+				update_option( 'ddfw_setup_wizard_completed_devdiggers-captcha', true );
 			}
 
 			self::ddwcac_create_tables();

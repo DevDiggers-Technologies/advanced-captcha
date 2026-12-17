@@ -8,7 +8,7 @@
  *
  *   php bin/test-free-boundary.php
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  */
 
 $root   = dirname( __DIR__ ) . '/';
@@ -114,7 +114,6 @@ $banned = [
 	'ddwcac_weekly_report',
 	'admin_post_ddwcac_export_settings',
 	'admin_post_ddwcac_import_settings',
-	"['log_retention']",
 	// Pro-only integrations.
 	'gform_',
 	'elementor_pro/forms',
@@ -141,7 +140,7 @@ foreach ( $php as $relative => $contents ) {
 
 // 4. Only the Free settings are registered, so a crafted options.php post cannot save a Pro option.
 $admin = ddwcac_read( $root . 'includes/admin/admin-functions.php' );
-foreach ( [ "'smart_mode'", "'country_mode'", "'countries'", "'card_testing_enabled'", "'disposable_enabled'", "'lockout_enabled'", "'blocked_ips'", "'alert_lockouts'", "'weekly_report'", "'log_retention'", "'google_v3_fallback'", "'google_v2_site_key'", "'woocommerce_affiliates_forms'", "'multipos_forms'" ] as $key ) {
+foreach ( [ "'smart_mode'", "'country_mode'", "'countries'", "'card_testing_enabled'", "'disposable_enabled'", "'lockout_enabled'", "'blocked_ips'", "'alert_lockouts'", "'weekly_report'", "'google_v3_fallback'", "'google_v2_site_key'", "'woocommerce_affiliates_forms'", "'multipos_forms'" ] as $key ) {
 	if ( false !== strpos( $admin, $key ) ) {
 		$errors[] = "Pro setting {$key} is registered or sanitized in admin-functions.php.";
 	}

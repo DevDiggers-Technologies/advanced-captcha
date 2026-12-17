@@ -11,8 +11,9 @@ module.exports = function( grunt ) {
 					domainPath: '/i18n',
 					exclude: [ '\.git/*', 'bin/*', 'node_modules/*', 'tests/*', 'devdiggers-framework/*' ],
 					mainFile: 'functions.php',
-					potFilename: 'advanced-captcha.pot',
+					potFilename: 'devdiggers-captcha.pot',
 					potHeaders: {
+						'report-msgid-bugs-to': 'https://wordpress.org/support/plugin/devdiggers-captcha/',
 						poedit: true,
 						'x-poedit-keywordslist': true
 					},
@@ -24,7 +25,7 @@ module.exports = function( grunt ) {
 
 		checktextdomain: {
 			options:{
-				text_domain: 'advanced-captcha',
+				text_domain: 'devdiggers-captcha',
 				keywords: [
 					'__:1,2d',
 					'_e:1,2d',

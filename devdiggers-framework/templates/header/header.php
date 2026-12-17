@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 		?>
 
 		<!-- Mobile hamburger toggle button (visible below 1023px) -->
-		<button type="button" class="ddfw-mobile-header-toggle" aria-label="<?php esc_attr_e( 'Open navigation menu', 'advanced-captcha' ); ?>">
+		<button type="button" class="ddfw-mobile-header-toggle" aria-label="<?php esc_attr_e( 'Open navigation menu', 'devdiggers-captcha' ); ?>">
 			<span class="dashicons dashicons-menu"></span>
 		</button>
 
@@ -45,7 +45,7 @@ defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 				} else {
 					if ( $show_menus === $count ) {
 						?>
-						<li class="ddfw-header-tab"><a href="#"><?php esc_html_e( 'More', 'advanced-captcha' ); ?><span class="dashicons dashicons-arrow-down-alt2"></span></a>
+						<li class="ddfw-header-tab"><a href="#"><?php esc_html_e( 'More', 'devdiggers-captcha' ); ?><span class="dashicons dashicons-arrow-down-alt2"></span></a>
 						<ul class="ddfw-header-dropdown">
 							<li class="ddfw-header-tab <?php echo esc_attr( $current_menu === $slug ? 'ddfw-header-tab-active' : '' ); ?>"><a href="<?php echo esc_url( admin_url( "admin.php?page={$page}&menu={$slug}" ) ); ?>"><?php echo esc_html( $menu[ 'label' ] ); ?></a></li>
 						<?php
@@ -69,7 +69,7 @@ defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 			<?php
 			if ( DDFW_Search::enabled( $page ) ) {
 				?>
-				<button type="button" class="ddfw-search-open" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /" aria-label="<?php esc_attr_e( 'Search', 'advanced-captcha' ); ?>"><span class="ddfw-search-open-label" aria-hidden="true"><?php esc_html_e( 'Search', 'advanced-captcha' ); ?></span><kbd class="ddfw-search-open-key" aria-hidden="true">Ctrl K</kbd></button>
+				<button type="button" class="ddfw-search-open" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /" aria-label="<?php esc_attr_e( 'Search', 'devdiggers-captcha' ); ?>"><span class="ddfw-search-open-label" aria-hidden="true"><?php esc_html_e( 'Search', 'devdiggers-captcha' ); ?></span><kbd class="ddfw-search-open-key" aria-hidden="true">Ctrl K</kbd></button>
 				<?php
 			}
 
@@ -83,8 +83,8 @@ defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 						[ 'size' => 15 ]
 					);
 					?>
-					<span class="ddfw-upgrade-to-pro-label"><?php esc_html_e( 'Upgrade to Pro', 'advanced-captcha' ); ?></span>
-					<span class="ddfw-upgrade-to-pro-short" aria-hidden="true"><?php echo esc_html_x( 'Pro', 'short upgrade button on phones', 'advanced-captcha' ); ?></span>
+					<span class="ddfw-upgrade-to-pro-label"><?php esc_html_e( 'Upgrade to Pro', 'devdiggers-captcha' ); ?></span>
+					<span class="ddfw-upgrade-to-pro-short" aria-hidden="true"><?php echo esc_html_x( 'Pro', 'short upgrade button on phones', 'devdiggers-captcha' ); ?></span>
 				</a>
 				<?php
 			}
@@ -102,7 +102,7 @@ defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 		<div class="ddfw-mobile-header-plugin-name">
 			<?php echo wp_kses( $this->args[ 'plugin_name' ], array_merge( wp_kses_allowed_html( 'post' ), ddfw_kses_allowed_svg_tags() ) ); ?>
 		</div>
-		<button type="button" class="ddfw-mobile-header-close" aria-label="<?php esc_attr_e( 'Close navigation menu', 'advanced-captcha' ); ?>">
+		<button type="button" class="ddfw-mobile-header-close" aria-label="<?php esc_attr_e( 'Close navigation menu', 'devdiggers-captcha' ); ?>">
 			<span class="dashicons dashicons-no-alt"></span>
 		</button>
 	</div>

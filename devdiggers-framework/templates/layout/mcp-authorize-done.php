@@ -22,7 +22,7 @@ $scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="robots" content="noindex, nofollow" />
-	<title><?php echo $allowed ? esc_html__( 'Connected', 'advanced-captcha' ) : esc_html__( 'Connection cancelled', 'advanced-captcha' ); ?></title>
+	<title><?php echo $allowed ? esc_html__( 'Connected', 'devdiggers-captcha' ) : esc_html__( 'Connection cancelled', 'devdiggers-captcha' ); ?></title>
 	<style>
 		* { box-sizing: border-box; }
 		body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #f6f7f9; color: #111827; font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -38,21 +38,21 @@ $scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
 </head>
 <body>
 	<div class="card">
-		<p class="site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> &middot; <?php esc_html_e( 'DevDiggers MCP', 'advanced-captcha' ); ?></p>
-		<h1><?php echo $allowed ? esc_html__( 'Connected. You can close this tab.', 'advanced-captcha' ) : esc_html__( 'Connection cancelled', 'advanced-captcha' ); ?></h1>
+		<p class="site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?> &middot; <?php esc_html_e( 'DevDiggers MCP', 'devdiggers-captcha' ); ?></p>
+		<h1><?php echo $allowed ? esc_html__( 'Connected. You can close this tab.', 'devdiggers-captcha' ) : esc_html__( 'Connection cancelled', 'devdiggers-captcha' ); ?></h1>
 		<p class="muted">
 			<?php
 			echo wp_kses(
 				sprintf(
 					/* translators: %s: where the person goes back to, such as the claude app on this computer. */
-					__( 'Your answer was sent to %s. If it did not open, use the button below.', 'advanced-captcha' ),
+					__( 'Your answer was sent to %s. If it did not open, use the button below.', 'devdiggers-captcha' ),
 					'<strong>' . esc_html( $destination[0] ) . '</strong>'
 				),
 				[ 'strong' => [] ]
 			);
 			?>
 		</p>
-		<a class="open" href="<?php echo esc_url( $url, [ $scheme ] ); ?>"><?php esc_html_e( 'Open the app', 'advanced-captcha' ); ?></a>
+		<a class="open" href="<?php echo esc_url( $url, [ $scheme ] ); ?>"><?php esc_html_e( 'Open the app', 'devdiggers-captcha' ); ?></a>
 	</div>
 	<script>window.location.href = <?php echo wp_json_encode( esc_url_raw( $url, [ $scheme ] ) ); ?>;</script>
 </body>

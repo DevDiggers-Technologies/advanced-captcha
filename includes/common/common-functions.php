@@ -2,7 +2,7 @@
 /**
  * Callbacks for the common hooks.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -17,11 +17,6 @@ if ( ! class_exists( 'DDWCAC_Common_Functions' ) ) {
 	 * Common functions class
 	 */
 	class DDWCAC_Common_Functions {
-		/**
-		 * Days the verification log is kept.
-		 */
-		const LOG_RETENTION_DAYS = 30;
-
 		/**
 		 * Configuration Variable
 		 *
@@ -44,7 +39,7 @@ if ( ! class_exists( 'DDWCAC_Common_Functions' ) ) {
 		 * @return void
 		 */
 		public function ddwcac_purge_logs() {
-			( new DDWCAC_Logs_Helper() )->ddwcac_purge_old_logs( self::LOG_RETENTION_DAYS );
+			( new DDWCAC_Logs_Helper() )->ddwcac_purge_old_logs( $this->ddwcac_configuration['log_retention'] );
 		}
 
 		/**

@@ -2,7 +2,7 @@
 /**
  * Setup wizard.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -47,39 +47,39 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 				'dashboard_page' => DDWCAC_DASHBOARD_PAGE,
 				'redirect_url'   => admin_url( 'admin.php?page=' . DDWCAC_DASHBOARD_PAGE ),
 				'brand'          => [
-					'name'        => __( 'Advanced CAPTCHA', 'advanced-captcha' ),
-					'description' => __( 'A few quick answers and every login, signup and checkout on your store is protected.', 'advanced-captcha' ),
+					'name'        => __( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ),
+					'description' => __( 'A few quick answers and every login, signup and checkout on your store is protected.', 'devdiggers-captcha' ),
 				],
 				'steps'          => [
 					'welcome'    => [
-						'label'         => __( 'Welcome', 'advanced-captcha' ),
+						'label'         => __( 'Welcome', 'devdiggers-captcha' ),
 						'view_callback' => [ $this, 'welcome' ],
 					],
 					'general'    => [
-						'label'         => __( 'Provider', 'advanced-captcha' ),
-						'title'         => __( 'Choose your CAPTCHA', 'advanced-captcha' ),
-						'description'   => __( 'The Built-in CAPTCHA works right now with no account. Pick a hosted provider if you already have keys.', 'advanced-captcha' ),
+						'label'         => __( 'Provider', 'devdiggers-captcha' ),
+						'title'         => __( 'Choose your CAPTCHA', 'devdiggers-captcha' ),
+						'description'   => __( 'The Built-in CAPTCHA works right now with no account. Pick a hosted provider if you already have keys.', 'devdiggers-captcha' ),
 						'view_callback' => [ $this, 'general' ],
 						'save_callback' => [ $this, 'save_general' ],
 					],
 					'forms'      => [
-						'label'         => __( 'Forms', 'advanced-captcha' ),
-						'title'         => __( 'Where should bots be stopped?', 'advanced-captcha' ),
-						'description'   => __( 'The forms bots attack most are switched on already. Fine-tune everything later on the Integrations screen.', 'advanced-captcha' ),
+						'label'         => __( 'Forms', 'devdiggers-captcha' ),
+						'title'         => __( 'Where should bots be stopped?', 'devdiggers-captcha' ),
+						'description'   => __( 'The forms bots attack most are switched on already. Fine-tune everything later on the Integrations screen.', 'devdiggers-captcha' ),
 						'view_callback' => [ $this, 'forms' ],
 						'save_callback' => [ $this, 'save_forms' ],
 					],
 					'protection' => [
-						'label'         => __( 'Protection', 'advanced-captcha' ),
-						'title'         => __( 'Extra layers', 'advanced-captcha' ),
-						'description'   => __( 'An invisible check that works alongside the CAPTCHA, plus the layers Pro adds.', 'advanced-captcha' ),
+						'label'         => __( 'Protection', 'devdiggers-captcha' ),
+						'title'         => __( 'Extra layers', 'devdiggers-captcha' ),
+						'description'   => __( 'An invisible check that works alongside the CAPTCHA, plus the layers Pro adds.', 'devdiggers-captcha' ),
 						'view_callback' => [ $this, 'protection' ],
 						'save_callback' => [ $this, 'save_protection' ],
 					],
 					'ready'      => [
-						'label'             => __( 'Ready!', 'advanced-captcha' ),
-						'ready_title'       => __( 'Your store is protected.', 'advanced-captcha' ),
-						'ready_description' => __( 'Open your login page in a private window to see the CAPTCHA. Every bot stopped will show up on the dashboard.', 'advanced-captcha' ),
+						'label'             => __( 'Ready!', 'devdiggers-captcha' ),
+						'ready_title'       => __( 'Your store is protected.', 'devdiggers-captcha' ),
+						'ready_description' => __( 'Open your login page in a private window to see the CAPTCHA. Every bot stopped will show up on the dashboard.', 'devdiggers-captcha' ),
 					],
 				],
 			];
@@ -96,8 +96,8 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 				<div class="ddfw-success-icon-wrap">
 					<?php echo wp_kses( ddwcac_get_brand_mark( 100 ), ddfw_kses_allowed_svg_tags() ); ?>
 				</div>
-				<h2 class="ddfw-setup-wizard-ready-title"><?php esc_html_e( 'Welcome to Advanced CAPTCHA!', 'advanced-captcha' ); ?></h2>
-				<p class="ddfw-setup-wizard-ready-desc"><?php esc_html_e( 'Stop fake accounts, login attacks and spam. In three short steps you will choose a CAPTCHA, pick the forms to protect and switch on the invisible honeypot.', 'advanced-captcha' ); ?></p>
+				<h2 class="ddfw-setup-wizard-ready-title"><?php esc_html_e( 'Welcome to DevDiggers CAPTCHA!', 'devdiggers-captcha' ); ?></h2>
+				<p class="ddfw-setup-wizard-ready-desc"><?php esc_html_e( 'Stop fake accounts, login attacks and spam. In three short steps you will choose a CAPTCHA, pick the forms to protect and switch on the invisible honeypot.', 'devdiggers-captcha' ); ?></p>
 			</div>
 			<?php
 		}
@@ -131,22 +131,22 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 					'type'        => 'select',
 					'id'          => 'ddwcac-wizard-provider',
 					'name'        => '_ddwcac_captcha_type',
-					'label'       => __( 'CAPTCHA provider', 'advanced-captcha' ),
-					'description' => __( 'You can switch at any time without touching your forms.', 'advanced-captcha' ),
+					'label'       => __( 'CAPTCHA provider', 'devdiggers-captcha' ),
+					'description' => __( 'You can switch at any time without touching your forms.', 'devdiggers-captcha' ),
 					'options'     => [
-						'builtin'    => __( 'Built-in CAPTCHA (no keys needed)', 'advanced-captcha' ),
-						'cloudflare' => __( 'Cloudflare Turnstile', 'advanced-captcha' ),
-						'google'     => __( 'Google reCAPTCHA v2 Checkbox', 'advanced-captcha' ),
-						'h'          => __( 'hCaptcha', 'advanced-captcha' ),
+						'builtin'    => __( 'Built-in CAPTCHA (no keys needed)', 'devdiggers-captcha' ),
+						'cloudflare' => __( 'Cloudflare Turnstile', 'devdiggers-captcha' ),
+						'google'     => __( 'Google reCAPTCHA v2 Checkbox', 'devdiggers-captcha' ),
+						'h'          => __( 'hCaptcha', 'devdiggers-captcha' ),
 					],
 					'value'       => $this->config['captcha_type'],
 				],
 			];
 
 			$labels = [
-				'cloudflare' => __( 'Cloudflare', 'advanced-captcha' ),
-				'google'     => __( 'Google', 'advanced-captcha' ),
-				'h'          => __( 'hCaptcha', 'advanced-captcha' ),
+				'cloudflare' => __( 'Cloudflare', 'devdiggers-captcha' ),
+				'google'     => __( 'Google', 'devdiggers-captcha' ),
+				'h'          => __( 'hCaptcha', 'devdiggers-captcha' ),
 			];
 
 			foreach ( $labels as $type => $label ) {
@@ -154,8 +154,8 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 					'type'        => 'text',
 					'name'        => "_ddwcac_{$type}_site_key",
 					/* translators: %s: provider name. */
-					'label'       => sprintf( __( '%s site key', 'advanced-captcha' ), $label ),
-					'description' => __( 'The public key from the provider dashboard.', 'advanced-captcha' ),
+					'label'       => sprintf( __( '%s site key', 'devdiggers-captcha' ), $label ),
+					'description' => __( 'The public key from the provider dashboard.', 'devdiggers-captcha' ),
 					'value'       => $this->config[ "{$type}_site_key" ],
 					'input_class' => [ "ddwcac-wizard-keys-{$type}" ],
 				];
@@ -163,8 +163,8 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 					'type'        => 'password',
 					'name'        => "_ddwcac_{$type}_site_secret",
 					/* translators: %s: provider name. */
-					'label'       => sprintf( __( '%s secret key', 'advanced-captcha' ), $label ),
-					'description' => __( 'The private key; it never leaves your server.', 'advanced-captcha' ),
+					'label'       => sprintf( __( '%s secret key', 'devdiggers-captcha' ), $label ),
+					'description' => __( 'The private key; it never leaves your server.', 'devdiggers-captcha' ),
 					'value'       => $this->config[ "{$type}_site_secret" ],
 					'input_class' => [ "ddwcac-wizard-keys-{$type}" ],
 				];
@@ -194,7 +194,7 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 			}
 
 			if ( 'builtin' !== $type && ( ! get_option( "_ddwcac_{$type}_site_key" ) || ! get_option( "_ddwcac_{$type}_site_secret" ) ) ) {
-				return new \WP_Error( 'missing_captcha_keys', __( 'Enter both keys for the selected provider, or choose the Built-in CAPTCHA.', 'advanced-captcha' ) );
+				return new \WP_Error( 'missing_captcha_keys', __( 'Enter both keys for the selected provider, or choose the Built-in CAPTCHA.', 'devdiggers-captcha' ) );
 			}
 
 			if ( 'google' === $type ) {
@@ -216,17 +216,17 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 			$woo    = $this->config['woocommerce_forms'];
 			$wp     = $this->config['wordpress_forms'];
 			$fields = [
-				[ '_ddwcac_wizard_login', __( 'Login', 'advanced-captcha' ), __( 'wp-login.php and My Account, the main brute-force target.', 'advanced-captcha' ), in_array( 'login', $wp, true ) || in_array( 'login', $woo, true ) ],
-				[ '_ddwcac_wizard_registration', __( 'Registration', 'advanced-captcha' ), __( 'Stops fake and spam customer accounts.', 'advanced-captcha' ), in_array( 'registration', $woo, true ) || in_array( 'registration', $wp, true ) ],
-				[ '_ddwcac_wizard_lost_password', __( 'Lost password', 'advanced-captcha' ), __( 'Prevents reset-email flooding.', 'advanced-captcha' ), in_array( 'lost_password', $woo, true ) || in_array( 'lost_password', $wp, true ) ],
-				[ '_ddwcac_wizard_checkout', __( 'Guest checkout', 'advanced-captcha' ), __( 'Blocks card-testing bots on classic and block checkout.', 'advanced-captcha' ), (bool) array_intersect( [ 'guest_checkout', 'users_checkout' ], $woo ) ],
-				[ '_ddwcac_wizard_reviews', __( 'Comments & reviews', 'advanced-captcha' ), __( 'Keeps spam out of product reviews and blog comments.', 'advanced-captcha' ), in_array( 'review_product', $woo, true ) || in_array( 'post_comment', $wp, true ) ],
+				[ '_ddwcac_wizard_login', __( 'Login', 'devdiggers-captcha' ), __( 'wp-login.php and My Account, the main brute-force target.', 'devdiggers-captcha' ), in_array( 'login', $wp, true ) || in_array( 'login', $woo, true ) ],
+				[ '_ddwcac_wizard_registration', __( 'Registration', 'devdiggers-captcha' ), __( 'Stops fake and spam customer accounts.', 'devdiggers-captcha' ), in_array( 'registration', $woo, true ) || in_array( 'registration', $wp, true ) ],
+				[ '_ddwcac_wizard_lost_password', __( 'Lost password', 'devdiggers-captcha' ), __( 'Prevents reset-email flooding.', 'devdiggers-captcha' ), in_array( 'lost_password', $woo, true ) || in_array( 'lost_password', $wp, true ) ],
+				[ '_ddwcac_wizard_checkout', __( 'Guest checkout', 'devdiggers-captcha' ), __( 'Blocks card-testing bots on classic and block checkout.', 'devdiggers-captcha' ), (bool) array_intersect( [ 'guest_checkout', 'users_checkout' ], $woo ) ],
+				[ '_ddwcac_wizard_reviews', __( 'Comments & reviews', 'devdiggers-captcha' ), __( 'Keeps spam out of product reviews and blog comments.', 'devdiggers-captcha' ), in_array( 'review_product', $woo, true ) || in_array( 'post_comment', $wp, true ) ],
 			];
 
 			$active = array_filter( array_keys( ddwcac_get_integrations() ), 'ddwcac_is_integration_active' );
 			if ( $active ) {
 				$names    = array_map( fn( $key ) => ddwcac_get_integrations()[ $key ][0], $active );
-				$fields[] = [ '_ddwcac_wizard_builders', __( 'Your form plugins', 'advanced-captcha' ), implode( ', ', $names ), (bool) array_intersect( $active, $this->config['integrations'] ) ];
+				$fields[] = [ '_ddwcac_wizard_builders', __( 'Your form plugins', 'devdiggers-captcha' ), implode( ', ', $names ), (bool) array_intersect( $active, $this->config['integrations'] ) ];
 			}
 
 			$this->fields( $this->checkboxes( $fields ) );
@@ -274,31 +274,9 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 
 			$fields = $this->checkboxes(
 				[
-					[ '_ddwcac_honeypot_enabled', __( 'Invisible honeypot', 'advanced-captcha' ), __( 'Rejects bots that fill hidden fields or submit within seconds.', 'advanced-captcha' ), 'yes' === $c['honeypot_enabled'] ],
+					[ '_ddwcac_honeypot_enabled', __( 'Invisible honeypot', 'devdiggers-captcha' ), __( 'Rejects bots that fill hidden fields or submit within seconds.', 'devdiggers-captcha' ), 'yes' === $c['honeypot_enabled'] ],
 				]
 			);
-
-			// Pro layers, shown so the store owner knows they exist. Disabled and renamed, so they save nothing.
-			foreach (
-				[
-					'lockout'      => [ __( 'Brute-force lockout', 'advanced-captcha' ), __( 'Locks an IP for an hour after 5 failures in 15 minutes.', 'advanced-captcha' ) ],
-					'card-testing' => [ __( 'Card-testing shield', 'advanced-captcha' ), __( 'Locks out checkout after 3 failed payments in an hour from one IP or email.', 'advanced-captcha' ) ],
-					'disposable'   => [ __( 'Disposable email guard', 'advanced-captcha' ), __( 'Refuses throwaway inboxes on registration, checkout and comments.', 'advanced-captcha' ) ],
-					'smart-mode'   => [ __( 'Smart mode', 'advanced-captcha' ), __( 'Only show the CAPTCHA to visitors who already failed something.', 'advanced-captcha' ) ],
-				] as $id => $row
-			) {
-				$fields[] = ddfw_locked_field(
-					[
-						'type'           => 'checkbox',
-						'id'             => 'wizard-' . $id,
-						'label'          => $row[0],
-						'checkbox_label' => __( 'Turn on', 'advanced-captcha' ),
-						'description'    => $row[1],
-						'value'          => '',
-					],
-					'ddwcac'
-				);
-			}
 
 			$this->fields( $fields );
 		}
@@ -329,7 +307,7 @@ if ( ! class_exists( 'DDWCAC_Setup_Wizard' ) ) {
 					'type'           => 'checkbox',
 					'name'           => $row[0],
 					'label'          => $row[1],
-					'checkbox_label' => __( 'Turn on', 'advanced-captcha' ),
+					'checkbox_label' => __( 'Turn on', 'devdiggers-captcha' ),
 					'description'    => $row[2],
 					'value'          => $row[3] ? 'yes' : '',
 				],

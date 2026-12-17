@@ -2,7 +2,7 @@
 /**
  * Admin dashboard.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -60,24 +60,24 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 		public function ddwcac_add_dashboard_menu() {
 			ob_start();
 			echo wp_kses( ddwcac_get_brand_mark(), ddfw_kses_allowed_svg_tags() );
-			esc_html_e( 'Advanced CAPTCHA', 'advanced-captcha' );
+			esc_html_e( 'DevDiggers CAPTCHA', 'devdiggers-captcha' );
 			$plugin_name = ob_get_clean();
 
 			$settings = new Admin\Configuration\DDWCAC_Configuration_Template( $this->ddwcac_configuration );
 			$tabs     = [];
 			foreach (
 				[
-					'general'       => [ __( 'General', 'advanced-captcha' ), 'general' ],
-					'forms'         => [ __( 'Placement', 'advanced-captcha' ), 'ddwcac-forms' ],
-					'defense'       => [ __( 'Bot Defense', 'advanced-captcha' ), 'ddwcac-shield' ],
-					'fraud'         => [ __( 'Fraud Shield', 'advanced-captcha' ), 'ddwcac-card' ],
-					'lockout'       => [ __( 'Lockout & IPs', 'advanced-captcha' ), 'ddwcac-lock' ],
-					'notifications' => [ __( 'Notifications', 'advanced-captcha' ), 'ddwcac-bell' ],
-					'builtin'       => [ __( 'Built-in CAPTCHA', 'advanced-captcha' ), 'ddwcac-puzzle' ],
-					'google'        => [ __( 'Google reCAPTCHA', 'advanced-captcha' ), 'ddwcac-recaptcha' ],
-					'cloudflare'    => [ __( 'Cloudflare Turnstile', 'advanced-captcha' ), 'ddwcac-cloudflare' ],
-					'hcaptcha'      => [ __( 'hCaptcha', 'advanced-captcha' ), 'ddwcac-hcaptcha' ],
-					'advanced'      => [ __( 'Advanced', 'advanced-captcha' ), 'ddwcac-sliders' ],
+					'general'       => [ __( 'General', 'devdiggers-captcha' ), 'general' ],
+					'forms'         => [ __( 'Placement', 'devdiggers-captcha' ), 'ddwcac-forms' ],
+					'defense'       => [ __( 'Bot Defense', 'devdiggers-captcha' ), 'ddwcac-shield' ],
+					'fraud'         => [ __( 'Fraud Shield', 'devdiggers-captcha' ), 'ddwcac-card' ],
+					'lockout'       => [ __( 'Lockout & IPs', 'devdiggers-captcha' ), 'ddwcac-lock' ],
+					'notifications' => [ __( 'Notifications', 'devdiggers-captcha' ), 'ddwcac-bell' ],
+					'builtin'       => [ __( 'Built-in CAPTCHA', 'devdiggers-captcha' ), 'ddwcac-puzzle' ],
+					'google'        => [ __( 'Google reCAPTCHA', 'devdiggers-captcha' ), 'ddwcac-recaptcha' ],
+					'cloudflare'    => [ __( 'Cloudflare Turnstile', 'devdiggers-captcha' ), 'ddwcac-cloudflare' ],
+					'hcaptcha'      => [ __( 'hCaptcha', 'devdiggers-captcha' ), 'ddwcac-hcaptcha' ],
+					'advanced'      => [ __( 'Advanced', 'devdiggers-captcha' ), 'ddwcac-sliders' ],
 				] as $tab => $meta
 			) {
 				$tabs[ $tab ] = [
@@ -89,41 +89,41 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 
 			$this->dashboard = new DDFW_Plugin_Dashboard(
 				[
-					'page_title'              => esc_html__( 'Advanced CAPTCHA', 'advanced-captcha' ),
-					'menu_title'              => esc_html__( 'Advanced CAPTCHA', 'advanced-captcha' ),
+					'page_title'              => esc_html__( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ),
+					'menu_title'              => esc_html__( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ),
 					'plugin_name'             => $plugin_name,
 					'slug'                    => DDWCAC_DASHBOARD_PAGE,
 					'capability'              => ddwcac_get_capability(),
 					'upgrade_url'             => 'https://devdiggers.com/product/woocommerce-advanced-captcha/',
 					'screen_options_callback' => [ $this, 'ddwcac_add_screen_options' ],
 					'search'                  => [
-						'placeholder' => esc_html__( 'Search visitor IPs, firewall actions and settings', 'advanced-captcha' ),
+						'placeholder' => esc_html__( 'Search visitor IPs, firewall actions and settings', 'devdiggers-captcha' ),
 						'index'       => [ $this, 'ddwcac_search_index' ],
 						'callback'    => [ $this, 'ddwcac_search_find' ],
 					],
 					'menus'                   => [
 						'dashboard'     => [
-							'label'    => esc_html__( 'Dashboard', 'advanced-captcha' ),
+							'label'    => esc_html__( 'Dashboard', 'devdiggers-captcha' ),
 							'layout'   => 'full-width',
 							'callback' => [ $this, 'ddwcac_get_dashboard_template' ],
 						],
 						'integrations'  => [
-							'label'    => esc_html__( 'Integrations', 'advanced-captcha' ),
+							'label'    => esc_html__( 'Integrations', 'devdiggers-captcha' ),
 							'layout'   => 'full-width',
 							'callback' => [ $this, 'ddwcac_get_integrations_template' ],
 						],
 						'firewall'      => [
-							'label'    => esc_html__( 'Firewall', 'advanced-captcha' ),
+							'label'    => esc_html__( 'Firewall', 'devdiggers-captcha' ),
 							'layout'   => 'full-width',
 							'callback' => [ $this, 'ddwcac_get_firewall_template' ],
 						],
 						'logs'          => [
-							'label'    => esc_html__( 'Logs', 'advanced-captcha' ),
+							'label'    => esc_html__( 'Logs', 'devdiggers-captcha' ),
 							'layout'   => 'full-width',
 							'callback' => [ $this, 'ddwcac_get_logs_template' ],
 						],
 						'configuration' => [
-							'label'  => esc_html__( 'Configuration', 'advanced-captcha' ),
+							'label'  => esc_html__( 'Configuration', 'devdiggers-captcha' ),
 							'layout' => 'sidebar',
 							'tabs'   => $tabs,
 						],
@@ -139,14 +139,14 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 		 */
 		public function ddwcac_search_index() {
 			$url   = ddwcac_get_dashboard_url( [ 'menu' => 'firewall' ] );
-			$group = __( 'Actions', 'advanced-captcha' );
+			$group = __( 'Actions', 'devdiggers-captcha' );
 
 			return [
 				[
-					'title'    => __( 'Trust an IP address', 'advanced-captcha' ),
+					'title'    => __( 'Trust an IP address', 'devdiggers-captcha' ),
 					'url'      => $url,
 					'group'    => $group,
-					'keywords' => __( 'allow whitelist allowlist skip captcha office staff range', 'advanced-captcha' ),
+					'keywords' => __( 'allow whitelist allowlist skip captcha office staff range', 'devdiggers-captcha' ),
 				],
 			];
 		}
@@ -173,7 +173,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 						' · ',
 						[
 							/* translators: %s: number of attempts */
-							sprintf( _n( '%s attempt', '%s attempts', (int) $row['total'], 'advanced-captcha' ), number_format_i18n( $row['total'] ) ),
+							sprintf( _n( '%s attempt', '%s attempts', (int) $row['total'], 'devdiggers-captcha' ), number_format_i18n( $row['total'] ) ),
 							$statuses[ $row['status'] ] ?? $row['status'],
 							date_i18n( get_option( 'date_format' ), strtotime( $row['created_at'] ) ),
 						]
@@ -189,7 +189,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 
 			return [
 				[
-					'label' => __( 'Visitor IPs', 'advanced-captcha' ),
+					'label' => __( 'Visitor IPs', 'devdiggers-captcha' ),
 					'items' => $items,
 				],
 			];
@@ -213,7 +213,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 			add_screen_option(
 				'per_page',
 				[
-					'label'   => esc_html__( 'Logs Per Page', 'advanced-captcha' ),
+					'label'   => esc_html__( 'Logs Per Page', 'devdiggers-captcha' ),
 					'default' => 20,
 					'option'  => 'ddwcac_logs_per_page',
 				]
@@ -289,9 +289,9 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 					'nonce'            => wp_create_nonce( 'ddwcac_test_captcha' ),
 					'integrationNonce' => wp_create_nonce( 'ddwcac_save_integration' ),
 					'i18n'             => [
-						'saveFailed'   => esc_html__( 'Could not save. Reload the page and try again.', 'advanced-captcha' ),
-						'confirmClear' => esc_html__( 'Delete every log entry? This cannot be undone.', 'advanced-captcha' ),
-						'testing'      => esc_html__( 'Checking with the provider...', 'advanced-captcha' ),
+						'saveFailed'   => esc_html__( 'Could not save. Reload the page and try again.', 'devdiggers-captcha' ),
+						'confirmClear' => esc_html__( 'Delete every log entry? This cannot be undone.', 'devdiggers-captcha' ),
+						'testing'      => esc_html__( 'Checking with the provider...', 'devdiggers-captcha' ),
 					],
 				]
 			);
@@ -350,13 +350,20 @@ if ( ! class_exists( 'DDWCAC_Admin_Dashboard' ) ) {
 		 */
 		public function ddwcac_set_admin_footer_text( $footer_text ) {
 			if ( ! $this->dashboard->is_a_plugin_page() ) {
-				return $footer_text;
+				return wp_kses_post( $footer_text );
 			}
 
-			$review_link = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/advanced-captcha/reviews/#new-post' ) . '" target="_blank" title="' . esc_attr__( 'Review', 'advanced-captcha' ) . '" aria-label="' . esc_attr__( 'Review', 'advanced-captcha' ) . '"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 32" height="10"><path d="M16 26.534L6.111 32 8 20.422l-8-8.2 11.056-1.688L16 0l4.944 10.534L32 12.223l-8 8.2L25.889 32zm40 0L46.111 32 48 20.422l-8-8.2 11.056-1.688L56 0l4.944 10.534L72 12.223l-8 8.2L65.889 32zm40 0L86.111 32 88 20.422l-8-8.2 11.056-1.688L96 0l4.944 10.534L112 12.223l-8 8.2L105.889 32zm40 0L126.111 32 128 20.422l-8-8.2 11.056-1.688L136 0l4.944 10.534L152 12.223l-8 8.2L145.889 32zm40 0L166.111 32 168 20.422l-8-8.2 11.056-1.688L176 0l4.944 10.534L192 12.223l-8 8.2L185.889 32z" fill="#F5A623" fill-rule="evenodd"/></svg></a>';
+			$review_link = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/devdiggers-captcha/reviews/#new-post' ) . '" target="_blank" title="' . esc_attr__( 'Review', 'devdiggers-captcha' ) . '" aria-label="' . esc_attr__( 'Review', 'devdiggers-captcha' ) . '"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 32" height="10"><path d="M16 26.534L6.111 32 8 20.422l-8-8.2 11.056-1.688L16 0l4.944 10.534L32 12.223l-8 8.2L25.889 32zm40 0L46.111 32 48 20.422l-8-8.2 11.056-1.688L56 0l4.944 10.534L72 12.223l-8 8.2L65.889 32zm40 0L86.111 32 88 20.422l-8-8.2 11.056-1.688L96 0l4.944 10.534L112 12.223l-8 8.2L105.889 32zm40 0L126.111 32 128 20.422l-8-8.2 11.056-1.688L136 0l4.944 10.534L152 12.223l-8 8.2L145.889 32zm40 0L166.111 32 168 20.422l-8-8.2 11.056-1.688L176 0l4.944 10.534L192 12.223l-8 8.2L185.889 32z" fill="#F5A623" fill-rule="evenodd"/></svg></a>';
 
-			/* translators: %s: star rating link. */
-			return sprintf( esc_html__( 'If Advanced CAPTCHA keeps the bots out for you, please leave us a %s rating. It really helps.', 'advanced-captcha' ), $review_link );
+			return wp_kses(
+				/* translators: %s: star rating link. */
+				sprintf( esc_html__( 'If DevDiggers CAPTCHA keeps the bots out for you, please leave us a %s rating. It really helps.', 'devdiggers-captcha' ), $review_link ),
+				[
+					'a'    => [ 'href' => true, 'target' => true, 'title' => true, 'aria-label' => true ],
+					'svg'  => [ 'xmlns' => true, 'viewbox' => true, 'height' => true ],
+					'path' => [ 'd' => true, 'fill' => true, 'fill-rule' => true ],
+				]
+			);
 		}
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * This file handles all admin end action callbacks.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -31,7 +31,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 			'firewall'     => [ 'whitelisted_ips' ],
 			'defense'      => [ 'honeypot_enabled', 'honeypot_min_time' ],
 			'lockout'      => [ 'ip_header' ],
-			'advanced'     => [ 'fail_open', 'logging_enabled' ],
+			'advanced'     => [ 'fail_open', 'logging_enabled', 'log_retention' ],
 			'builtin'      => [ 'builtin_mode', 'builtin_label' ],
 			'google'       => [ 'google_captcha_version', 'google_domain', 'google_captcha_size', 'google_captcha_theme', 'google_disable_submit', 'google_v3_score', 'google_hide_badge', 'google_site_key', 'google_site_secret' ],
 			'cloudflare'   => [ 'cloudflare_captcha_theme', 'cloudflare_captcha_size', 'cloudflare_disable_submit', 'cloudflare_site_key', 'cloudflare_site_secret' ],
@@ -62,6 +62,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 		 */
 		const NUMBERS = [
 			'honeypot_min_time' => [ 0, 30 ],
+			'log_retention'     => [ 1, 365 ],
 		];
 
 		/**
@@ -119,10 +120,12 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 				return;
 			}
 
-			$content  = '<p>' . esc_html__( 'When you submit a form protected by Advanced CAPTCHA (for example login, registration, comments, contact forms or checkout), we record the form, the result of the check, your IP address, your browser user agent and the page address to detect spam and abuse. These records are deleted automatically after 30 days.', 'advanced-captcha' ) . '</p>';
-			$content .= '<p>' . esc_html__( 'If this site uses Cloudflare Turnstile, Google reCAPTCHA or hCaptcha, the provider\'s script loads on pages with a protected form, and your IP address and the challenge response are sent to that provider to confirm you are human. Their own privacy policy applies.', 'advanced-captcha' ) . '</p>';
+			$content  = '<p>' . esc_html__( 'When you submit a form protected by DevDiggers CAPTCHA (for example login, registration, comments, contact forms or checkout), we record the form, the result of the check, your IP address, your browser user agent and the page address to detect spam and abuse.', 'devdiggers-captcha' ) . ' ';
+			/* translators: %s: number of days log records are kept. */
+			$content .= esc_html( sprintf( _n( 'These records are deleted automatically after %s day.', 'These records are deleted automatically after %s days.', absint( $this->ddwcac_configuration['log_retention'] ), 'devdiggers-captcha' ), number_format_i18n( absint( $this->ddwcac_configuration['log_retention'] ) ) ) ) . '</p>';
+			$content .= '<p>' . esc_html__( 'If this site uses Cloudflare Turnstile, Google reCAPTCHA or hCaptcha, the provider\'s script loads on pages with a protected form, and your IP address and the challenge response are sent to that provider to confirm you are human. Their own privacy policy applies.', 'devdiggers-captcha' ) . '</p>';
 
-			wp_add_privacy_policy_content( esc_html__( 'Advanced CAPTCHA', 'advanced-captcha' ), wp_kses_post( $content ) );
+			wp_add_privacy_policy_content( esc_html__( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ), wp_kses_post( $content ) );
 		}
 
 		/**
@@ -218,7 +221,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 		 */
 		public function ddwcac_save_integration() {
 			if ( ! current_user_can( ddwcac_get_capability() ) ) {
-				wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to change integrations.', 'advanced-captcha' ) ], 403 );
+				wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to change integrations.', 'devdiggers-captcha' ) ], 403 );
 			}
 
 			check_ajax_referer( 'ddwcac_save_integration', 'nonce' );
@@ -230,7 +233,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 			$card    = $helper->ddwcac_save_card( $key, $enabled, $forms );
 
 			if ( ! $card ) {
-				wp_send_json_error( [ 'message' => esc_html__( 'Unknown integration.', 'advanced-captcha' ) ], 400 );
+				wp_send_json_error( [ 'message' => esc_html__( 'Unknown integration.', 'devdiggers-captcha' ) ], 400 );
 			}
 
 			wp_send_json_success(
@@ -251,24 +254,24 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 		 */
 		public function ddwcac_test_captcha() {
 			if ( ! current_user_can( ddwcac_get_capability() ) ) {
-				wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to do this.', 'advanced-captcha' ) ], 403 );
+				wp_send_json_error( [ 'message' => esc_html__( 'You are not allowed to do this.', 'devdiggers-captcha' ) ], 403 );
 			}
 
 			check_ajax_referer( 'ddwcac_test_captcha', 'nonce' );
 
 			$type = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : '';
 			if ( ! isset( DDWCAC_Verification_Helper::PROVIDERS[ $type ] ) ) {
-				wp_send_json_error( [ 'message' => esc_html__( 'Unknown provider.', 'advanced-captcha' ) ] );
+				wp_send_json_error( [ 'message' => esc_html__( 'Unknown provider.', 'devdiggers-captcha' ) ] );
 			}
 
 			$config                 = $this->ddwcac_configuration;
 			$config['captcha_type'] = $type;
 			$result                 = ( new DDWCAC_Verification_Helper( $config ) )->ddwcac_test( $type, wp_unslash( $_POST ) );
-			$success                = 'builtin' === $type ? esc_html__( 'Correct answer. The built-in CAPTCHA is working on this server.', 'advanced-captcha' ) : esc_html__( 'Keys work. The provider confirmed this challenge, so your forms are ready.', 'advanced-captcha' );
+			$success                = 'builtin' === $type ? esc_html__( 'Correct answer. The built-in CAPTCHA is working on this server.', 'devdiggers-captcha' ) : esc_html__( 'Keys work. The provider confirmed this challenge, so your forms are ready.', 'devdiggers-captcha' );
 			$message                = 'passed' === $result['status']
 				? $success
 				/* translators: %s: reason the check failed. */
-				: sprintf( esc_html__( 'Verification failed: %s.', 'advanced-captcha' ), esc_html( ddwcac_get_reason( $result['reason'] ) ) );
+				: sprintf( esc_html__( 'Verification failed: %s.', 'devdiggers-captcha' ), esc_html( ddwcac_get_reason( $result['reason'] ) ) );
 
 			wp_send_json(
 				[
@@ -288,7 +291,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 				return;
 			}
 
-			\WPCF7_TagGenerator::get_instance()->add( 'ddwcac-captcha', esc_html__( 'Advanced CAPTCHA', 'advanced-captcha' ), [ $this, 'ddwcac_tag_generator_button' ], [ 'version' => '2' ] );
+			\WPCF7_TagGenerator::get_instance()->add( 'ddwcac-captcha', esc_html__( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ), [ $this, 'ddwcac_tag_generator_button' ], [ 'version' => '2' ] );
 		}
 
 		/**
@@ -301,13 +304,13 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 		public function ddwcac_tag_generator_button( $contact_form, $args = [] ) {
 			?>
 			<header class="description-box">
-				<h3><?php esc_html_e( 'Advanced CAPTCHA', 'advanced-captcha' ); ?></h3>
-				<p><?php esc_html_e( 'Insert the CAPTCHA selected in Advanced CAPTCHA settings. Submissions fail until it is solved.', 'advanced-captcha' ); ?></p>
+				<h3><?php esc_html_e( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ); ?></h3>
+				<p><?php esc_html_e( 'Insert the CAPTCHA selected in DevDiggers CAPTCHA settings. Submissions fail until it is solved.', 'devdiggers-captcha' ); ?></p>
 			</header>
 			<footer class="insert-box">
 				<div class="flex-container">
-					<input type="text" class="code" readonly="readonly" onfocus="this.select()" value="[ddwcac_captcha]" />
-					<button type="button" class="button button-primary" data-taggen="insert-tag"><?php esc_html_e( 'Insert Tag', 'advanced-captcha' ); ?></button>
+					<input type="text" class="code" readonly="readonly" value="[ddwcac_captcha]" />
+					<button type="button" class="button button-primary" data-taggen="insert-tag"><?php esc_html_e( 'Insert Tag', 'devdiggers-captcha' ); ?></button>
 				</div>
 			</footer>
 			<?php
@@ -325,7 +328,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 			}
 			?>
 			<div class="notice notice-warning">
-				<p><?php esc_html_e( 'CAPTCHA protection is paused: the site key or secret key for the selected provider is empty. Add both keys, or switch to the Built-in CAPTCHA, which needs no keys.', 'advanced-captcha' ); ?></p>
+				<p><?php esc_html_e( 'CAPTCHA protection is paused: the site key or secret key for the selected provider is empty. Add both keys, or switch to the Built-in CAPTCHA, which needs no keys.', 'devdiggers-captcha' ); ?></p>
 			</div>
 			<?php
 		}
@@ -346,7 +349,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 			}
 
 			if ( ! current_user_can( ddwcac_get_capability() ) ) {
-				wp_die( esc_html__( 'You are not allowed to manage CAPTCHA logs.', 'advanced-captcha' ), 403 );
+				wp_die( esc_html__( 'You are not allowed to manage CAPTCHA logs.', 'devdiggers-captcha' ), 403 );
 			}
 
 			check_admin_referer( 'bulk-logs' );
@@ -371,7 +374,7 @@ if ( ! class_exists( 'DDWCAC_Admin_Functions' ) ) {
 		 */
 		public function ddwcac_handle_log_action() {
 			if ( ! current_user_can( ddwcac_get_capability() ) ) {
-				wp_die( esc_html__( 'You are not allowed to manage CAPTCHA logs.', 'advanced-captcha' ), 403 );
+				wp_die( esc_html__( 'You are not allowed to manage CAPTCHA logs.', 'devdiggers-captcha' ), 403 );
 			}
 
 			check_admin_referer( 'ddwcac_log_action', 'ddwcac_nonce' );

@@ -1,15 +1,15 @@
-=== Advanced CAPTCHA ===
+=== DevDiggers CAPTCHA ===
 Contributors: devdiggers
 Plugin URI: https://devdiggers.com/product/woocommerce-advanced-captcha/
 Author: DevDiggers
 Author URI: https://devdiggers.com/
 Tags: captcha, recaptcha, turnstile, hcaptcha, spam protection
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.0
-WC tested up to: 11.2
-Stable tag: 1.1.0
+WC tested up to: 11.3
+Stable tag: 1.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +19,7 @@ Stop spam and fake signups on login, comments, contact forms and WooCommerce che
 
 Bots do not care how small your site is. They try passwords on the login page, create fake customer accounts, fill your comments with links and push stolen cards through checkout. A CAPTCHA on the right forms stops most of it before it reaches your inbox or your orders list.
 
-Advanced CAPTCHA protects WordPress and WooCommerce forms with the challenge you choose. Start with the **built-in CAPTCHA**, which needs no account, no API keys and sends nothing to a third party, or connect **Cloudflare Turnstile**, **Google reCAPTCHA** (v2 Checkbox, v2 Invisible or v3) or **hCaptcha**. An invisible honeypot runs on every protected form as well, so most bots are refused before a real customer ever sees a puzzle.
+DevDiggers CAPTCHA protects WordPress and WooCommerce forms with the challenge you choose. Start with the **built-in CAPTCHA**, which needs no account, no API keys and sends nothing to a third party, or connect **Cloudflare Turnstile**, **Google reCAPTCHA** (v2 Checkbox, v2 Invisible or v3) or **hCaptcha**. An invisible honeypot runs on every protected form as well, so most bots are refused before a real customer ever sees a puzzle.
 
 Everything is set up from one dashboard. A short setup wizard picks the provider and the forms, and the Integrations screen switches protection on per plugin with a single toggle. No shortcodes, no theme edits.
 
@@ -27,8 +27,8 @@ Everything is set up from one dashboard. A short setup wizard picks the provider
 
 * [Live Demo](https://demo.devdiggers.com/woocommerce-advanced-captcha-free/)
 * [Documentation](https://docs.devdiggers.com/advanced-captcha/)
-* [Advanced CAPTCHA Pro](https://devdiggers.com/product/woocommerce-advanced-captcha/)
-* [Support forum](https://wordpress.org/support/plugin/advanced-captcha/)
+* [DevDiggers CAPTCHA Pro](https://devdiggers.com/product/woocommerce-advanced-captcha/)
+* [Support forum](https://wordpress.org/support/plugin/devdiggers-captcha/)
 
 = How it works =
 
@@ -69,7 +69,7 @@ Every form on the store, classic and block based.
 
 === Contact form plugins ===
 
-* **Contact Form 7**: an Advanced CAPTCHA button in the form editor adds the `[ddwcac_captcha]` tag
+* **Contact Form 7**: an DevDiggers CAPTCHA button in the form editor adds the `[ddwcac_captcha]` tag
 * **WPForms**: every form, above the submit button
 * **Fluent Forms**: every form, including multi step ones
 * Any custom form: place `[ddwcac_captcha]` in it and verify the submission with `ddwcac_check_captcha_response()`
@@ -86,7 +86,7 @@ See what the plugin is doing for you.
 * An activity chart, attacks by form and threats by type
 * Top offending IPs and the latest stopped attempts
 * A protection checklist that shows what is still unprotected
-* A searchable log of every check with the form, result, reason, IP and page, kept for 30 days and cleaned up automatically
+* A searchable log of every check with the form, result, reason, IP and page, kept for as long as you choose (30 days by default) and cleaned up automatically
 
 === Trusted users and IPs ===
 
@@ -112,7 +112,7 @@ See what the plugin is doing for you.
 
 = Free vs Pro =
 
-The free plugin is a complete CAPTCHA plugin. [Advanced CAPTCHA Pro](https://devdiggers.com/product/woocommerce-advanced-captcha/) adds the tools that stop an attacker who keeps coming back, plus fraud protection for WooCommerce stores. Pro features are shown in the free plugin's settings with a PRO badge, so you can see exactly what each one does.
+The free plugin is a complete CAPTCHA plugin. [DevDiggers CAPTCHA Pro](https://devdiggers.com/product/woocommerce-advanced-captcha/) adds the tools that stop an attacker who keeps coming back, plus fraud protection for WooCommerce stores. Pro features are shown in the free plugin's settings with a PRO badge, so you can see exactly what each one does.
 
 === Firewall and brute force protection (Pro) ===
 
@@ -145,7 +145,7 @@ The free plugin is a complete CAPTCHA plugin. [Advanced CAPTCHA Pro](https://dev
 = Automatic installation =
 
 1. In your WordPress admin go to Plugins > Add New.
-2. Search for "Advanced CAPTCHA".
+2. Search for "DevDiggers CAPTCHA".
 3. Click Install Now, then Activate.
 
 = Manual installation =
@@ -156,7 +156,7 @@ The free plugin is a complete CAPTCHA plugin. [Advanced CAPTCHA Pro](https://dev
 
 = After activating =
 
-The setup wizard opens. Choose a CAPTCHA, tick the forms to protect and finish. You can change everything later under **Advanced CAPTCHA** in the admin menu (inside the DevDiggers menu).
+The setup wizard opens. Choose a CAPTCHA, tick the forms to protect and finish. You can change everything later under **DevDiggers CAPTCHA** in the admin menu (inside the DevDiggers menu).
 
 To check it works, open your login page in a private browser window.
 
@@ -176,7 +176,7 @@ Yes. The CAPTCHA appears in the Checkout block and is verified through the Store
 
 = Can I protect only guest checkout? =
 
-Yes. On Advanced CAPTCHA > Integrations, tick Guest Checkout on the WooCommerce card. Logged in customers then check out without a challenge. Tick All Users Checkout to protect everyone.
+Yes. On DevDiggers CAPTCHA > Integrations, tick Guest Checkout on the WooCommerce card. Logged in customers then check out without a challenge. Tick All Users Checkout to protect everyone.
 
 = Will I be locked out of my own site? =
 
@@ -188,7 +188,7 @@ Yes. WordPress login, registration, lost password and comments, Contact Form 7, 
 
 = How do I add the CAPTCHA to Contact Form 7? =
 
-Edit your form and click the Advanced CAPTCHA button above the editor. It inserts the `[ddwcac_captcha]` tag. Place it above the submit button and save.
+Edit your form and click the DevDiggers CAPTCHA button above the editor. It inserts the `[ddwcac_captcha]` tag. Place it above the submit button and save.
 
 = Can I add the CAPTCHA to my own form? =
 
@@ -200,11 +200,11 @@ Yes. It is drawn by your own server, sets no cookies and sends nothing to a thir
 
 = What does the log record? =
 
-The form, the provider, the result and reason, the visitor IP, user agent and page. Entries are deleted automatically after 30 days, and you can switch logging off under Configuration > Advanced.
+The form, the provider, the result and reason, the visitor IP, user agent and page. Entries are deleted automatically after 30 days by default. You can change how long they are kept, or switch logging off, under Configuration > Advanced.
 
 = How do I stop the same IP attacking again and again? =
 
-The free plugin challenges every attempt. Locking an IP out after repeated failures and keeping a permanent block list are part of Advanced CAPTCHA Pro.
+The free plugin challenges every attempt. Locking an IP out after repeated failures and keeping a permanent block list are part of DevDiggers CAPTCHA Pro.
 
 = Will my settings be kept if I upgrade to Pro? =
 
@@ -212,7 +212,7 @@ Yes. Pro uses the same settings, so everything you configured stays in place.
 
 = Where can I get help? =
 
-Ask in the [support forum](https://wordpress.org/support/plugin/advanced-captcha/) or read the [documentation](https://docs.devdiggers.com/advanced-captcha/).
+Ask in the [support forum](https://wordpress.org/support/plugin/devdiggers-captcha/) or read the [documentation](https://docs.devdiggers.com/advanced-captcha/).
 
 == Screenshots ==
 
@@ -265,12 +265,7 @@ The bundled DevDiggers framework, which draws the admin screens, connects to the
 
 These two services are provided by DevDiggers: [Terms and Conditions](https://devdiggers.com/terms-and-conditions/), [Privacy Policy](https://devdiggers.com/privacy-policy/).
 
-**Gravatar**
-
-* What it is used for: WordPress core's `get_avatar_url()` shows the logged in administrator's avatar in the plugin dashboard header.
-* When data is sent: Only when an administrator opens the plugin dashboard and avatars are enabled under Settings > Discussion.
-* What data is sent: A hash of the administrator's email address inside the image URL, plus the usual request data such as IP address and user agent.
-* Provided by Automattic: [Terms of Service](https://automattic.com/terms/), [Privacy Policy](https://automattic.com/privacy/).
+This plugin contains no licence checks, no update checks and no telemetry.
 
 == Source code and build tools ==
 
@@ -283,20 +278,13 @@ To build the assets from source:
 1. Run `npm install` to install the build dependencies listed in `package.json`.
 2. Run `npm run build` to compile the production assets into `assets/js` and `assets/css`.
 
-The build configuration is in `webpack.config.js` and `babel.config.js`. Two third party libraries used by the admin screens ship unmodified under the MIT licence inside `devdiggers-framework/assets/js/`: Chart.js (https://www.chartjs.org) and Select2 (https://select2.org).
+The build configuration is in `webpack.config.js` and `babel.config.js`.
+
+The admin screens share the bundled DevDiggers Framework. The human readable source of its compiled files in `devdiggers-framework/assets/js` and `devdiggers-framework/assets/css` (framework, dashboard, dashboard analytics, setup wizard, review notice and the AI & MCP page) is in the same GitHub repository under `devdiggers-framework/src`, with its own `package.json`, `webpack.config.js` and `babel.config.js`. To rebuild them, run `npm install` and then `npm run build` inside the `devdiggers-framework` folder.
+
+Two third party libraries used by the admin screens ship unmodified under the MIT licence inside `devdiggers-framework/assets/js/`: Chart.js (https://www.chartjs.org) and Select2 (https://select2.org).
 
 == Changelog ==
-
-= 1.1.0 =
-* New: AI assistants (MCP): ask Claude, ChatGPT, Cursor, VS Code or any MCP client whether your forms are protected, how many bots were stopped, what the verification log and firewall show and how the plugin is set up, plus a Weekly security review prompt. Secret keys are never shared.
-* New: An AI tool to add or remove trusted IPs. It stays off until you allow changes, and only administrators can use it.
-* Improved: Updated the DevDiggers framework to 1.3.0, with a new DevDiggers Plugins > AI & MCP page: connect Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code or any MCP client by signing in and clicking Allow in WordPress (nothing to copy), switch each plugin and each write tool on or off (write tools start off), try the tools and review an activity log.
-* Improved: Dashboard cards show the previous period's number, and the Block Rate card shows how many of all attempts were stopped.
-* Improved: Each recent stopped attempt on the dashboard opens the verification log filtered to that IP.
-* Improved: Softer outline on the built-in CAPTCHA image and the integration logos.
-* Improved: On edit screens the title bar with the Save button stays visible on desktop while you scroll.
-* Fixed: Dashboard cards no longer show a 100% rise when the previous period had no activity.
-* Fixed: Blank charts and unresponsive pickers on the plugin screens when a theme or another plugin replaces the shared Select2 script.
 
 = 1.0.0 =
 * New: Built-in CAPTCHA (simple sum or distorted characters) that works without keys, cookies or third party calls.
@@ -306,16 +294,14 @@ The build configuration is in `webpack.config.js` and `babel.config.js`. Two thi
 * New: Protection for WooCommerce My Account forms, product reviews, pay for order, add payment method, account details, addresses and checkout, including the Checkout block.
 * New: Contact Form 7, WPForms and Fluent Forms integrations, plus the [ddwcac_captcha] shortcode and ddwcac_check_captcha_response() for custom forms.
 * New: Invisible honeypot with a minimum fill time.
-* New: Security dashboard with charts, top offending IPs, recent stopped attempts and a protection checklist.
-* New: Verification log with search, filters and one click Trust IP, cleaned up automatically after 30 days.
+* New: Security dashboard with charts, comparison with the previous period, top offending IPs, recent stopped attempts and a protection checklist.
+* New: Verification log with search, filters and one click Trust IP, cleaned up automatically after the number of days you choose.
 * New: Trusted user roles, trusted IP list (single IPs, wildcards and ranges) and visitor IP detection behind Cloudflare and proxies.
 * New: Forms keep working during a provider outage, and a hosted provider without keys stays off so you cannot lock yourself out.
+* New: AI assistants (MCP): ask Claude, ChatGPT, Cursor, VS Code or any MCP client whether your forms are protected, how many bots were stopped and how the plugin is set up. Secret keys are never shared, and the tool that changes trusted IPs stays off until you allow it.
 * New: Setup wizard, suggested privacy policy text, HPOS and Cart and Checkout blocks compatibility.
 
 == Upgrade Notice ==
-
-= 1.1.0 =
-Adds AI assistant (MCP) tools, the DevDiggers framework 1.3.0 AI & MCP page and clearer dashboard numbers.
 
 = 1.0.0 =
 First release. After activating, run the setup wizard to choose a CAPTCHA and the forms to protect.

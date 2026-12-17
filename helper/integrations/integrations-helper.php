@@ -1,8 +1,8 @@
 <?php
 /**
- * Integrations catalog: every plugin and form set Advanced CAPTCHA can protect, with its saved state.
+ * Integrations catalog: every plugin and form set DevDiggers CAPTCHA can protect, with its saved state.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -22,11 +22,11 @@ if ( ! class_exists( 'DDWCAC_Integrations_Helper' ) ) {
 		 */
 		public function ddwcac_get_groups() {
 			return [
-				'core'       => __( 'WordPress & WooCommerce', 'advanced-captcha' ),
-				'forms'      => __( 'Form Builders', 'advanced-captcha' ),
-				'community'  => __( 'Community & Membership', 'advanced-captcha' ),
-				'marketing'  => __( 'Newsletter', 'advanced-captcha' ),
-				'devdiggers' => __( 'DevDiggers Plugins', 'advanced-captcha' ),
+				'core'       => __( 'WordPress & WooCommerce', 'devdiggers-captcha' ),
+				'forms'      => __( 'Form Builders', 'devdiggers-captcha' ),
+				'community'  => __( 'Community & Membership', 'devdiggers-captcha' ),
+				'marketing'  => __( 'Newsletter', 'devdiggers-captcha' ),
+				'devdiggers' => __( 'DevDiggers Plugins', 'devdiggers-captcha' ),
 			];
 		}
 
@@ -54,50 +54,50 @@ if ( ! class_exists( 'DDWCAC_Integrations_Helper' ) ) {
 				'wordpress'   => [
 					'name'        => 'WordPress',
 					'group'       => 'core',
-					'description' => __( 'The wp-login.php screens and blog comments, the first place bots try.', 'advanced-captcha' ),
+					'description' => __( 'The wp-login.php screens and blog comments, the first place bots try.', 'devdiggers-captcha' ),
 					'detected'    => true,
 					'type'        => 'choices',
 					'option'      => 'wordpress_forms',
 					'choices'     => [
-						'login'         => __( 'Login', 'advanced-captcha' ),
-						'registration'  => __( 'Registration', 'advanced-captcha' ),
-						'lost_password' => __( 'Lost Password', 'advanced-captcha' ),
-						'post_comment'  => __( 'Comments', 'advanced-captcha' ),
+						'login'         => __( 'Login', 'devdiggers-captcha' ),
+						'registration'  => __( 'Registration', 'devdiggers-captcha' ),
+						'lost_password' => __( 'Lost Password', 'devdiggers-captcha' ),
+						'post_comment'  => __( 'Comments', 'devdiggers-captcha' ),
 					],
 					'recommended' => [ 'login', 'registration', 'lost_password', 'post_comment' ],
 				],
 				'woocommerce' => [
 					'name'        => 'WooCommerce',
 					'group'       => 'core',
-					'description' => __( 'My Account, checkout (classic and block) and reviews. Guest Checkout stops card testing without bothering logged in customers.', 'advanced-captcha' ),
+					'description' => __( 'My Account, checkout (classic and block) and reviews. Guest Checkout stops card testing without bothering logged in customers.', 'devdiggers-captcha' ),
 					'detected'    => class_exists( 'WooCommerce' ),
 					'type'        => 'choices',
 					'option'      => 'woocommerce_forms',
 					'choices'     => [
-						'login'              => __( 'Login', 'advanced-captcha' ),
-						'registration'       => __( 'Registration', 'advanced-captcha' ),
-						'lost_password'      => __( 'Lost Password', 'advanced-captcha' ),
-						'guest_checkout'     => __( 'Guest Checkout', 'advanced-captcha' ),
-						'users_checkout'     => __( 'All Users Checkout', 'advanced-captcha' ),
-						'pay_for_order'      => __( 'Pay for Order', 'advanced-captcha' ),
-						'add_payment_method' => __( 'Add Payment Method', 'advanced-captcha' ),
-						'review_product'     => __( 'Product Reviews', 'advanced-captcha' ),
-						'account_details'    => __( 'Account Details', 'advanced-captcha' ),
-						'billing_address'    => __( 'Billing Address', 'advanced-captcha' ),
-						'shipping_address'   => __( 'Shipping Address', 'advanced-captcha' ),
+						'login'              => __( 'Login', 'devdiggers-captcha' ),
+						'registration'       => __( 'Registration', 'devdiggers-captcha' ),
+						'lost_password'      => __( 'Lost Password', 'devdiggers-captcha' ),
+						'guest_checkout'     => __( 'Guest Checkout', 'devdiggers-captcha' ),
+						'users_checkout'     => __( 'All Users Checkout', 'devdiggers-captcha' ),
+						'pay_for_order'      => __( 'Pay for Order', 'devdiggers-captcha' ),
+						'add_payment_method' => __( 'Add Payment Method', 'devdiggers-captcha' ),
+						'review_product'     => __( 'Product Reviews', 'devdiggers-captcha' ),
+						'account_details'    => __( 'Account Details', 'devdiggers-captcha' ),
+						'billing_address'    => __( 'Billing Address', 'devdiggers-captcha' ),
+						'shipping_address'   => __( 'Shipping Address', 'devdiggers-captcha' ),
 					],
 					'recommended' => [ 'login', 'registration', 'lost_password', 'guest_checkout', 'review_product' ],
 				],
 				'wpcf7'       => [
 					'name'        => 'Contact Form 7',
 					'group'       => 'forms',
-					'description' => __( 'Adds an Advanced CAPTCHA button to the form editor. Insert the [ddwcac_captcha] tag where the widget should appear.', 'advanced-captcha' ),
+					'description' => __( 'Adds an DevDiggers CAPTCHA button to the form editor. Insert the [ddwcac_captcha] tag where the widget should appear.', 'devdiggers-captcha' ),
 					'detected'    => defined( 'WPCF7_VERSION' ),
 					'type'        => 'toggle',
 					'option'      => 'wpcf7_captcha_enabled',
 				],
-				'wpforms'     => $builder( 'wpforms', 'forms', __( 'Every WPForms form, above the submit button.', 'advanced-captcha' ) ),
-				'fluentform'  => $builder( 'fluentform', 'forms', __( 'Every Fluent Forms form, including multi-step ones.', 'advanced-captcha' ) ),
+				'wpforms'     => $builder( 'wpforms', 'forms', __( 'Every WPForms form, above the submit button.', 'devdiggers-captcha' ) ),
+				'fluentform'  => $builder( 'fluentform', 'forms', __( 'Every Fluent Forms form, including multi-step ones.', 'devdiggers-captcha' ) ),
 			];
 
 			foreach ( $catalog as $key => $card ) {
@@ -108,41 +108,12 @@ if ( ! class_exists( 'DDWCAC_Integrations_Helper' ) ) {
 		}
 
 		/**
-		 * Plugins protected by Advanced CAPTCHA Pro. Display only: these cards have no switch and nothing
-		 * in this plugin hooks into their forms.
+		 * Plugins only DevDiggers CAPTCHA Pro protects, named on the upgrade card. Nothing here hooks into them.
 		 *
-		 * @return array Card key => [ name, group, probe class or constant, description ].
+		 * @return string[]
 		 */
-		public function ddwcac_get_pro_catalog() {
-			$cards = [
-				'gravityforms'   => [ 'Gravity Forms', 'forms', 'GFForms', __( 'Every Gravity Forms form, checked during its own validation.', 'advanced-captcha' ) ],
-				'elementor'      => [ 'Elementor Pro Forms', 'forms', 'ElementorPro\Plugin', __( 'The Elementor Pro Form widget on any page you build.', 'advanced-captcha' ) ],
-				'forminator'     => [ 'Forminator', 'forms', 'Forminator', __( 'Forminator forms, above the submit button.', 'advanced-captcha' ) ],
-				'formidable'     => [ 'Formidable Forms', 'forms', 'FrmAppHelper', __( 'Formidable Forms, checked on the first validation pass.', 'advanced-captcha' ) ],
-				'buddypress'     => [ 'BuddyPress', 'community', 'BuddyPress', __( 'The BuddyPress member registration page.', 'advanced-captcha' ) ],
-				'bbpress'        => [ 'bbPress', 'community', 'bbPress', __( 'New topics and replies in bbPress forums.', 'advanced-captcha' ) ],
-				'ultimatemember' => [ 'Ultimate Member', 'community', 'UM', __( 'Ultimate Member login, registration and password reset forms.', 'advanced-captcha' ) ],
-				'mc4wp'          => [ 'Mailchimp for WordPress', 'marketing', 'MC4WP_Form', __( 'Mailchimp for WordPress signup forms, so fake subscribers never reach your list.', 'advanced-captcha' ) ],
-				'affiliates'     => [ __( 'WooCommerce Affiliates', 'advanced-captcha' ), 'devdiggers', 'DDWCAF_PLUGIN_FILE', __( 'Affiliate signup and settings forms from DevDiggers Affiliates.', 'advanced-captcha' ) ],
-				'multipos'       => [ 'MultiPOS', 'devdiggers', 'DDWCPOS_PLUGIN_FILE', __( 'The point of sale login screen from DevDiggers MultiPOS.', 'advanced-captcha' ) ],
-			];
-
-			$catalog = [];
-			foreach ( $cards as $key => $card ) {
-				$detected        = class_exists( $card[2] ) || defined( $card[2] );
-				$catalog[ $key ] = [
-					'name'        => $card[0],
-					'group'       => $card[1],
-					'description' => $card[3],
-					'detected'    => $detected,
-					'type'        => 'pro',
-					'enabled'     => false,
-					'logo'        => $this->ddwcac_get_logo( $key ),
-					'status'      => $detected ? [ 'locked', __( 'Installed, needs Pro', 'advanced-captcha' ) ] : [ 'missing', __( 'Not installed', 'advanced-captcha' ) ],
-				];
-			}
-
-			return $catalog;
+		public function ddwcac_get_pro_integration_names() {
+			return [ 'Gravity Forms', 'Elementor Pro Forms', 'Forminator', 'Formidable Forms', 'BuddyPress', 'bbPress', 'Ultimate Member', 'Mailchimp for WordPress', __( 'DevDiggers Affiliates', 'devdiggers-captcha' ), __( 'DevDiggers MultiPOS', 'devdiggers-captcha' ) ];
 		}
 
 		/**
@@ -171,11 +142,11 @@ if ( ! class_exists( 'DDWCAC_Integrations_Helper' ) ) {
 			}
 
 			if ( ! $card['detected'] ) {
-				$card['status'] = [ 'missing', __( 'Not installed', 'advanced-captcha' ) ];
+				$card['status'] = [ 'missing', __( 'Not installed', 'devdiggers-captcha' ) ];
 			} elseif ( $card['enabled'] ) {
-				$card['status'] = [ 'passed', __( 'Protected', 'advanced-captcha' ) ];
+				$card['status'] = [ 'passed', __( 'Protected', 'devdiggers-captcha' ) ];
 			} else {
-				$card['status'] = [ 'locked', __( 'Not protected', 'advanced-captcha' ) ];
+				$card['status'] = [ 'locked', __( 'Not protected', 'devdiggers-captcha' ) ];
 			}
 
 			return $card;
@@ -238,8 +209,7 @@ if ( ! class_exists( 'DDWCAC_Integrations_Helper' ) ) {
 		 * @return array
 		 */
 		public function ddwcac_get_counts( $catalog ) {
-			$catalog += $this->ddwcac_get_pro_catalog();
-			$counts   = [
+			$counts = [
 				'protected' => 0,
 				'waiting'   => 0,
 				'forms'     => 0,

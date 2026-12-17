@@ -63,4 +63,4 @@ assert( get_option( '_ddwcac_enabled' ) === 'yes' );
 // The built-in CAPTCHA needs no keys.
 assert( $wizard->save_general( [ [ 'name' => '_ddwcac_captcha_type', 'value' => 'builtin' ] ] ) === true );
 assert( get_option( '_ddwcac_captcha_type' ) === 'builtin' );
-echo "Advanced CAPTCHA framework smoke check passed.\n";
+echo "DevDiggers CAPTCHA framework smoke check passed.\n";

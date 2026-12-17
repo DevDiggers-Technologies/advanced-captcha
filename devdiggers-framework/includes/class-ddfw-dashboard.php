@@ -123,7 +123,7 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 			$show_date_filter = ! isset( $header['show_date_filter'] ) || $header['show_date_filter'];
 			$current_user     = wp_get_current_user();
 
-			$welcome = isset( $header['welcome'] ) ? $header['welcome'] : esc_html__( 'Welcome back!', 'advanced-captcha' );
+			$welcome = isset( $header['welcome'] ) ? $header['welcome'] : esc_html__( 'Welcome back!', 'devdiggers-captcha' );
 			if ( false !== strpos( $welcome, '%s' ) ) {
 				$welcome = sprintf( $welcome, $current_user->display_name );
 			}
@@ -156,7 +156,7 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 									<?php if ( ! empty( $back_link['url'] ) ) : ?>
 										<a href="<?php echo esc_url( $back_link['url'] ); ?>" class="ddfw-dash-back-button">
 											<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-											<?php echo esc_html( ! empty( $back_link['label'] ) ? $back_link['label'] : esc_html__( 'Back', 'advanced-captcha' ) ); ?>
+											<?php echo esc_html( ! empty( $back_link['label'] ) ? $back_link['label'] : esc_html__( 'Back', 'devdiggers-captcha' ) ); ?>
 										</a>
 									<?php endif; ?>
 								</h1>
@@ -226,7 +226,7 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 							<span class="ddfw-dash-trigger-label"><?php echo esc_html( $this->date_range['label'] ); ?></span>
 						</button>
 
-						<div class="ddfw-dash-menu ddfw-dash-date-range-dropdown" id="ddfw-dash-date-range-dropdown" role="dialog" aria-label="<?php esc_attr_e( 'Date range', 'advanced-captcha' ); ?>" hidden>
+						<div class="ddfw-dash-menu ddfw-dash-date-range-dropdown" id="ddfw-dash-date-range-dropdown" role="dialog" aria-label="<?php esc_attr_e( 'Date range', 'devdiggers-captcha' ); ?>" hidden>
 							<ul class="ddfw-dash-date-presets">
 								<?php
 								$previous_group = '';
@@ -251,8 +251,8 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 								<div class="ddfw-dash-range-footer">
 									<span class="ddfw-dash-range-selection"></span>
 									<span class="ddfw-dash-range-buttons">
-										<button type="button" class="button ddfw-dash-cancel-custom-range"><?php esc_html_e( 'Cancel', 'advanced-captcha' ); ?></button>
-										<button type="button" class="button button-primary ddfw-dash-apply-custom-range"><?php esc_html_e( 'Apply', 'advanced-captcha' ); ?></button>
+										<button type="button" class="button ddfw-dash-cancel-custom-range"><?php esc_html_e( 'Cancel', 'devdiggers-captcha' ); ?></button>
+										<button type="button" class="button button-primary ddfw-dash-apply-custom-range"><?php esc_html_e( 'Apply', 'devdiggers-captcha' ); ?></button>
 									</span>
 								</div>
 								<input type="hidden" name="from_date" id="ddfw-dash-from-date" value="<?php echo esc_attr( $this->date_range['from'] ); ?>" />
@@ -380,7 +380,7 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 			if ( isset( $card['previous'] ) && '' !== $card['previous'] && $zero( $value ) && $zero( $card['previous'] ) ) {
 				$no_compare                = false;
 				$change                    = 0.0;
-				$card['note'] = __( 'No activity in either period', 'advanced-captcha' );
+				$card['note'] = __( 'No activity in either period', 'devdiggers-captcha' );
 			}
 			?>
 			<div class="ddfw-dash-summary-card">
@@ -409,7 +409,7 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 						<?php endif; ?>
 					</div>
 					<?php if ( $no_compare ) : ?>
-						<p class="ddfw-dash-card-note"><?php echo esc_html( $card['no_previous_label'] ?? __( 'None in the previous period', 'advanced-captcha' ) ); ?></p>
+						<p class="ddfw-dash-card-note"><?php echo esc_html( $card['no_previous_label'] ?? __( 'None in the previous period', 'devdiggers-captcha' ) ); ?></p>
 					<?php elseif ( $has_change ) : ?>
 						<p class="ddfw-dash-card-note">
 							<span class="ddfw-dash-change-indicator <?php echo esc_attr( $good ? 'positive' : 'negative' ); ?>">
@@ -423,9 +423,9 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 									echo wp_kses_post( $card['note'] );
 								} elseif ( isset( $card['previous'] ) && '' !== $card['previous'] ) {
 									/* translators: %s: the figure in the previous period */
-									echo esc_html( sprintf( __( 'from %s', 'advanced-captcha' ), wp_strip_all_tags( (string) $card['previous'] ) ) );
+									echo esc_html( sprintf( __( 'from %s', 'devdiggers-captcha' ), wp_strip_all_tags( (string) $card['previous'] ) ) );
 								} else {
-									esc_html_e( 'vs previous period', 'advanced-captcha' );
+									esc_html_e( 'vs previous period', 'devdiggers-captcha' );
 								}
 								?>
 							</span>
@@ -526,8 +526,8 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 				'valueKey'    => $chart['value_key'] ?? 'value',
 				'valueFormat' => $chart['value_format'] ?? 'number',
 				'empty'       => [
-					'title' => $chart['empty']['title'] ?? esc_html__( 'No data available', 'advanced-captcha' ),
-					'desc'  => $chart['empty']['desc'] ?? esc_html__( 'Data will appear here once activity is recorded.', 'advanced-captcha' ),
+					'title' => $chart['empty']['title'] ?? esc_html__( 'No data available', 'devdiggers-captcha' ),
+					'desc'  => $chart['empty']['desc'] ?? esc_html__( 'Data will appear here once activity is recorded.', 'devdiggers-captcha' ),
 				],
 			];
 
@@ -610,7 +610,7 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 		public static function render_list( $items, $empty = '', $image = true ) {
 			if ( empty( $items ) ) {
 				?>
-				<div class="ddfw-dash-no-data"><?php echo esc_html( $empty ? $empty : __( 'Nothing to show yet.', 'advanced-captcha' ) ); ?></div>
+				<div class="ddfw-dash-no-data"><?php echo esc_html( $empty ? $empty : __( 'Nothing to show yet.', 'devdiggers-captcha' ) ); ?></div>
 				<?php
 				return;
 			}
@@ -688,23 +688,23 @@ if ( ! class_exists( 'DDFW_Dashboard' ) ) {
 					'today'          => current_time( 'Y-m-d' ),
 					'startOfWeek'    => (int) get_option( 'start_of_week', 1 ),
 					'i18n'           => [
-						'noData'        => esc_html__( 'No data available', 'advanced-captcha' ),
-						'total'         => esc_html__( 'Total', 'advanced-captcha' ),
-						'pickStart'     => esc_html__( 'Pick a start date', 'advanced-captcha' ),
-						'pickEnd'       => esc_html__( 'Now pick the end date', 'advanced-captcha' ),
-						'previousMonth' => esc_html__( 'Previous month', 'advanced-captcha' ),
-						'nextMonth'     => esc_html__( 'Next month', 'advanced-captcha' ),
+						'noData'        => esc_html__( 'No data available', 'devdiggers-captcha' ),
+						'total'         => esc_html__( 'Total', 'devdiggers-captcha' ),
+						'pickStart'     => esc_html__( 'Pick a start date', 'devdiggers-captcha' ),
+						'pickEnd'       => esc_html__( 'Now pick the end date', 'devdiggers-captcha' ),
+						'previousMonth' => esc_html__( 'Previous month', 'devdiggers-captcha' ),
+						'nextMonth'     => esc_html__( 'Next month', 'devdiggers-captcha' ),
 						/* translators: %s: the period still being counted, e.g. "Oct 19 – 25, 2026". */
-						'soFar'         => esc_html__( '%s (so far)', 'advanced-captcha' ),
-						'busiestDay'    => esc_html__( 'Busiest day', 'advanced-captcha' ),
-						'busiestHour'   => esc_html__( 'Busiest hour', 'advanced-captcha' ),
-						'less'          => esc_html__( 'Less', 'advanced-captcha' ),
-						'more'          => esc_html__( 'More', 'advanced-captcha' ),
-						'day'           => esc_html__( 'Day', 'advanced-captcha' ),
-						'week'          => esc_html__( 'Week', 'advanced-captcha' ),
-						'month'         => esc_html__( 'Month', 'advanced-captcha' ),
-						'line'          => esc_html__( 'Line', 'advanced-captcha' ),
-						'bar'           => esc_html__( 'Bar', 'advanced-captcha' ),
+						'soFar'         => esc_html__( '%s (so far)', 'devdiggers-captcha' ),
+						'busiestDay'    => esc_html__( 'Busiest day', 'devdiggers-captcha' ),
+						'busiestHour'   => esc_html__( 'Busiest hour', 'devdiggers-captcha' ),
+						'less'          => esc_html__( 'Less', 'devdiggers-captcha' ),
+						'more'          => esc_html__( 'More', 'devdiggers-captcha' ),
+						'day'           => esc_html__( 'Day', 'devdiggers-captcha' ),
+						'week'          => esc_html__( 'Week', 'devdiggers-captcha' ),
+						'month'         => esc_html__( 'Month', 'devdiggers-captcha' ),
+						'line'          => esc_html__( 'Line', 'devdiggers-captcha' ),
+						'bar'           => esc_html__( 'Bar', 'devdiggers-captcha' ),
 					],
 				]
 			);

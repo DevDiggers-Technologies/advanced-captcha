@@ -2,7 +2,7 @@
 /**
  * Dashboard template.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -53,20 +53,20 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 					'columns'       => 5,
 					'header'        => [
 						/* translators: %s: admin display name. */
-						'welcome'  => esc_html__( 'Welcome back, %s! 👋🏻', 'advanced-captcha' ),
-						'subtitle' => esc_html__( 'Every bot and spam submission stopped on your site, and where it came from.', 'advanced-captcha' ),
+						'welcome'  => esc_html__( 'Welcome back, %s! 👋🏻', 'devdiggers-captcha' ),
+						'subtitle' => esc_html__( 'Every bot and spam submission stopped on your site, and where it came from.', 'devdiggers-captcha' ),
 					],
 					'summary_cards' => [
-						$this->ddwcac_card( esc_html__( 'Verifications', 'advanced-captcha' ), $summary['total'], 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', true ),
-						$this->ddwcac_card( esc_html__( 'Bots Stopped', 'advanced-captcha' ), $summary['stopped'], 'M4.9 4.9l14.2 14.2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', false ),
-						$this->ddwcac_card( esc_html__( 'Humans Passed', 'advanced-captcha' ), $summary['passed'], 'M20 6 9 17l-5-5', true ),
+						$this->ddwcac_card( esc_html__( 'Verifications', 'devdiggers-captcha' ), $summary['total'], 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', true ),
+						$this->ddwcac_card( esc_html__( 'Bots Stopped', 'devdiggers-captcha' ), $summary['stopped'], 'M4.9 4.9l14.2 14.2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', false ),
+						$this->ddwcac_card( esc_html__( 'Humans Passed', 'devdiggers-captcha' ), $summary['passed'], 'M20 6 9 17l-5-5', true ),
 						$this->ddwcac_rate_card( $summary['rate'] ),
-						$this->ddwcac_card( esc_html__( 'Attacking IPs', 'advanced-captcha' ), $summary['ips'], 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20', false ),
+						$this->ddwcac_card( esc_html__( 'Attacking IPs', 'devdiggers-captcha' ), $summary['ips'], 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20', false ),
 					],
 					'charts'        => [
 						[
 							'id'         => 'verification-trend',
-							'title'      => esc_html__( 'Verification Activity', 'advanced-captcha' ),
+							'title'      => esc_html__( 'Verification Activity', 'devdiggers-captcha' ),
 							'date_label' => $this->data['date_range']['label'],
 							'full_width' => true,
 							'type'       => 'line',
@@ -75,60 +75,60 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 							'series'     => [
 								[
 									'key'   => 'stopped',
-									'label' => esc_html__( 'Stopped', 'advanced-captcha' ),
+									'label' => esc_html__( 'Stopped', 'devdiggers-captcha' ),
 									'color' => '#ef4444',
 								],
 								[
 									'key'   => 'passed',
-									'label' => esc_html__( 'Passed', 'advanced-captcha' ),
+									'label' => esc_html__( 'Passed', 'devdiggers-captcha' ),
 									'color' => '#0256ff',
 								],
 							],
 							'empty'      => [
-								'title' => esc_html__( 'No verifications yet', 'advanced-captcha' ),
-								'desc'  => esc_html__( 'Once visitors submit a protected form, passed and stopped attempts will be charted here.', 'advanced-captcha' ),
+								'title' => esc_html__( 'No verifications yet', 'devdiggers-captcha' ),
+								'desc'  => esc_html__( 'Once visitors submit a protected form, passed and stopped attempts will be charted here.', 'devdiggers-captcha' ),
 							],
 						],
 					],
 					'widgets'       => [
 						[
-							'title' => esc_html__( 'Attacks By Form', 'advanced-captcha' ),
+							'title' => esc_html__( 'Attacks By Form', 'devdiggers-captcha' ),
 							'width' => 'half',
 							'chart' => [
 								'id'    => 'attacks-by-form',
 								'type'  => 'doughnut',
 								'data'  => $this->data['charts']['forms'],
 								'empty' => [
-									'title' => esc_html__( 'Nothing stopped yet', 'advanced-captcha' ),
-									'desc'  => esc_html__( 'See which form bots hit hardest, so you know where protection matters.', 'advanced-captcha' ),
+									'title' => esc_html__( 'Nothing stopped yet', 'devdiggers-captcha' ),
+									'desc'  => esc_html__( 'See which form bots hit hardest, so you know where protection matters.', 'devdiggers-captcha' ),
 								],
 							],
 						],
 						[
-							'title' => esc_html__( 'Threats By Type', 'advanced-captcha' ),
+							'title' => esc_html__( 'Threats By Type', 'devdiggers-captcha' ),
 							'width' => 'half',
 							'chart' => [
 								'id'    => 'threats-by-type',
 								'type'  => 'doughnut',
 								'data'  => $this->data['charts']['types'],
 								'empty' => [
-									'title' => esc_html__( 'Nothing stopped yet', 'advanced-captcha' ),
-									'desc'  => esc_html__( 'Honeypot catches, failed CAPTCHAs and expired challenges, side by side.', 'advanced-captcha' ),
+									'title' => esc_html__( 'Nothing stopped yet', 'devdiggers-captcha' ),
+									'desc'  => esc_html__( 'Honeypot catches, failed CAPTCHAs and expired challenges, side by side.', 'devdiggers-captcha' ),
 								],
 							],
 						],
 						[
-							'title'  => esc_html__( 'Protection Checklist', 'advanced-captcha' ),
+							'title'  => esc_html__( 'Protection Checklist', 'devdiggers-captcha' ),
 							'width'  => 'half',
 							'render' => [ $this, 'ddwcac_render_health' ],
 						],
 						[
-							'title'  => esc_html__( 'Top Offending IPs', 'advanced-captcha' ),
+							'title'  => esc_html__( 'Top Offending IPs', 'devdiggers-captcha' ),
 							'width'  => 'half',
 							'render' => [ $this, 'ddwcac_render_top_ips' ],
 						],
 						[
-							'title'  => esc_html__( 'Recent Blocked Attempts', 'advanced-captcha' ),
+							'title'  => esc_html__( 'Recent Blocked Attempts', 'devdiggers-captcha' ),
 							'width'  => 'full',
 							'render' => [ $this, 'ddwcac_render_recent' ],
 						],
@@ -158,7 +158,7 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 			];
 
 			if ( 0.0 === (float) $summary['change'] && null !== $summary['change'] ) {
-				$card['note'] = esc_html__( 'No change vs previous period', 'advanced-captcha' );
+				$card['note'] = esc_html__( 'No change vs previous period', 'devdiggers-captcha' );
 			}
 
 			return $card;
@@ -172,11 +172,11 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 		 */
 		protected function ddwcac_rate_card( $rate ) {
 			return [
-				'title'      => esc_html__( 'Block Rate', 'advanced-captcha' ),
+				'title'      => esc_html__( 'Block Rate', 'devdiggers-captcha' ),
 				'value'      => esc_html( number_format_i18n( $rate['value'], 1 ) . '%' ),
 				'value_type' => 'html',
 				/* translators: 1: stopped attempts, 2: all attempts. */
-				'note'       => $rate['total'] ? esc_html( sprintf( __( '%1$s of %2$s attempts stopped', 'advanced-captcha' ), number_format_i18n( $rate['stopped'] ), number_format_i18n( $rate['total'] ) ) ) : esc_html__( 'No attempts in this period', 'advanced-captcha' ),
+				'note'       => $rate['total'] ? esc_html( sprintf( __( '%1$s of %2$s attempts stopped', 'devdiggers-captcha' ), number_format_i18n( $rate['stopped'] ), number_format_i18n( $rate['total'] ) ) ) : esc_html__( 'No attempts in this period', 'devdiggers-captcha' ),
 				'icon'       => $this->ddwcac_icon( 'M3 3v18h18M7 15l4-4 3 3 5-6' ),
 			];
 		}
@@ -201,16 +201,12 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 			<div class="ddwcac-dash-list">
 				<?php foreach ( $this->data['health'] as $item ) : ?>
 					<a class="ddwcac-dash-list-item" href="<?php echo esc_url( $item['url'] ); ?>">
-						<span class="ddwcac-health-dot <?php echo esc_attr( ! empty( $item['pro'] ) ? 'is-pro' : ( $item['ok'] ? 'is-ok' : 'is-bad' ) ); ?>" aria-hidden="true"></span>
+						<span class="ddwcac-health-dot <?php echo $item['ok'] ? 'is-ok' : 'is-bad'; ?>" aria-hidden="true"></span>
 						<div class="ddwcac-dash-list-info">
 							<strong><?php echo esc_html( $item['title'] ); ?></strong>
 							<span><?php echo esc_html( $item['desc'] ); ?></span>
 						</div>
-						<?php if ( ! empty( $item['pro'] ) ) : ?>
-							<span class="ddwcac-inline-pro"><?php echo wp_kses_post( ddfw_get_pro_tag() ); ?></span>
-						<?php else : ?>
-							<mark class="ddwcac-status ddwcac-status-<?php echo $item['ok'] ? 'passed' : 'failed'; ?>"><?php echo $item['ok'] ? esc_html__( 'Done', 'advanced-captcha' ) : esc_html__( 'Fix', 'advanced-captcha' ); ?></mark>
-						<?php endif; ?>
+						<mark class="ddwcac-status ddwcac-status-<?php echo $item['ok'] ? 'passed' : 'failed'; ?>"><?php echo $item['ok'] ? esc_html__( 'Done', 'devdiggers-captcha' ) : esc_html__( 'Fix', 'devdiggers-captcha' ); ?></mark>
 					</a>
 				<?php endforeach; ?>
 			</div>
@@ -226,7 +222,7 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 			$ips = $this->data['tables']['ips'];
 
 			if ( empty( $ips ) ) {
-				$this->ddwcac_render_no_data( esc_html__( 'No offenders in this period', 'advanced-captcha' ), esc_html__( 'IPs that fail CAPTCHA most often will be listed here.', 'advanced-captcha' ) );
+				$this->ddwcac_render_no_data( esc_html__( 'No offenders in this period', 'devdiggers-captcha' ), esc_html__( 'IPs that fail CAPTCHA most often will be listed here.', 'devdiggers-captcha' ) );
 				return;
 			}
 			?>
@@ -249,11 +245,10 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 							<span>
 								<?php
 								/* translators: 1: number of failed attempts, 2: human time difference. */
-								printf( esc_html__( '%1$s stopped attempts, last %2$s ago', 'advanced-captcha' ), esc_html( number_format_i18n( $row['total'] ) ), esc_html( human_time_diff( strtotime( $row['last_seen'] ), current_time( 'timestamp' ) ) ) ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- Compared with a local-time column.
+								printf( esc_html__( '%1$s stopped attempts, last %2$s ago', 'devdiggers-captcha' ), esc_html( number_format_i18n( $row['total'] ) ), esc_html( human_time_diff( strtotime( $row['last_seen'] ), current_time( 'timestamp' ) ) ) ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- Compared with a local-time column.
 								?>
 							</span>
 						</div>
-						<a class="button button-small ddwcac-inline-pro" href="https://devdiggers.com/product/woocommerce-advanced-captcha/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Block', 'advanced-captcha' ); ?> <?php echo wp_kses_post( ddfw_get_pro_tag() ); ?></a>
 					</div>
 				<?php endforeach; ?>
 			</div>
@@ -265,9 +260,9 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 				<p class="ddfw-dash-list-footer">
 					<?php
 					/* translators: %s: number of IP addresses. */
-					echo esc_html( sprintf( _n( '%s IP kept trying after 5 or more failures.', '%s IPs kept trying after 5 or more failures.', $repeat, 'advanced-captcha' ), number_format_i18n( $repeat ) ) );
+					echo esc_html( sprintf( _n( '%s IP kept trying after 5 or more failures.', '%s IPs kept trying after 5 or more failures.', $repeat, 'devdiggers-captcha' ), number_format_i18n( $repeat ) ) );
 					?>
-					<a href="https://devdiggers.com/product/woocommerce-advanced-captcha/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Lock them out automatically with Pro', 'advanced-captcha' ); ?></a>
+					<a href="https://devdiggers.com/product/woocommerce-advanced-captcha/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Lock them out automatically with Pro', 'devdiggers-captcha' ); ?></a>
 				</p>
 				<?php
 			}
@@ -282,7 +277,7 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 			$rows = $this->data['tables']['recent'];
 
 			if ( empty( $rows ) ) {
-				$this->ddwcac_render_no_data( esc_html__( 'All quiet', 'advanced-captcha' ), esc_html__( 'Failed attempts will appear here as they happen.', 'advanced-captcha' ) );
+				$this->ddwcac_render_no_data( esc_html__( 'All quiet', 'devdiggers-captcha' ), esc_html__( 'Failed attempts will appear here as they happen.', 'devdiggers-captcha' ) );
 				return;
 			}
 
@@ -306,7 +301,7 @@ if ( ! class_exists( 'DDWCAC_Dashboard_Template' ) ) {
 
 			DDFW_Dashboard::render_list( $items, '', false );
 			?>
-			<p class="ddfw-dash-list-footer"><a href="<?php echo esc_url( ddwcac_get_dashboard_url( [ 'menu' => 'logs' ] ) ); ?>"><?php esc_html_e( 'View all logs', 'advanced-captcha' ); ?></a></p>
+			<p class="ddfw-dash-list-footer"><a href="<?php echo esc_url( ddwcac_get_dashboard_url( [ 'menu' => 'logs' ] ) ); ?>"><?php esc_html_e( 'View all logs', 'devdiggers-captcha' ); ?></a></p>
 			<?php
 		}
 
