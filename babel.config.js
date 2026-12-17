@@ -26,7 +26,7 @@ module.exports = function( api ) {
 					[
 						'@wordpress/babel-plugin-makepot',
 						{
-							output: 'i18n/advanced-captcha.po',
+							output: 'i18n/devdiggers-captcha.po',
 						},
 					],
 				],

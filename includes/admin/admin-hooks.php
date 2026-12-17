@@ -2,7 +2,7 @@
 /**
  * This file handles all admin end action hooks.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 

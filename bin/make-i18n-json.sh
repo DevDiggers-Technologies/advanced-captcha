@@ -16,7 +16,7 @@ for T in `find i18n -name "*.pot"`
 		mv $T-build $T
 	done
 
-success "Successfully replaced development mappings with production files in advanced-captcha.pot 🎉 ";
+success "Successfully replaced development mappings with production files in devdiggers-captcha.pot 🎉 ";
 
 # Check for required version
 WPCLI_VERSION=`wp cli version 2>/dev/null | grep "WP-CLI" | cut -f2 -d' '`

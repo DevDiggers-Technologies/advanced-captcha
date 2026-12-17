@@ -2,7 +2,7 @@
 /**
  * Verification log data access.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -195,6 +195,20 @@ if ( ! class_exists( 'DDWCAC_Logs_Helper' ) ) {
 
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table, value prepared.
 			return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$this->table} WHERE status <> 'passed' ORDER BY id DESC LIMIT %d", $limit ), ARRAY_A );
+		}
+
+		/**
+		 * Visitor IPs containing a term, most recently seen first: one row per IP with its attempts and latest result.
+		 *
+		 * @param string $term  Part of an IP address.
+		 * @param int    $limit Rows.
+		 * @return array Rows of ip, status, created_at, total.
+		 */
+		public function ddwcac_search_ips( $term, $limit ) {
+			global $wpdb;
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Plugin table, values prepared.
+			return (array) $wpdb->get_results( $wpdb->prepare( "SELECT l.ip, l.status, l.created_at, m.total FROM {$this->table} l INNER JOIN ( SELECT MAX(id) AS last_id, COUNT(*) AS total FROM {$this->table} WHERE ip LIKE %s GROUP BY ip ORDER BY last_id DESC LIMIT %d ) m ON m.last_id = l.id ORDER BY l.id DESC", '%' . $wpdb->esc_like( $term ) . '%', absint( $limit ) ), ARRAY_A );
 		}
 
 		/**

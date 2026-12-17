@@ -2,7 +2,7 @@
 /**
  * Integration callbacks: render the widget inside each plugin's form, verify on submit.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 

@@ -54,10 +54,10 @@ if ( ! class_exists( 'DDFW_Admin' ) ) {
 			$menu_capability = ddfw_get_menu_capability();
 			$parent_slug     = ddfw_get_parent_menu_slug();
 
-			add_menu_page( esc_html__( 'DevDiggers Plugins', 'advanced-captcha' ), esc_html__( 'DevDiggers Plugins', 'advanced-captcha' ), $menu_capability, $parent_slug, [ $this, 'ddfw_get_main_dashboard' ], ddfw_get_devdiggers_plugin_menu_icon_src(), 56 );
+			add_menu_page( esc_html__( 'DevDiggers Plugins', 'devdiggers-captcha' ), esc_html__( 'DevDiggers Plugins', 'devdiggers-captcha' ), $menu_capability, $parent_slug, [ $this, 'ddfw_get_main_dashboard' ], ddfw_get_devdiggers_plugin_menu_icon_src(), 56 );
 
-			add_submenu_page( $parent_slug, esc_html__( 'Dashboard', 'advanced-captcha' ), esc_html__( 'Dashboard', 'advanced-captcha' ), $menu_capability, $parent_slug, [ $this, 'ddfw_get_main_dashboard' ] );
-			add_submenu_page( $parent_slug, esc_html__( 'Extensions', 'advanced-captcha' ), esc_html__( 'Extensions', 'advanced-captcha' ), $menu_capability, 'devdiggers-extensions', [ $this, 'ddfw_get_extensions_page' ] );
+			add_submenu_page( $parent_slug, esc_html__( 'Dashboard', 'devdiggers-captcha' ), esc_html__( 'Dashboard', 'devdiggers-captcha' ), $menu_capability, $parent_slug, [ $this, 'ddfw_get_main_dashboard' ] );
+			add_submenu_page( $parent_slug, esc_html__( 'Extensions', 'devdiggers-captcha' ), esc_html__( 'Extensions', 'devdiggers-captcha' ), $menu_capability, 'devdiggers-extensions', [ $this, 'ddfw_get_extensions_page' ] );
 		}
 
 		/**
@@ -78,11 +78,11 @@ if ( ! class_exists( 'DDFW_Admin' ) ) {
 			// The list comes from devdiggers.com, so it is only loaded after an administrator opts in on this page.
 			if ( isset( $_POST['ddfw_extensions_consent'] ) ) {
 				if ( empty( $_POST['ddfw_extensions_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ddfw_extensions_nonce'] ) ), 'ddfw_extensions_consent_action' ) ) {
-					wp_die( esc_html__( 'Security check failed.', 'advanced-captcha' ) );
+					wp_die( esc_html__( 'Security check failed.', 'devdiggers-captcha' ) );
 				}
 
 				if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'manage_woocommerce' ) ) {
-					wp_die( esc_html__( 'You are not allowed to change this setting.', 'advanced-captcha' ) );
+					wp_die( esc_html__( 'You are not allowed to change this setting.', 'devdiggers-captcha' ) );
 				}
 
 				if ( 'yes' === sanitize_key( wp_unslash( $_POST['ddfw_extensions_consent'] ) ) ) {

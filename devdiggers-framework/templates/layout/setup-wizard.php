@@ -35,13 +35,13 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
                     </svg>
                     <?php endif; ?>
                 </div>
-                <span class="ddfw-setup-wizard-header-title"><?php esc_html_e( 'Onboarding', 'advanced-captcha' ); ?></span>
+                <span class="ddfw-setup-wizard-header-title"><?php esc_html_e( 'Onboarding', 'devdiggers-captcha' ); ?></span>
             </div>
             <div class="ddfw-setup-wizard-step-counter">
                 <?php
                 printf(
                     /* translators: 1: current step number, 2: total steps */
-                    esc_html__( 'Step %1$s of %2$s', 'advanced-captcha' ),
+                    esc_html__( 'Step %1$s of %2$s', 'devdiggers-captcha' ),
                     '<span class="ddfw-current-step-number">' . esc_html( $current_num ) . '</span>',
                     esc_html( $total_steps )
                 );
@@ -59,9 +59,6 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
                     <form id="ddfw-setup-wizard-form" method="post" novalidate>
                         <?php foreach ( $steps as $id => $step ) : ?>
                             <div class="ddfw-setup-wizard-step-content <?php echo $current_step === $id ? '' : 'ddfw-hide'; ?>" data-step="<?php echo esc_attr( $id ); ?>">
-                                <?php if ( 'license' === $id ) : ?>
-                                    <hr class="wp-header-end" />
-                                <?php endif; ?>
 
                                 <?php if ( ! empty( $step['title'] ) || ! empty( $step['description'] ) ) : ?>
                                     <div class="ddfw-setup-wizard-step-intro">
@@ -86,7 +83,10 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
 
                                 <div class="ddfw-setup-wizard-actions">
                                     <div class="ddfw-setup-wizard-actions-left">
-                                        <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=' . $dashboard_page . '&setup-wizard-skipped=true' ), 'ddfw_skip_setup_wizard_' . $plugin_slug ) ); ?>" class="ddfw-setup-wizard-skip"><?php esc_html_e( 'Skip Setup', 'advanced-captcha' ); ?></a>
+                                        <?php // On the last step everything is saved: Finish and Skip would do the same. ?>
+                                        <?php if ( array_key_last( $steps ) !== $id ) : ?>
+                                            <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=' . $dashboard_page . '&setup-wizard-skipped=true' ), 'ddfw_skip_setup_wizard_' . $plugin_slug ) ); ?>" class="ddfw-setup-wizard-skip"><?php esc_html_e( 'Skip Setup', 'devdiggers-captcha' ); ?></a>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="ddfw-setup-wizard-actions-right">
                                         <?php if ( array_key_first( $steps ) !== $id ) : ?>
@@ -97,17 +97,17 @@ $dashboard_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GE
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M10 9V5L3 12L10 19V14.9C15 14.9 18.5 16.5 21 20C20 15 17 10 10 9Z"/>
                                                 </svg>
-                                                <?php esc_html_e( 'Go Back', 'advanced-captcha' ); ?>
+                                                <?php esc_html_e( 'Go Back', 'devdiggers-captcha' ); ?>
                                             </button>
                                         <?php endif; ?>
 
                                         <?php if ( array_key_last( $steps ) === $id ) : ?>
-                                            <button type="submit" class="button button-primary ddfw-setup-wizard-finish"><?php esc_html_e( 'Finish', 'advanced-captcha' ); ?></button>
+                                            <button type="submit" class="button button-primary ddfw-setup-wizard-finish"><?php esc_html_e( 'Finish', 'devdiggers-captcha' ); ?></button>
                                         <?php else : ?>
                                             <button type="submit" class="button button-primary ddfw-setup-wizard-next" data-next="<?php
                                                 $current_pos = array_search( $id, $step_keys );
                                                 echo esc_attr( $step_keys[ $current_pos + 1 ] );
-                                            ?>"><?php esc_html_e( 'Continue', 'advanced-captcha' ); ?></button>
+                                            ?>"><?php esc_html_e( 'Continue', 'devdiggers-captcha' ); ?></button>
                                         <?php endif; ?>
                                     </div>
                                 </div>

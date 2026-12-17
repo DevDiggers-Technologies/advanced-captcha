@@ -101,7 +101,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 				// Marks the input itself, without the browser's own validation ( a required field hidden
 				// by a toggle would block the form ), so scripts such as the date picker can tell.
 				$args['custom_attributes']['data-required'] = 'true';
-				$required        = '&nbsp;<abbr class="required" title="' . esc_attr__( 'required', 'advanced-captcha' ) . '">*</abbr>';
+				$required        = '&nbsp;<abbr class="required" title="' . esc_attr__( 'required', 'devdiggers-captcha' ) . '">*</abbr>';
 			} else {
 				$required = '';
 			}
@@ -135,6 +135,11 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 
 			if ( ! empty( $args['custom_attributes'] ) && is_array( $args['custom_attributes'] ) ) {
 				foreach ( $args['custom_attributes'] as $attribute => $attribute_value ) {
+					// Event handler attributes (onclick, onfocus...) would run script: never printed.
+					if ( 0 === stripos( (string) $attribute, 'on' ) ) {
+						continue;
+					}
+
 					$custom_attributes[] = esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
 				}
 			}
@@ -175,15 +180,15 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 					} else {
 						$data_label = ! empty( $args['label'] ) ? 'data-label="' . esc_attr( $args['label'] ) . '"' : '';
 						?>
-						<select id="billing_country" name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="country_to_state country_select <?php echo esc_attr( $default_input_class ); ?> <?php echo esc_attr( implode( ' ', $args['input_class'] ) ); ?>" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php echo esc_attr( $args['placeholder'] ? $args['placeholder'] : esc_attr__( 'Select a country / region&hellip;', 'advanced-captcha' ) ); ?>" <?php echo wp_kses_post( $data_label ); ?>>
-							<option value=""><?php esc_html_e( 'Select a country / region&hellip;', 'advanced-captcha' ); ?></option>
+						<select id="billing_country" name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="country_to_state country_select <?php echo esc_attr( $default_input_class ); ?> <?php echo esc_attr( implode( ' ', $args['input_class'] ) ); ?>" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php echo esc_attr( $args['placeholder'] ? $args['placeholder'] : esc_attr__( 'Select a country / region&hellip;', 'devdiggers-captcha' ) ); ?>" <?php echo wp_kses_post( $data_label ); ?>>
+							<option value=""><?php esc_html_e( 'Select a country / region&hellip;', 'devdiggers-captcha' ); ?></option>
 							<?php foreach ( $countries as $ckey => $cvalue ) : ?>
 								<option value="<?php echo esc_attr( $ckey ); ?>" <?php selected( $value, $ckey ); ?>><?php echo esc_html( $cvalue ); ?></option>
 							<?php endforeach; ?>
 						</select>
 						<noscript>
-							<button type="submit" name="woocommerce_checkout_update_totals" value="<?php esc_attr_e( 'Update country / region', 'advanced-captcha' ); ?>">
-								<?php esc_html_e( 'Update country / region', 'advanced-captcha' ); ?>
+							<button type="submit" name="woocommerce_checkout_update_totals" value="<?php esc_attr_e( 'Update country / region', 'devdiggers-captcha' ); ?>">
+								<?php esc_html_e( 'Update country / region', 'devdiggers-captcha' ); ?>
 							</button>
 						</noscript>
 						<?php
@@ -256,7 +261,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 							foreach ( $args['options'] as $option_key => $option_text ) {
 								if ( '' === $option_key ) {
 									if ( empty( $args['placeholder'] ) ) {
-										$args['placeholder'] = $option_text ? $option_text : esc_html__( 'Choose an option', 'advanced-captcha' );
+										$args['placeholder'] = $option_text ? $option_text : esc_html__( 'Choose an option', 'devdiggers-captcha' );
 									}
 									$custom_attributes[] = 'data-allow_clear="true"';
 								}
@@ -341,13 +346,13 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 								</div>
 								<?php // Which image this is: shown from CSS, so it follows plugins that swap the default too. ?>
 								<span class="ddfw-image-upload-text ddfw-image-state">
-									<strong class="is-custom"><?php esc_html_e( 'Your image', 'advanced-captcha' ); ?></strong>
-									<strong class="is-default"><?php esc_html_e( 'Default image', 'advanced-captcha' ); ?></strong>
-									<span class="is-default"><?php esc_html_e( 'Replace it with your own', 'advanced-captcha' ); ?></span>
+									<strong class="is-custom"><?php esc_html_e( 'Your image', 'devdiggers-captcha' ); ?></strong>
+									<strong class="is-default"><?php esc_html_e( 'Default image', 'devdiggers-captcha' ); ?></strong>
+									<span class="is-default"><?php esc_html_e( 'Replace it with your own', 'devdiggers-captcha' ); ?></span>
 								</span>
 								<div class="ddfw-image-actions">
-									<button type="button" class="button ddfw-upload-image-button" data-id="<?php echo esc_attr( $args['id'] ); ?>" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?>><?php esc_html_e( 'Replace', 'advanced-captcha' ); ?></button>
-									<button type="button" class="button-link ddfw-remove-image-button <?php echo esc_attr( $args['default_image'] && ! $value ? 'ddfw-hide' : '' ); ?>" data-id="<?php echo esc_attr( $args['id'] ); ?>" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?>><?php esc_html_e( 'Remove', 'advanced-captcha' ); ?></button>
+									<button type="button" class="button ddfw-upload-image-button" data-id="<?php echo esc_attr( $args['id'] ); ?>" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?>><?php esc_html_e( 'Replace', 'devdiggers-captcha' ); ?></button>
+									<button type="button" class="button-link ddfw-remove-image-button <?php echo esc_attr( $args['default_image'] && ! $value ? 'ddfw-hide' : '' ); ?>" data-id="<?php echo esc_attr( $args['id'] ); ?>" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?>><?php esc_html_e( 'Remove', 'devdiggers-captcha' ); ?></button>
 								</div>
 							</div>
 							<div class="ddfw-image-upload-wrapper <?php echo esc_attr( $value || $args['default_image'] ? 'ddfw-hide' : '' ); ?>">
@@ -355,8 +360,8 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 								<button type="button" class="ddfw-upload-image-button ddfw-image-dropzone" data-id="<?php echo esc_attr( $args['id'] ); ?>" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?>>
 									<span class="ddfw-upload-icon-wrapper"><?php echo $image_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup. ?></span>
 									<span class="ddfw-image-upload-text">
-										<strong><?php esc_html_e( 'Upload image', 'advanced-captcha' ); ?></strong>
-										<span><?php esc_html_e( 'From your media library', 'advanced-captcha' ); ?></span>
+										<strong><?php esc_html_e( 'Upload image', 'devdiggers-captcha' ); ?></strong>
+										<span><?php esc_html_e( 'From your media library', 'devdiggers-captcha' ); ?></span>
 									</span>
 								</button>
 								<input type="hidden" name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" value="<?php echo esc_attr( $value ); ?>" />
@@ -379,7 +384,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 				case 'products':
 					ob_start();
 					?>
-					<select name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="<?php echo esc_attr( $default_input_class ); ?> ddfw-products" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php esc_attr_e( 'Search by name', 'advanced-captcha' ); ?>">
+					<select name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="<?php echo esc_attr( $default_input_class ); ?> ddfw-products" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php esc_attr_e( 'Search by name', 'devdiggers-captcha' ); ?>">
 						<?php
 						if ( ! empty( $value ) ) {
 							if ( is_array( $value ) ) {
@@ -409,7 +414,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 				case 'categories':
 					ob_start();
 					?>
-					<select name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="<?php echo esc_attr( $default_input_class ); ?> ddfw-categories" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php esc_attr_e( 'Search by name', 'advanced-captcha' ); ?>">
+					<select name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="<?php echo esc_attr( $default_input_class ); ?> ddfw-categories" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php esc_attr_e( 'Search by name', 'devdiggers-captcha' ); ?>">
 						<?php
 						if ( ! empty( $value ) ) {
 							if ( is_array( $value ) ) {
@@ -438,7 +443,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 				case 'users':
 					ob_start();
 					?>
-					<select name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="<?php echo esc_attr( $default_input_class ); ?> ddfw-users" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php esc_attr_e( 'Search Users', 'advanced-captcha' ); ?>">
+					<select name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $args['id'] ); ?>" class="<?php echo esc_attr( $default_input_class ); ?> ddfw-users" <?php echo wp_kses_data( implode( ' ', $custom_attributes ) ); ?> data-placeholder="<?php esc_attr_e( 'Search Users', 'devdiggers-captcha' ); ?>">
 						<?php
 						if ( ! empty( $value ) ) {
 							if ( is_array( $value ) ) {
@@ -488,7 +493,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 										<?php echo ! empty( $column['class'] ) ? 'class="' . esc_attr( implode( ' ', (array) $column['class'] ) ) . '"' : ''; ?>
 										<?php echo ! empty( $column['placeholder'] ) ? 'placeholder="' . esc_attr( $column['placeholder'] ) . '"' : ''; ?>
 										<?php echo isset( $column['min'] ) ? 'min="' . esc_attr( $column['min'] ) . '"' : ''; ?>
-										<?php echo ! empty( $column['custom_attributes'] ) ? implode( ' ', array_map( fn( $k, $v ) => esc_attr( $k ) . '="' . esc_attr( $v ) . '"', array_keys( $column['custom_attributes'] ), $column['custom_attributes'] ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each name and value is escaped above. ?>
+										<?php echo ! empty( $column['custom_attributes'] ) ? implode( ' ', array_map( fn( $k, $v ) => 0 === stripos( (string) $k, 'on' ) ? '' : esc_attr( $k ) . '="' . esc_attr( $v ) . '"', array_keys( $column['custom_attributes'] ), $column['custom_attributes'] ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each name and value is escaped above; on* names are dropped. ?>
 									/>
 									<?php echo wp_kses_post( isset( $column['suffix'] ) ? $column['suffix'] : '' ); ?>
 								</<?php echo esc_attr( $wrapper ); ?>>
@@ -511,7 +516,7 @@ if ( ! class_exists( 'DDFW_Form_Field' ) ) {
 						class="regular-text"
 						name="<?php echo esc_attr( $args['name'] ); ?>"
 						multiple
-						data-placeholder="<?php esc_attr_e( 'Search by role', 'advanced-captcha' ); ?>"
+						data-placeholder="<?php esc_attr_e( 'Search by role', 'devdiggers-captcha' ); ?>"
 					>
 						<?php
 						if ( ! empty( $all_roles ) ) {

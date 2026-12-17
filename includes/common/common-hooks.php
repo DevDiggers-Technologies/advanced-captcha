@@ -2,7 +2,7 @@
 /**
  * Hooks that run on every request type: log cleanup and the built-in challenge refresh.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 

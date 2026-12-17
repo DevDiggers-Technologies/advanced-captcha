@@ -2,7 +2,7 @@
 /**
  * Verification logs list table.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -106,11 +106,11 @@ if ( ! class_exists( 'DDWCAC_Logs_List_Template' ) ) {
 		public function get_columns() {
 			return [
 				'cb'         => '<input type="checkbox" />',
-				'status'     => esc_html__( 'Result', 'advanced-captcha' ),
-				'form'       => esc_html__( 'Form & Page', 'advanced-captcha' ),
-				'ip'         => esc_html__( 'Visitor', 'advanced-captcha' ),
-				'provider'   => esc_html__( 'Provider', 'advanced-captcha' ),
-				'created_at' => esc_html__( 'Date', 'advanced-captcha' ),
+				'status'     => esc_html__( 'Result', 'devdiggers-captcha' ),
+				'form'       => esc_html__( 'Form & Page', 'devdiggers-captcha' ),
+				'ip'         => esc_html__( 'Visitor', 'devdiggers-captcha' ),
+				'provider'   => esc_html__( 'Provider', 'devdiggers-captcha' ),
+				'created_at' => esc_html__( 'Date', 'devdiggers-captcha' ),
 			];
 		}
 
@@ -144,21 +144,21 @@ if ( ! class_exists( 'DDWCAC_Logs_List_Template' ) ) {
 			$counts  = $this->helper->ddwcac_get_status_counts();
 			?>
 			<div class="alignleft actions">
-				<label class="screen-reader-text" for="ddwcac-status-filter"><?php esc_html_e( 'Filter by result', 'advanced-captcha' ); ?></label>
-				<select name="status" id="ddwcac-status-filter" data-placeholder="<?php esc_attr_e( 'All results', 'advanced-captcha' ); ?>">
-					<option value=""><?php esc_html_e( 'All results', 'advanced-captcha' ); ?></option>
+				<label class="screen-reader-text" for="ddwcac-status-filter"><?php esc_html_e( 'Filter by result', 'devdiggers-captcha' ); ?></label>
+				<select name="status" id="ddwcac-status-filter" data-placeholder="<?php esc_attr_e( 'All results', 'devdiggers-captcha' ); ?>">
+					<option value=""><?php esc_html_e( 'All results', 'devdiggers-captcha' ); ?></option>
 					<?php foreach ( ddwcac_get_status_labels() as $key => $label ) : ?>
 						<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $filters['status'], $key ); ?>><?php echo esc_html( $label . ' (' . number_format_i18n( $counts[ $key ] ?? 0 ) . ')' ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<label class="screen-reader-text" for="ddwcac-form-filter"><?php esc_html_e( 'Filter by form', 'advanced-captcha' ); ?></label>
-				<select name="form" id="ddwcac-form-filter" data-placeholder="<?php esc_attr_e( 'All forms', 'advanced-captcha' ); ?>">
-					<option value=""><?php esc_html_e( 'All forms', 'advanced-captcha' ); ?></option>
+				<label class="screen-reader-text" for="ddwcac-form-filter"><?php esc_html_e( 'Filter by form', 'devdiggers-captcha' ); ?></label>
+				<select name="form" id="ddwcac-form-filter" data-placeholder="<?php esc_attr_e( 'All forms', 'devdiggers-captcha' ); ?>">
+					<option value=""><?php esc_html_e( 'All forms', 'devdiggers-captcha' ); ?></option>
 					<?php foreach ( ddwcac_get_form_labels() as $key => $label ) : ?>
 						<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $current, $key ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<?php submit_button( esc_html__( 'Filter', 'advanced-captcha' ), '', 'filter_action', false ); ?>
+				<?php submit_button( esc_html__( 'Filter', 'devdiggers-captcha' ), '', 'filter_action', false ); ?>
 			</div>
 			<?php
 		}
@@ -169,7 +169,7 @@ if ( ! class_exists( 'DDWCAC_Logs_List_Template' ) ) {
 		 * @return array
 		 */
 		protected function get_bulk_actions() {
-			return [ 'delete' => esc_html__( 'Delete', 'advanced-captcha' ) ];
+			return [ 'delete' => esc_html__( 'Delete', 'devdiggers-captcha' ) ];
 		}
 
 		/**
@@ -214,11 +214,11 @@ if ( ! class_exists( 'DDWCAC_Logs_List_Template' ) ) {
 							's'    => $item['ip'],
 						]
 					)
-				) . '">' . esc_html__( 'Show all', 'advanced-captcha' ) . '</a>',
-				'<a href="' . esc_url( $this->ddwcac_action_url( $trusted ? 'disallow' : 'allow', $item['ip'] ) ) . '">' . ( $trusted ? esc_html__( 'Untrust', 'advanced-captcha' ) : esc_html__( 'Trust IP', 'advanced-captcha' ) ) . '</a>',
+				) . '">' . esc_html__( 'Show all', 'devdiggers-captcha' ) . '</a>',
+				'<a href="' . esc_url( $this->ddwcac_action_url( $trusted ? 'disallow' : 'allow', $item['ip'] ) ) . '">' . ( $trusted ? esc_html__( 'Untrust', 'devdiggers-captcha' ) : esc_html__( 'Trust IP', 'devdiggers-captcha' ) ) . '</a>',
 			];
 
-			return '<div class="ddwcac-ip-line"><code>' . esc_html( $item['ip'] ) . '</code>' . ( $trusted ? '<span class="ddwcac-tag">' . esc_html__( 'Trusted', 'advanced-captcha' ) . '</span>' : '' ) . '</div><div class="ddwcac-ip-actions">' . implode( '', $actions ) . '</div>';
+			return '<div class="ddwcac-ip-line"><code>' . esc_html( $item['ip'] ) . '</code>' . ( $trusted ? '<span class="ddwcac-tag">' . esc_html__( 'Trusted', 'devdiggers-captcha' ) . '</span>' : '' ) . '</div><div class="ddwcac-ip-actions">' . implode( '', $actions ) . '</div>';
 		}
 
 		/**
@@ -257,7 +257,7 @@ if ( ! class_exists( 'DDWCAC_Logs_List_Template' ) ) {
 					return '<strong>' . esc_html( ddwcac_get_form_labels()[ $item['form'] ] ?? $item['form'] ) . '</strong>' . $page;
 				case 'provider':
 					$providers = [
-						'builtin'    => esc_html__( 'Built-in', 'advanced-captcha' ),
+						'builtin'    => esc_html__( 'Built-in', 'devdiggers-captcha' ),
 						'google'     => 'reCAPTCHA',
 						'cloudflare' => 'Turnstile',
 						'h'          => 'hCaptcha',
@@ -276,7 +276,7 @@ if ( ! class_exists( 'DDWCAC_Logs_List_Template' ) ) {
 		 * @return void
 		 */
 		public function no_items() {
-			esc_html_e( 'No CAPTCHA verifications logged yet. Entries appear here as visitors submit protected forms.', 'advanced-captcha' );
+			esc_html_e( 'No CAPTCHA verifications logged yet. Entries appear here as visitors submit protected forms.', 'devdiggers-captcha' );
 		}
 	}
 }

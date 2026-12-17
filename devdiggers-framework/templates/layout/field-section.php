@@ -13,6 +13,11 @@ use DevDiggers\Framework\Includes\DDFW_SVG;
 defined( 'ABSPATH' ) || exit(); // Exit if accessed directly.
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template scope variables are local include variables.
+// The header search reads settings tabs without drawing them (plugins that include this template directly).
+if ( DevDiggers\Framework\Includes\DDFW_Search::reading( $args ?? [] ) ) {
+	return;
+}
+
 if ( ! empty( $args ) && is_array( $args ) ) {
 	foreach ( $args as $key => $arg ) {
 		// A group made only of after_header_html (an upgrade block, a notice, a custom table)
@@ -24,7 +29,7 @@ if ( ! empty( $args ) && is_array( $args ) ) {
 			continue;
 		}
 		?>
-		<div class="ddfw-fields-section <?php echo esc_attr( $arg[ 'class' ] ?? '' ); ?>" id="<?php echo esc_attr( $arg[ 'id' ] ?? '' ); ?>">
+		<div class="ddfw-fields-section <?php echo esc_attr( $arg[ 'class' ] ?? '' ); ?>" <?php echo ! empty( $arg['id'] ) ? 'id="' . esc_attr( $arg['id'] ) . '"' : ''; ?>>
 			<?php
 			if ( ! empty( $arg[ 'header' ] ) && is_array( $arg[ 'header' ] ) ) {
 				ddfw_fields_heading( $arg[ 'header' ] );
@@ -54,14 +59,14 @@ if ( ! empty( $args ) && is_array( $args ) ) {
 				?>
 				<p class="submit <?php echo esc_attr( $submit_button[ 'button_parent_class' ] ?? '' ); ?>">
 					<?php wp_nonce_field( "{$submit_button['name']}_nonce_action", "{$submit_button['name']}_nonce" ); ?>
-					<button type="submit" id="<?php echo esc_attr( $arg[ 'id' ] ?? '' ) ?>" name="<?php echo esc_attr( $submit_button['name'] ); ?>" class="button button-primary <?php echo esc_attr( $arg[ 'class' ] ?? '' ) ?>" value="<?php echo esc_attr( ! empty( $submit_button[ 'value' ] ? $submit_button[ 'value' ] : __( 'Save', 'advanced-captcha' ) ) ); ?>">
+					<button type="submit" id="<?php echo esc_attr( $arg[ 'id' ] ?? '' ) ?>" name="<?php echo esc_attr( $submit_button['name'] ); ?>" class="button button-primary <?php echo esc_attr( $arg[ 'class' ] ?? '' ) ?>" value="<?php echo esc_attr( ! empty( $submit_button[ 'value' ] ? $submit_button[ 'value' ] : __( 'Save', 'devdiggers-captcha' ) ) ); ?>">
 						<?php
 						DDFW_SVG::get_svg_icon(
 							'circle-check',
 							false,
 							[ 'size' => 15 ]
 						);
-						echo esc_html( ! empty( $submit_button[ 'value' ] ) ? $submit_button[ 'value' ] : __( 'Save', 'advanced-captcha' ) ); ?>
+						echo esc_html( ! empty( $submit_button[ 'value' ] ) ? $submit_button[ 'value' ] : __( 'Save', 'devdiggers-captcha' ) ); ?>
 					</button>
 				</p>
 				<?php

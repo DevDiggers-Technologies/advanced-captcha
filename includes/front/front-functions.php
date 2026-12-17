@@ -2,7 +2,7 @@
 /**
  * This file handles all front end action callbacks.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -38,7 +38,7 @@ if ( ! class_exists( 'DDWCAC_Front_Functions' ) ) {
 		 * @return string
 		 */
 		protected function ddwcac_error_html( $message ) {
-			return '<strong>' . esc_html__( 'Error:', 'advanced-captcha' ) . '</strong> ' . esc_html( $message );
+			return '<strong>' . esc_html__( 'Error:', 'devdiggers-captcha' ) . '</strong> ' . esc_html( $message );
 		}
 
 		/**
@@ -220,7 +220,7 @@ if ( ! class_exists( 'DDWCAC_Front_Functions' ) ) {
 			if ( ! $response['success'] ) {
 				wp_die(
 					'<p>' . wp_kses_post( $this->ddwcac_error_html( $response['message'] ) ) . '</p>',
-					esc_html__( 'CAPTCHA verification failed', 'advanced-captcha' ),
+					esc_html__( 'CAPTCHA verification failed', 'devdiggers-captcha' ),
 					[
 						'response'  => 403,
 						'back_link' => true,

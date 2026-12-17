@@ -2,7 +2,7 @@
 /**
  * File handler
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 

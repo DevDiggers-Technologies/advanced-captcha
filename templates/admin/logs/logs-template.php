@@ -2,7 +2,7 @@
 /**
  * Logs screen.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -38,14 +38,14 @@ if ( ! class_exists( 'DDWCAC_Logs_Template' ) ) {
 				'ddwcac_nonce'
 			);
 			?>
-			<h1 class="wp-heading-inline"><?php esc_html_e( 'Verification Logs', 'advanced-captcha' ); ?></h1>
-			<a href="<?php echo esc_url( $clear_url ); ?>" class="page-title-action button ddwcac-clear-logs"><?php esc_html_e( 'Clear All Logs', 'advanced-captcha' ); ?></a>
+			<h1 class="wp-heading-inline"><?php esc_html_e( 'Verification Logs', 'devdiggers-captcha' ); ?></h1>
+			<a href="<?php echo esc_url( $clear_url ); ?>" class="page-title-action button ddwcac-clear-logs"><?php esc_html_e( 'Clear All Logs', 'devdiggers-captcha' ); ?></a>
 			<hr class="wp-header-end" />
 			<form method="get">
 				<input type="hidden" name="page" value="<?php echo esc_attr( DDWCAC_DASHBOARD_PAGE ); ?>" />
 				<input type="hidden" name="menu" value="logs" />
 				<?php
-				$list_table->search_box( esc_html__( 'Search', 'advanced-captcha' ), 'ddwcac-log-search' );
+				$list_table->search_box( esc_html__( 'Search', 'devdiggers-captcha' ), 'ddwcac-log-search' );
 				$list_table->display();
 				?>
 			</form>
@@ -60,7 +60,7 @@ if ( ! class_exists( 'DDWCAC_Logs_Template' ) ) {
 		 */
 		protected function ddwcac_print_notice( $configuration ) {
 			if ( 'yes' !== $configuration['logging_enabled'] ) {
-				ddfw_print_notification( esc_html__( 'Logging is switched off in Configuration > Advanced, so new attempts are not recorded.', 'advanced-captcha' ), 'warning', false );
+				ddfw_print_notification( esc_html__( 'Logging is switched off in Configuration > Advanced, so new attempts are not recorded.', 'devdiggers-captcha' ), 'warning', false );
 			}
 
 			self::ddwcac_print_action_notice();
@@ -75,16 +75,16 @@ if ( ! class_exists( 'DDWCAC_Logs_Template' ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display of the finished action.
 			$notice   = isset( $_GET['ddwcac-notice'] ) ? sanitize_key( wp_unslash( $_GET['ddwcac-notice'] ) ) : '';
 			$messages = [
-				'delete-done'   => esc_html__( 'Selected log entries deleted.', 'advanced-captcha' ),
-				'clear-done'    => esc_html__( 'All log entries deleted.', 'advanced-captcha' ),
-				'allow-done'    => esc_html__( 'Added to the trusted list.', 'advanced-captcha' ),
-				'disallow-done' => esc_html__( 'Removed from the trusted list.', 'advanced-captcha' ),
+				'delete-done'   => esc_html__( 'Selected log entries deleted.', 'devdiggers-captcha' ),
+				'clear-done'    => esc_html__( 'All log entries deleted.', 'devdiggers-captcha' ),
+				'allow-done'    => esc_html__( 'Added to the trusted list.', 'devdiggers-captcha' ),
+				'disallow-done' => esc_html__( 'Removed from the trusted list.', 'devdiggers-captcha' ),
 			];
 
 			if ( isset( $messages[ $notice ] ) ) {
 				ddfw_print_notification( $messages[ $notice ], 'success' );
 			} elseif ( '-invalid-ip' === substr( $notice, -11 ) ) {
-				ddfw_print_notification( esc_html__( 'Enter a valid IP address, wildcard (203.0.113.*) or CIDR range (203.0.113.0/24).', 'advanced-captcha' ), 'error' );
+				ddfw_print_notification( esc_html__( 'Enter a valid IP address, wildcard (203.0.113.*) or CIDR range (203.0.113.0/24).', 'devdiggers-captcha' ), 'error' );
 			}
 		}
 	}

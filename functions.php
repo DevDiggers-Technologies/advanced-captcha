@@ -1,25 +1,25 @@
 <?php
 /**
- * Plugin Name: Advanced CAPTCHA
+ * Plugin Name: DevDiggers CAPTCHA
  * Description: Stop spam, fake signups and login bots on WordPress and WooCommerce with a no-keys built-in CAPTCHA, Cloudflare Turnstile, Google reCAPTCHA or hCaptcha, plus an invisible honeypot and a live security dashboard.
  * Plugin URI: https://devdiggers.com/product/woocommerce-advanced-captcha/
  * Author: DevDiggers
  * Author URI: https://devdiggers.com/
- * Version: 1.1.0
- * Text Domain: advanced-captcha
+ * Version: 1.0.0
+ * Text Domain: devdiggers-captcha
  * Domain Path: /i18n
  * Requires at least: 6.9
  * Requires PHP: 7.4
  * WC requires at least: 9.0
- * WC tested up to: 11.2
+ * WC tested up to: 11.3
  * DevDiggersPrefix: ddwcac
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  */
 
-// ddwcac: Advanced CAPTCHA.
+// ddwcac: DevDiggers CAPTCHA.
 
 use DDWCAdvancedCAPTCHA\Includes\DDWCAC_File_Handler;
 
@@ -54,7 +54,7 @@ if ( ! class_exists( 'DDWCAC_Free_Init' ) ) {
 		public static function define_constants() {
 			defined( 'DDWCAC_PLUGIN_FILE' ) || define( 'DDWCAC_PLUGIN_FILE', plugin_dir_path( __FILE__ ) );
 			defined( 'DDWCAC_PLUGIN_URL' ) || define( 'DDWCAC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-			defined( 'DDWCAC_PLUGIN_SLUG' ) || define( 'DDWCAC_PLUGIN_SLUG', 'advanced-captcha' );
+			defined( 'DDWCAC_PLUGIN_SLUG' ) || define( 'DDWCAC_PLUGIN_SLUG', 'devdiggers-captcha' );
 			defined( 'DDWCAC_DASHBOARD_PAGE' ) || define( 'DDWCAC_DASHBOARD_PAGE', 'ddwcac-dashboard' );
 		}
 
@@ -96,9 +96,9 @@ if ( ! class_exists( 'DDWCAC_Free_Init' ) ) {
 			if ( ( $on_plugin_page || wp_doing_ajax() ) && class_exists( '\DevDiggers\Framework\Includes\DDFW_Review_Notice' ) ) {
 				new \DevDiggers\Framework\Includes\DDFW_Review_Notice(
 					[
-						'plugin_name'   => esc_html__( 'Advanced CAPTCHA', 'advanced-captcha' ),
+						'plugin_name'   => esc_html__( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ),
 						'plugin_prefix' => 'ddwcac',
-						'review_url'    => 'https://wordpress.org/support/plugin/advanced-captcha/reviews/#new-post',
+						'review_url'    => 'https://wordpress.org/support/plugin/devdiggers-captcha/reviews/#new-post',
 					]
 				);
 			}
@@ -112,10 +112,10 @@ if ( ! class_exists( 'DDWCAC_Free_Init' ) ) {
 		 */
 		public function ddwcac_plugin_settings_link( $links ) {
 			$action_links = [
-				'dashboard'     => '<a href="' . esc_url( admin_url( 'admin.php?page=' . DDWCAC_DASHBOARD_PAGE ) ) . '">' . esc_html__( 'Dashboard', 'advanced-captcha' ) . '</a>',
-				'configuration' => '<a href="' . esc_url( admin_url( 'admin.php?page=' . DDWCAC_DASHBOARD_PAGE . '&menu=configuration' ) ) . '">' . esc_html__( 'Configuration', 'advanced-captcha' ) . '</a>',
-				'setup-wizard'  => '<a href="' . esc_url( admin_url( 'admin.php?page=' . DDWCAC_DASHBOARD_PAGE . '&setup-wizard=true' ) ) . '">' . esc_html__( 'Setup Wizard', 'advanced-captcha' ) . '</a>',
-				'upgrade'       => '<a href="' . esc_url( 'https://devdiggers.com/product/woocommerce-advanced-captcha/' ) . '" style="color: #0256ff; font-weight: bold;" target="_blank">' . esc_html__( 'Upgrade to Pro', 'advanced-captcha' ) . '</a>',
+				'dashboard'     => '<a href="' . esc_url( admin_url( 'admin.php?page=' . DDWCAC_DASHBOARD_PAGE ) ) . '">' . esc_html__( 'Dashboard', 'devdiggers-captcha' ) . '</a>',
+				'configuration' => '<a href="' . esc_url( admin_url( 'admin.php?page=' . DDWCAC_DASHBOARD_PAGE . '&menu=configuration' ) ) . '">' . esc_html__( 'Configuration', 'devdiggers-captcha' ) . '</a>',
+				'setup-wizard'  => '<a href="' . esc_url( admin_url( 'admin.php?page=' . DDWCAC_DASHBOARD_PAGE . '&setup-wizard=true' ) ) . '">' . esc_html__( 'Setup Wizard', 'devdiggers-captcha' ) . '</a>',
+				'upgrade'       => '<a href="' . esc_url( 'https://devdiggers.com/product/woocommerce-advanced-captcha/' ) . '" style="color: #0256ff; font-weight: bold;" target="_blank">' . esc_html__( 'Upgrade to Pro', 'devdiggers-captcha' ) . '</a>',
 			];
 
 			return array_merge( $action_links, $links );
@@ -133,9 +133,9 @@ if ( ! class_exists( 'DDWCAC_Free_Init' ) ) {
 				$links = array_merge(
 					$links,
 					[
-						'support'       => '<a href="' . esc_url( 'https://wordpress.org/support/plugin/advanced-captcha/' ) . '" target="_blank">' . esc_html__( 'Support', 'advanced-captcha' ) . '</a>',
-						'documentation' => '<a href="' . esc_url( 'https://docs.devdiggers.com/advanced-captcha/' ) . '" target="_blank">' . esc_html__( 'Documentation', 'advanced-captcha' ) . '</a>',
-						'review'        => '<a href="' . esc_url( 'https://wordpress.org/support/plugin/advanced-captcha/reviews/#new-post' ) . '" target="_blank">' . esc_html__( 'Rate the plugin', 'advanced-captcha' ) . '</a>',
+						'support'       => '<a href="' . esc_url( 'https://wordpress.org/support/plugin/devdiggers-captcha/' ) . '" target="_blank">' . esc_html__( 'Support', 'devdiggers-captcha' ) . '</a>',
+						'documentation' => '<a href="' . esc_url( 'https://docs.devdiggers.com/advanced-captcha/' ) . '" target="_blank">' . esc_html__( 'Documentation', 'devdiggers-captcha' ) . '</a>',
+						'review'        => '<a href="' . esc_url( 'https://wordpress.org/support/plugin/devdiggers-captcha/reviews/#new-post' ) . '" target="_blank">' . esc_html__( 'Rate the plugin', 'devdiggers-captcha' ) . '</a>',
 					]
 				);
 			}
@@ -148,7 +148,7 @@ if ( ! class_exists( 'DDWCAC_Free_Init' ) ) {
 add_action(
 	'plugins_loaded',
 	function () {
-		// Advanced CAPTCHA Pro is active: it carries every Free feature, so this copy stays out.
+		// DevDiggers CAPTCHA Pro is active: it carries every Free feature, so this copy stays out.
 		if ( class_exists( 'DDWCAC_Init' ) ) {
 			return;
 		}

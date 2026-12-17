@@ -153,7 +153,7 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 				'authorization_servers'    => [ self::issuer() ],
 				'bearer_methods_supported' => [ 'header' ],
 				'scopes_supported'         => [ 'mcp' ],
-				'resource_name'            => __( 'DevDiggers MCP Server', 'advanced-captcha' ),
+				'resource_name'            => __( 'DevDiggers MCP Server', 'devdiggers-captcha' ),
 			];
 		}
 
@@ -324,11 +324,11 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 			$name = $request->get_param( 'client_name' );
 
 			if ( ! is_array( $uris ) || ! $uris || count( $uris ) > 5 || count( array_filter( $uris, [ __CLASS__, 'is_valid_redirect' ] ) ) !== count( $uris ) ) {
-				return self::error( 'invalid_redirect_uri', __( 'Give one to five https, loopback or app redirect URIs.', 'advanced-captcha' ) );
+				return self::error( 'invalid_redirect_uri', __( 'Give one to five https, loopback or app redirect URIs.', 'devdiggers-captcha' ) );
 			}
 
 			$name    = is_string( $name ) ? trim( sanitize_text_field( $name ) ) : '';
-			$name    = mb_substr( '' !== $name ? $name : __( 'AI app', 'advanced-captcha' ), 0, 60 );
+			$name    = mb_substr( '' !== $name ? $name : __( 'AI app', 'devdiggers-captcha' ), 0, 60 );
 			$clients = $this->get_clients();
 
 			// Full: make room by dropping the oldest app nobody approved. Approved apps are never pushed out.
@@ -341,7 +341,7 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 				);
 
 				if ( ! $pending ) {
-					return self::error( 'temporarily_unavailable', __( 'Too many apps are registered. Revoke unused connections first.', 'advanced-captcha' ), 503 );
+					return self::error( 'temporarily_unavailable', __( 'Too many apps are registered. Revoke unused connections first.', 'devdiggers-captcha' ), 503 );
 				}
 
 				uasort(
@@ -390,14 +390,29 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 		 * @return array
 		 */
 		protected static function read_request( $source ) {
-			$request = [];
+			$source = is_array( $source ) ? $source : [];
+			$field  = function ( $key ) use ( $source ) {
+				$value = isset( $source[ $key ] ) && is_string( $source[ $key ] ) ? $source[ $key ] : '';
+				return strlen( $value ) <= 2000 ? $value : '';
+			};
+			$state  = $field( 'state' );
+			$scopes = array_filter( array_map( 'sanitize_key', explode( ' ', sanitize_text_field( $field( 'scope' ) ) ) ) );
 
-			foreach ( [ 'client_id', 'redirect_uri', 'response_type', 'code_challenge', 'code_challenge_method', 'state', 'scope', 'resource' ] as $key ) {
-				$value           = isset( $source[ $key ] ) && is_string( $source[ $key ] ) ? $source[ $key ] : '';
-				$request[ $key ] = strlen( $value ) <= 2000 && ! preg_match( '/[\x00-\x1F\x7F]/', $value ) ? $value : '';
-			}
-
-			return $request;
+			return [
+				// The UUID issued when the app registered.
+				'client_id'             => preg_replace( '/[^a-f0-9-]/', '', strtolower( $field( 'client_id' ) ) ),
+				// Used only after an exact match with an address the app registered, so app schemes such as claude:// stay intact.
+				'redirect_uri'          => sanitize_text_field( $field( 'redirect_uri' ) ),
+				'response_type'         => sanitize_key( $field( 'response_type' ) ),
+				// PKCE: base64url characters only.
+				'code_challenge'        => preg_replace( '/[^A-Za-z0-9_-]/', '', $field( 'code_challenge' ) ),
+				'code_challenge_method' => preg_replace( '/[^A-Za-z0-9]/', '', $field( 'code_challenge_method' ) ),
+				// OAuth requires the opaque state to go back to the app unchanged, so it is validated, not rewritten:
+				// anything other than printable ASCII is dropped.
+				'state'                 => preg_match( '/^[\x21-\x7E]*$/', $state ) ? $state : '',
+				'scope'                 => implode( ' ', $scopes ),
+				'resource'              => esc_url_raw( $field( 'resource' ) ),
+			];
 		}
 
 		/**
@@ -412,7 +427,7 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 			$clients = $this->get_clients();
 
 			if ( ! isset( $clients[ $params['client_id'] ] ) || ! self::redirect_allowed( $clients[ $params['client_id'] ], $params['redirect_uri'] ) ) {
-				return new WP_Error( 'invalid_request', __( 'Unknown app or return address. Start the connection again from your AI app.', 'advanced-captcha' ), [ 'status' => 400 ] );
+				return new WP_Error( 'invalid_request', __( 'Unknown app or return address. Start the connection again from your AI app.', 'devdiggers-captcha' ), [ 'status' => 400 ] );
 			}
 
 			$response = new WP_REST_Response( null, 302 );
@@ -475,7 +490,7 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 			$client  = isset( $clients[ $params['client_id'] ] ) ? $clients[ $params['client_id'] ] : null;
 
 			if ( ! $client || ! self::redirect_allowed( $client, $params['redirect_uri'] ) ) {
-				wp_die( esc_html__( 'Unknown app or return address. Start the connection again from your AI app.', 'advanced-captcha' ), esc_html__( 'Connection failed', 'advanced-captcha' ), [ 'response' => 400 ] );
+				wp_die( esc_html__( 'Unknown app or return address. Start the connection again from your AI app.', 'devdiggers-captcha' ), esc_html__( 'Connection failed', 'devdiggers-captcha' ), [ 'response' => 400 ] );
 			}
 
 			$error = '';
@@ -499,7 +514,7 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 			}
 
 			if ( ! DDFW_MCP::instance()->can_connect() ) {
-				wp_die( esc_html__( 'Your account can not connect AI apps to this store. Ask an administrator.', 'advanced-captcha' ), esc_html__( 'Not allowed', 'advanced-captcha' ), [ 'response' => 403 ] );
+				wp_die( esc_html__( 'Your account can not connect AI apps to this store. Ask an administrator.', 'devdiggers-captcha' ), esc_html__( 'Not allowed', 'devdiggers-captcha' ), [ 'response' => 403 ] );
 			}
 
 			if ( ! $is_post ) {
@@ -553,14 +568,14 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 		 */
 		public static function describe_redirect( $uri ) {
 			if ( self::is_loopback( $uri ) ) {
-				return [ __( 'an app on this computer', 'advanced-captcha' ), true ];
+				return [ __( 'an app on this computer', 'devdiggers-captcha' ), true ];
 			}
 
 			$parts = wp_parse_url( $uri );
 
 			if ( 'https' !== strtolower( $parts['scheme'] ) ) {
 				/* translators: %s: app scheme, such as cursor. */
-				return [ sprintf( __( 'the %s app on this computer', 'advanced-captcha' ), $parts['scheme'] ), true ];
+				return [ sprintf( __( 'the %s app on this computer', 'devdiggers-captcha' ), $parts['scheme'] ), true ];
 			}
 
 			$host = strtolower( $parts['host'] );
@@ -674,11 +689,11 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 				$verifier = $param( 'code_verifier' );
 
 				if ( ! is_array( $code ) || ! hash_equals( $code['client'], $client_id ) || $code['redirect_uri'] !== $param( 'redirect_uri' ) || ! preg_match( '/^[A-Za-z0-9._~-]{43,128}$/', $verifier ) || ! hash_equals( $code['challenge'], rtrim( strtr( base64_encode( hash( 'sha256', $verifier, true ) ), '+/', '-_' ), '=' ) ) ) { // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- PKCE S256.
-					return self::error( 'invalid_grant', __( 'The sign-in code is wrong, used or expired. Connect again.', 'advanced-captcha' ) );
+					return self::error( 'invalid_grant', __( 'The sign-in code is wrong, used or expired. Connect again.', 'devdiggers-captcha' ) );
 				}
 
 				if ( ! isset( $clients[ $client_id ] ) || ! self::user_can_connect( $code['user'] ) ) {
-					return self::error( 'invalid_grant', __( 'This account can no longer connect.', 'advanced-captcha' ) );
+					return self::error( 'invalid_grant', __( 'This account can no longer connect.', 'devdiggers-captcha' ) );
 				}
 
 				return $this->issue( $code['user'], '', $client_id, $clients[ $client_id ]['name'] );
@@ -690,7 +705,7 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 				$grant  = $token && isset( $grants[ $token[1] ] ) ? $grants[ $token[1] ] : null;
 
 				if ( ! $grant || ( '' !== $client_id && $client_id !== $grant['client'] ) ) {
-					return self::error( 'invalid_grant', __( 'This connection was revoked or expired. Connect again.', 'advanced-captcha' ) );
+					return self::error( 'invalid_grant', __( 'This connection was revoked or expired. Connect again.', 'devdiggers-captcha' ) );
 				}
 
 				$hash = hash( 'sha256', $token[2] );
@@ -698,17 +713,17 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 				// A refresh token is used once. Seeing an old one again means it was copied: end the connection.
 				if ( ! empty( $grant['previous'] ) && hash_equals( $grant['previous'], $hash ) ) {
 					$this->revoke( $token[0], $token[1] );
-					return self::error( 'invalid_grant', __( 'This connection was signed out because its token was used twice. Connect again.', 'advanced-captcha' ) );
+					return self::error( 'invalid_grant', __( 'This connection was signed out because its token was used twice. Connect again.', 'devdiggers-captcha' ) );
 				}
 
 				if ( ! hash_equals( $grant['refresh'], $hash ) || $grant['refresh_expires'] < time() || ! self::user_can_connect( $token[0] ) ) {
-					return self::error( 'invalid_grant', __( 'This connection was revoked or expired. Connect again.', 'advanced-captcha' ) );
+					return self::error( 'invalid_grant', __( 'This connection was revoked or expired. Connect again.', 'devdiggers-captcha' ) );
 				}
 
 				return $this->issue( $token[0], $token[1], $grant['client'], $grant['name'] );
 			}
 
-			return self::error( 'unsupported_grant_type', __( 'Use authorization_code or refresh_token.', 'advanced-captcha' ) );
+			return self::error( 'unsupported_grant_type', __( 'Use authorization_code or refresh_token.', 'devdiggers-captcha' ) );
 		}
 
 		/**
@@ -911,14 +926,14 @@ if ( ! class_exists( 'DDFW_MCP_OAuth' ) ) {
 			$is_mcp = '/' . DDFW_MCP::SERVER_NAMESPACE . '/' . DDFW_MCP::SERVER_ROUTE === $route;
 
 			if ( $this->grant && ! $is_mcp ) {
-				return new WP_Error( 'ddfw_mcp_token_scope', __( 'This token only works for the DevDiggers MCP server.', 'advanced-captcha' ), [ 'status' => 403 ] );
+				return new WP_Error( 'ddfw_mcp_token_scope', __( 'This token only works for the DevDiggers MCP server.', 'devdiggers-captcha' ), [ 'status' => 403 ] );
 			}
 
 			// CORS preflights carry no credentials.
 			$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 
 			if ( $is_mcp && 'options' !== $method && ! is_wp_error( $result ) && ! is_user_logged_in() ) {
-				return new WP_Error( 'ddfw_mcp_unauthorized', __( 'Sign in to use the DevDiggers MCP server.', 'advanced-captcha' ), [ 'status' => 401 ] );
+				return new WP_Error( 'ddfw_mcp_unauthorized', __( 'Sign in to use the DevDiggers MCP server.', 'devdiggers-captcha' ), [ 'status' => 401 ] );
 			}
 
 			return $result;

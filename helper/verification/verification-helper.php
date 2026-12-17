@@ -2,7 +2,7 @@
 /**
  * Verification: honeypot, provider checks and logging.
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  * @version 1.0.0
  */
 
@@ -78,7 +78,7 @@ if ( ! class_exists( 'DDWCAC_Verification_Helper' ) ) {
 		 */
 		public function ddwcac_verify( $form = 'other', $data = null ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- The CAPTCHA is the request's proof; the host form verifies its own nonce.
-			$data = null === $data ? wp_unslash( $_POST ) : (array) $data;
+			$data = null === $data ? map_deep( wp_unslash( $_POST ), 'sanitize_text_field' ) : (array) $data;
 			$type = $this->configuration['captcha_type'];
 			$ip   = ddwcac_get_ip_address();
 
@@ -283,9 +283,9 @@ if ( ! class_exists( 'DDWCAC_Verification_Helper' ) ) {
 			$message = $this->configuration['error_message'];
 
 			if ( 'builtin-wrong' === $reason ) {
-				$message = esc_html__( 'The CAPTCHA answer is not correct. Please try the new challenge.', 'advanced-captcha' );
+				$message = esc_html__( 'The CAPTCHA answer is not correct. Please try the new challenge.', 'devdiggers-captcha' );
 			} elseif ( 'builtin-expired' === $reason ) {
-				$message = esc_html__( 'The CAPTCHA expired. Please answer the new challenge.', 'advanced-captcha' );
+				$message = esc_html__( 'The CAPTCHA expired. Please answer the new challenge.', 'devdiggers-captcha' );
 			}
 
 			return [

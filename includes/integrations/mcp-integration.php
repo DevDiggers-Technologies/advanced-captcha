@@ -2,7 +2,7 @@
 /**
  * MCP Integration
  *
- * Puts Advanced CAPTCHA in front of AI assistants (Claude, Cursor, VS Code and any MCP client). Each tool is
+ * Puts DevDiggers CAPTCHA in front of AI assistants (Claude, Cursor, VS Code and any MCP client). Each tool is
  * a WordPress Ability (WordPress 6.9+) announced to the DevDiggers AI & MCP hub (DevDiggers Plugins > AI & MCP),
  * which lists the tools on the shared DevDiggers MCP server, turns them on or off, logs calls and offers a
  * playground.
@@ -10,8 +10,8 @@
  * Text here goes to AI clients as JSON, so it is translated but not HTML-escaped. Provider secret keys are never
  * returned: the settings tool only says whether the keys are saved.
  *
- * @package Advanced CAPTCHA
- * @version 1.1.0
+ * @package DevDiggers CAPTCHA
+ * @version 1.0.0
  */
 
 namespace DDWCAdvancedCAPTCHA\Includes\Integrations;
@@ -87,15 +87,15 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 		}
 
 		/**
-		 * Announce Advanced CAPTCHA to the DevDiggers AI & MCP hub.
+		 * Announce DevDiggers CAPTCHA to the DevDiggers AI & MCP hub.
 		 *
 		 * @param array $plugins Hub plugins.
 		 * @return array
 		 */
 		public function ddwcac_add_to_hub( $plugins ) {
 			$plugins[ self::CATEGORY ] = [
-				'name'        => __( 'Advanced CAPTCHA', 'advanced-captcha' ),
-				'description' => __( 'Ask which forms are protected and by which CAPTCHA, how many bots were stopped, who is attacking, what the logs say and which IPs are trusted.', 'advanced-captcha' ),
+				'name'        => __( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ),
+				'description' => __( 'Ask which forms are protected and by which CAPTCHA, how many bots were stopped, who is attacking, what the logs say and which IPs are trusted.', 'devdiggers-captcha' ),
 				'category'    => self::CATEGORY,
 				'icon'        => ddwcac_get_brand_mark(),
 				'url'         => ddwcac_get_dashboard_url(),
@@ -105,7 +105,7 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 		}
 
 		/**
-		 * People who may manage Advanced CAPTCHA may connect.
+		 * People who may manage DevDiggers CAPTCHA may connect.
 		 *
 		 * @param bool $allowed Allowed so far.
 		 * @return bool
@@ -115,7 +115,7 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 		}
 
 		/**
-		 * Category for every Advanced CAPTCHA ability.
+		 * Category for every DevDiggers CAPTCHA ability.
 		 *
 		 * @return void
 		 */
@@ -127,8 +127,8 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 			wp_register_ability_category(
 				self::CATEGORY,
 				[
-					'label'       => __( 'Advanced CAPTCHA', 'advanced-captcha' ),
-					'description' => __( 'Spam and bot protection: protected forms, CAPTCHA provider, verification logs, attack statistics and IP lists.', 'advanced-captcha' ),
+					'label'       => __( 'DevDiggers CAPTCHA', 'devdiggers-captcha' ),
+					'description' => __( 'Spam and bot protection: protected forms, CAPTCHA provider, verification logs, attack statistics and IP lists.', 'devdiggers-captcha' ),
 				]
 			);
 		}
@@ -181,7 +181,7 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 		}
 
 		/**
-		 * Who may read: whoever may open the Advanced CAPTCHA screens.
+		 * Who may read: whoever may open the DevDiggers CAPTCHA screens.
 		 *
 		 * @return bool
 		 */
@@ -213,8 +213,8 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 
 			$abilities = [
 				'protection-status' => [
-					'label'       => __( 'Protection status', 'advanced-captcha' ),
-					'description' => __( 'Whether protection is on, which CAPTCHA provider is in use (built-in, Google reCAPTCHA, Cloudflare Turnstile or hCaptcha) and whether it is ready, and every form set (WordPress, WooCommerce, Contact Form 7, form builders) with whether its plugin is installed and which forms are protected, plus the dashboard protection checklist. Start here for "is my site protected".', 'advanced-captcha' ),
+					'label'       => __( 'Protection status', 'devdiggers-captcha' ),
+					'description' => __( 'Whether protection is on, which CAPTCHA provider is in use (built-in, Google reCAPTCHA, Cloudflare Turnstile or hCaptcha) and whether it is ready, and every form set (WordPress, WooCommerce, Contact Form 7, form builders) with whether its plugin is installed and which forms are protected, plus the dashboard protection checklist. Start here for "is my site protected".', 'devdiggers-captcha' ),
 					'readonly'    => true,
 					'input'       => $this->ddwcac_input_schema( [] ),
 					'output'      => $this->ddwcac_object_schema(
@@ -229,13 +229,13 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 					'callback'    => [ $this, 'ddwcac_protection_status' ],
 				],
 				'security-report'   => [
-					'label'       => __( 'Security report', 'advanced-captcha' ),
-					'description' => __( 'Verification numbers for a date range, the same as the Advanced CAPTCHA dashboard: checks, bots stopped, humans passed, block rate and attacking IPs, compared with the previous period of the same length, plus stops per day, the forms attacked most, why attempts were stopped and the top attacking IPs.', 'advanced-captcha' ),
+					'label'       => __( 'Security report', 'devdiggers-captcha' ),
+					'description' => __( 'Verification numbers for a date range, the same as the DevDiggers CAPTCHA dashboard: checks, bots stopped, humans passed, block rate and attacking IPs, compared with the previous period of the same length, plus stops per day, the forms attacked most, why attempts were stopped and the top attacking IPs.', 'devdiggers-captcha' ),
 					'readonly'    => true,
 					'input'       => $this->ddwcac_input_schema(
 						[
-							'after'  => $date + [ 'description' => __( 'First day, Y-m-d in the site timezone. Defaults to 29 days before "before".', 'advanced-captcha' ) ],
-							'before' => $date + [ 'description' => __( 'Last day, Y-m-d. Defaults to today.', 'advanced-captcha' ) ],
+							'after'  => $date + [ 'description' => __( 'First day, Y-m-d in the site timezone. Defaults to 29 days before "before".', 'devdiggers-captcha' ) ],
+							'before' => $date + [ 'description' => __( 'Last day, Y-m-d. Defaults to today.', 'devdiggers-captcha' ) ],
 						]
 					),
 					'output'      => $this->ddwcac_object_schema(
@@ -248,8 +248,8 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 					'callback'    => [ $this, 'ddwcac_security_report' ],
 				],
 				'list-logs'         => [
-					'label'       => __( 'List verification logs', 'advanced-captcha' ),
-					'description' => __( 'The verification log, newest first, as on Advanced CAPTCHA > Logs: each check with its date, form, provider, result, reason, IP, page and browser. Filter by result ("stopped" means every result except passed), by form key (from captcha-protection-status or the "form" values here) or by part of an IP, reason or page URL.', 'advanced-captcha' ),
+					'label'       => __( 'List verification logs', 'devdiggers-captcha' ),
+					'description' => __( 'The verification log, newest first, as on DevDiggers CAPTCHA > Logs: each check with its date, form, provider, result, reason, IP, page and browser. Filter by result ("stopped" means every result except passed), by form key (from captcha-protection-status or the "form" values here) or by part of an IP, reason or page URL.', 'devdiggers-captcha' ),
 					'readonly'    => true,
 					'input'       => $this->ddwcac_input_schema(
 						[
@@ -260,11 +260,11 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 							],
 							'form'     => [
 								'type'        => 'string',
-								'description' => __( 'Form key, e.g. login, registration, checkout, comment.', 'advanced-captcha' ),
+								'description' => __( 'Form key, e.g. login, registration, checkout, comment.', 'devdiggers-captcha' ),
 							],
 							'search'   => [
 								'type'        => 'string',
-								'description' => __( 'Part of an IP address, reason code or page URL.', 'advanced-captcha' ),
+								'description' => __( 'Part of an IP address, reason code or page URL.', 'devdiggers-captcha' ),
 							],
 							'page'     => [
 								'type'    => 'integer',
@@ -290,8 +290,8 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 					'callback'    => [ $this, 'ddwcac_list_logs' ],
 				],
 				'firewall-status'   => [
-					'label'       => __( 'Firewall status', 'advanced-captcha' ),
-					'description' => __( 'The Firewall screen: the IP lists (trusted IPs are never challenged; exact IPs, wildcards and CIDR ranges), the visitor IP source, and the repeat offenders of the last 7 days with how often each was stopped and whether it is on a list.', 'advanced-captcha' ),
+					'label'       => __( 'Firewall status', 'devdiggers-captcha' ),
+					'description' => __( 'The Firewall screen: the IP lists (trusted IPs are never challenged; exact IPs, wildcards and CIDR ranges), the visitor IP source, and the repeat offenders of the last 7 days with how often each was stopped and whether it is on a list.', 'devdiggers-captcha' ),
 					'readonly'    => true,
 					'input'       => $this->ddwcac_input_schema( [] ),
 					'output'      => $this->ddwcac_object_schema(
@@ -303,8 +303,8 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 					'callback'    => [ $this, 'ddwcac_firewall_status' ],
 				],
 				'get-settings'      => [
-					'label'       => __( 'Settings summary', 'advanced-captcha' ),
-					'description' => __( 'The Advanced CAPTCHA configuration by tab: provider and language, error message, trusted roles, checkout placement, honeypot, visitor IP source, fail-open and logging, built-in CAPTCHA mode and each hosted provider\'s widget options. Secret keys are never returned; "keys_saved" says whether each hosted provider has both keys.', 'advanced-captcha' ),
+					'label'       => __( 'Settings summary', 'devdiggers-captcha' ),
+					'description' => __( 'The DevDiggers CAPTCHA configuration by tab: provider and language, error message, trusted roles, checkout placement, honeypot, visitor IP source, fail-open and logging, built-in CAPTCHA mode and each hosted provider\'s widget options. Secret keys are never returned; "keys_saved" says whether each hosted provider has both keys.', 'devdiggers-captcha' ),
 					'readonly'    => true,
 					'input'       => $this->ddwcac_input_schema( [] ),
 					'output'      => $this->ddwcac_object_schema(
@@ -317,14 +317,14 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 				],
 				'security-review'   => [
 					'type'        => 'prompt',
-					'label'       => __( 'Weekly security review', 'advanced-captcha' ),
-					'description' => __( 'Review the site\'s bot protection over a period: gaps in which forms are protected, attack trends, the forms and IPs under attack, and what to change.', 'advanced-captcha' ),
+					'label'       => __( 'Weekly security review', 'devdiggers-captcha' ),
+					'description' => __( 'Review the site\'s bot protection over a period: gaps in which forms are protected, attack trends, the forms and IPs under attack, and what to change.', 'devdiggers-captcha' ),
 					'readonly'    => true,
 					'input'       => $this->ddwcac_input_schema(
 						[
 							'days' => [
 								'type'        => 'string',
-								'description' => __( 'Days to review, ending today. Defaults to 7.', 'advanced-captcha' ),
+								'description' => __( 'Days to review, ending today. Defaults to 7.', 'devdiggers-captcha' ),
 							],
 						]
 					),
@@ -336,8 +336,8 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 			// The hub keeps write tools off until the owner turns them on; without the hub there is no switch, so no write tool.
 			if ( class_exists( 'DDFW_MCP' ) ) {
 				$abilities['update-ip-list'] = [
-					'label'       => __( 'Update an IP list', 'advanced-captcha' ),
-					'description' => __( 'Add IPs to, or remove them from, an IP list on the Firewall screen, like its Trust IP / Untrust links. Trusted IPs never see a CAPTCHA on any form. Accepts exact IPv4 / IPv6 addresses, IPv4 wildcards (192.168.1.*) and CIDR ranges; anything else is refused. Returns the list after the change.', 'advanced-captcha' ),
+					'label'       => __( 'Update an IP list', 'devdiggers-captcha' ),
+					'description' => __( 'Add IPs to, or remove them from, an IP list on the Firewall screen, like its Trust IP / Untrust links. Trusted IPs never see a CAPTCHA on any form. Accepts exact IPv4 / IPv6 addresses, IPv4 wildcards (192.168.1.*) and CIDR ranges; anything else is refused. Returns the list after the change.', 'devdiggers-captcha' ),
 					'readonly'    => false,
 					'input'       => $this->ddwcac_input_schema(
 						[
@@ -354,7 +354,7 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 								'items'       => [ 'type' => 'string' ],
 								'minItems'    => 1,
 								'maxItems'    => 50,
-								'description' => __( 'IPs, wildcards or CIDR ranges.', 'advanced-captcha' ),
+								'description' => __( 'IPs, wildcards or CIDR ranges.', 'devdiggers-captcha' ),
 							],
 						],
 						[ 'list', 'action', 'ips' ]
@@ -372,7 +372,7 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 			}
 
 			/**
-			 * Advanced CAPTCHA abilities for AI assistants (MCP). Add, change or remove one; names get the "captcha/" prefix.
+			 * DevDiggers CAPTCHA abilities for AI assistants (MCP). Add, change or remove one; names get the "captcha/" prefix.
 			 *
 			 * @param array $abilities Ability definitions keyed by name.
 			 */
@@ -500,10 +500,6 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 				'attacking_ips' => (int) $stats['unique_ips'],
 			];
 
-			if ( isset( $stats['locked'] ) ) {
-				$totals['lockouts'] = (int) $stats['locked'];
-			}
-
 			return $totals;
 		}
 
@@ -526,10 +522,10 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 			$counts    = $helper->ddwcac_get_counts( $catalog );
 			$dashboard = ( new DDWCAC_Dashboard_Helper( $config ) )->ddwcac_get_dashboard_data();
 			$providers = [
-				'builtin'    => __( 'Built-in CAPTCHA', 'advanced-captcha' ),
-				'google'     => __( 'Google reCAPTCHA', 'advanced-captcha' ),
-				'cloudflare' => __( 'Cloudflare Turnstile', 'advanced-captcha' ),
-				'h'          => __( 'hCaptcha', 'advanced-captcha' ),
+				'builtin'    => __( 'Built-in CAPTCHA', 'devdiggers-captcha' ),
+				'google'     => __( 'Google reCAPTCHA', 'devdiggers-captcha' ),
+				'cloudflare' => __( 'Cloudflare Turnstile', 'devdiggers-captcha' ),
+				'h'          => __( 'hCaptcha', 'devdiggers-captcha' ),
 			];
 			$provider  = [
 				'type'  => $type,
@@ -569,11 +565,6 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 
 			$checklist = [];
 			foreach ( $dashboard['health'] as $item ) {
-				// Items another edition provides are not this site's checklist.
-				if ( ! empty( $item['pro'] ) ) {
-					continue;
-				}
-
 				$checklist[] = [
 					'ok'     => (bool) $item['ok'],
 					'title'  => $this->ddwcac_plain( $item['title'] ),
@@ -610,7 +601,7 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 			$after  = $this->ddwcac_date( $input, 'after', gmdate( 'Y-m-d', strtotime( $before . ' -29 days' ) ) );
 
 			if ( $after > $before ) {
-				return new \WP_Error( 'ddwcac_invalid_range', __( 'The start date must be before the end date.', 'advanced-captcha' ), [ 'status' => 400 ] );
+				return new \WP_Error( 'ddwcac_invalid_range', __( 'The start date must be before the end date.', 'devdiggers-captcha' ), [ 'status' => 400 ] );
 			}
 
 			$days      = (int) round( ( strtotime( $before ) - strtotime( $after ) ) / DAY_IN_SECONDS ) + 1;
@@ -839,14 +830,14 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 			$action = isset( $input['action'] ) ? (string) $input['action'] : '';
 
 			if ( ! isset( static::IP_LISTS[ $list ] ) || ! in_array( $action, [ 'add', 'remove' ], true ) ) {
-				return new \WP_Error( 'ddwcac_invalid_list', __( 'Give "list" (one of the lists in captcha-firewall-status) and "action" (add or remove).', 'advanced-captcha' ), [ 'status' => 400 ] );
+				return new \WP_Error( 'ddwcac_invalid_list', __( 'Give "list" (one of the lists in captcha-firewall-status) and "action" (add or remove).', 'devdiggers-captcha' ), [ 'status' => 400 ] );
 			}
 
 			$raw   = implode( "\n", array_map( 'strval', (array) ( isset( $input['ips'] ) ? $input['ips'] : [] ) ) );
 			$valid = preg_split( '/\s+/', ( new DDWCAC_Admin_Functions( $this->ddwcac_configuration ) )->ddwcac_sanitize_ip_rules( $raw ), -1, PREG_SPLIT_NO_EMPTY );
 
 			if ( ! $valid ) {
-				return new \WP_Error( 'ddwcac_invalid_ip', __( 'No valid IP given. Use exact IPv4 / IPv6 addresses, IPv4 wildcards (192.168.1.*) or CIDR ranges (10.0.0.0/8).', 'advanced-captcha' ), [ 'status' => 400 ] );
+				return new \WP_Error( 'ddwcac_invalid_ip', __( 'No valid IP given. Use exact IPv4 / IPv6 addresses, IPv4 wildcards (192.168.1.*) or CIDR ranges (10.0.0.0/8).', 'devdiggers-captcha' ), [ 'status' => 400 ] );
 			}
 
 			// Same storage and merge as the Firewall and Logs screens.
@@ -913,7 +904,7 @@ if ( ! class_exists( 'DDWCAC_MCP_Integration' ) ) {
 				__(
 					'Review my site\'s bot protection from %1$s to %2$s.
 
-Use the Advanced CAPTCHA tools:
+Use the DevDiggers CAPTCHA tools:
 1. captcha-protection-status: is protection on, is the provider ready, which installed forms are not protected, and the checklist.
 2. captcha-security-report with after %1$s and before %2$s: stops, block rate and attacking IPs against the previous period, the forms attacked and why attempts were stopped.
 3. captcha-firewall-status: repeat offenders and the IP lists.
@@ -925,13 +916,13 @@ Then write a short review for the site owner:
 - Under attack: the forms and IPs hit most, and whether any of them are trusted.
 - Up to three changes to make, most important first.
 Stick to the numbers the tools return and keep it under 250 words. Say plainly when nothing was stopped or logging is off.',
-					'advanced-captcha'
+					'devdiggers-captcha'
 				),
 				$after,
 				$before
 			);
 
-			return $this->ddwcac_prompt( __( 'Weekly security review', 'advanced-captcha' ), $text );
+			return $this->ddwcac_prompt( __( 'Weekly security review', 'devdiggers-captcha' ), $text );
 		}
 	}
 }

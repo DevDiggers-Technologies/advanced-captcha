@@ -30,23 +30,23 @@ $svg_tags = ddfw_kses_allowed_svg_tags();
 
 $stats = [
 	[
-		'label' => esc_html__( 'Total Extensions', 'advanced-captcha' ),
+		'label' => esc_html__( 'Total Extensions', 'devdiggers-captcha' ),
 		'value' => $plugin_stats['total_plugins'] ?? 0,
 		'icon'  => '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/>',
 	],
 	[
-		'label' => esc_html__( 'Years Experience', 'advanced-captcha' ),
+		'label' => esc_html__( 'Years Experience', 'devdiggers-captcha' ),
 		'value' => ( (int) gmdate( 'Y' ) - 2018 ) . '+',
 		'icon'  => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
 	],
 	[
-		'label' => esc_html__( '5 Star Reviews', 'advanced-captcha' ),
-		'value' => esc_html__( '500+', 'advanced-captcha' ),
+		'label' => esc_html__( '5 Star Reviews', 'devdiggers-captcha' ),
+		'value' => esc_html__( '500+', 'devdiggers-captcha' ),
 		'icon'  => '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
 	],
 	[
-		'label' => esc_html__( 'Support', 'advanced-captcha' ),
-		'value' => esc_html__( '24/7', 'advanced-captcha' ),
+		'label' => esc_html__( 'Support', 'devdiggers-captcha' ),
+		'value' => esc_html__( '24/7', 'devdiggers-captcha' ),
 		'icon'  => '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8z"/>',
 	],
 ];
@@ -68,13 +68,13 @@ $render_card = function ( $plugin ) {
 			<p class="ddfw-plugin-description"><?php echo esc_html( ! empty( $plugin['one_liner'] ) ? $plugin['one_liner'] : $plugin['description'] ); ?></p>
 		</div>
 		<div class="ddfw-plugin-footer">
-			<a href="<?php echo esc_url( $plugin['url'] ); ?>" target="_blank" rel="noopener noreferrer" class="ddfw-button ddfw-button-primary"><?php esc_html_e( 'View Plugin', 'advanced-captcha' ); ?></a>
+			<a href="<?php echo esc_url( $plugin['url'] ); ?>" target="_blank" rel="noopener noreferrer" class="ddfw-button ddfw-button-primary"><?php esc_html_e( 'View Plugin', 'devdiggers-captcha' ); ?></a>
 			<div class="ddfw-extension-links">
 				<?php if ( ! empty( $plugin['demo_url'] ) ) : ?>
-					<a href="<?php echo esc_url( $plugin['demo_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Demo', 'advanced-captcha' ); ?></a>
+					<a href="<?php echo esc_url( $plugin['demo_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Demo', 'devdiggers-captcha' ); ?></a>
 				<?php endif; ?>
 				<?php if ( ! empty( $plugin['documentation_url'] ) ) : ?>
-					<a href="<?php echo esc_url( $plugin['documentation_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'advanced-captcha' ); ?></a>
+					<a href="<?php echo esc_url( $plugin['documentation_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Docs', 'devdiggers-captcha' ); ?></a>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -88,8 +88,8 @@ $render_card = function ( $plugin ) {
 	<div class="ddfw-extensions-page ddfw-dashboard-container">
 		<div class="ddfw-dashboard-header">
 			<div class="ddfw-dashboard-welcome">
-				<h1><?php esc_html_e( 'Extensions', 'advanced-captcha' ); ?></h1>
-				<p><?php esc_html_e( 'Premium WooCommerce extensions, built and supported by DevDiggers.', 'advanced-captcha' ); ?></p>
+				<h1><?php esc_html_e( 'Extensions', 'devdiggers-captcha' ); ?></h1>
+				<p><?php esc_html_e( 'Premium WooCommerce extensions, built and supported by DevDiggers.', 'devdiggers-captcha' ); ?></p>
 			</div>
 		</div>
 
@@ -97,9 +97,9 @@ $render_card = function ( $plugin ) {
 			<?php
 			$small_svg_open = str_replace( [ 'width="20"', 'height="20"' ], [ 'width="16"', 'height="16"' ], $svg_open );
 			$consent_points = [
-				esc_html__( 'Your server fetches the public list from devdiggers.com and your browser loads its images.', 'advanced-captcha' ),
-				esc_html__( 'No personal or store data is sent, only the standard details of a web request, such as your IP address.', 'advanced-captcha' ),
-				esc_html__( 'The list is cached for a day, and you can stop loading it at any time.', 'advanced-captcha' ),
+				esc_html__( 'Your server fetches the public list from devdiggers.com and your browser loads its images.', 'devdiggers-captcha' ),
+				esc_html__( 'No personal or store data is sent, only the standard details of a web request, such as your IP address.', 'devdiggers-captcha' ),
+				esc_html__( 'The list is cached for a day, and you can stop loading it at any time.', 'devdiggers-captcha' ),
 			];
 			?>
 			<div class="ddfw-dashboard-section">
@@ -107,8 +107,8 @@ $render_card = function ( $plugin ) {
 					<div class="ddfw-extensions-consent-main">
 						<div class="ddfw-stat-icon"><?php echo wp_kses( $svg_open . '<path d="M12 13v8"/><path d="m8 17 4 4 4-4"/><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></svg>', $svg_tags ); ?></div>
 						<div class="ddfw-extensions-consent-text">
-							<h2><?php esc_html_e( 'Browse DevDiggers extensions here', 'advanced-captcha' ); ?></h2>
-							<p><?php esc_html_e( 'The list lives on devdiggers.com, so nothing is loaded from there until you choose to.', 'advanced-captcha' ); ?></p>
+							<h2><?php esc_html_e( 'Browse DevDiggers extensions here', 'devdiggers-captcha' ); ?></h2>
+							<p><?php esc_html_e( 'The list lives on devdiggers.com, so nothing is loaded from there until you choose to.', 'devdiggers-captcha' ); ?></p>
 							<ul class="ddfw-extensions-consent-points">
 								<?php foreach ( $consent_points as $consent_point ) : ?>
 									<li><?php echo wp_kses( $small_svg_open . '<path d="M20 6 9 17l-5-5"/></svg>', $svg_tags ); ?><span><?php echo esc_html( $consent_point ); ?></span></li>
@@ -119,9 +119,9 @@ $render_card = function ( $plugin ) {
 					<form method="post" class="ddfw-extensions-consent-actions">
 						<?php wp_nonce_field( 'ddfw_extensions_consent_action', 'ddfw_extensions_nonce' ); ?>
 						<input type="hidden" name="ddfw_extensions_consent" value="yes" />
-						<button type="submit" class="ddfw-button ddfw-button-primary"><?php esc_html_e( 'Load extensions', 'advanced-captcha' ); ?></button>
+						<button type="submit" class="ddfw-button ddfw-button-primary"><?php esc_html_e( 'Load extensions', 'devdiggers-captcha' ); ?></button>
 						<a class="ddfw-button ddfw-button-secondary" href="https://devdiggers.com/woocommerce-extensions/" target="_blank" rel="noopener noreferrer">
-							<?php esc_html_e( 'Browse on devdiggers.com', 'advanced-captcha' ); ?>
+							<?php esc_html_e( 'Browse on devdiggers.com', 'devdiggers-captcha' ); ?>
 							<?php echo wp_kses( $small_svg_open . '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>', $svg_tags ); ?>
 						</a>
 					</form>
@@ -153,8 +153,8 @@ $render_card = function ( $plugin ) {
 		<?php if ( ! empty( $featured_plugins ) ) : ?>
 			<div class="ddfw-dashboard-section">
 				<div class="ddfw-section-header">
-					<h2><?php esc_html_e( 'Featured', 'advanced-captcha' ); ?></h2>
-					<p><?php esc_html_e( 'Our most popular extensions.', 'advanced-captcha' ); ?></p>
+					<h2><?php esc_html_e( 'Featured', 'devdiggers-captcha' ); ?></h2>
+					<p><?php esc_html_e( 'Our most popular extensions.', 'devdiggers-captcha' ); ?></p>
 				</div>
 				<div class="ddfw-plugins-grid">
 					<?php array_map( $render_card, $featured_plugins ); ?>
@@ -165,7 +165,7 @@ $render_card = function ( $plugin ) {
 		<?php if ( ! empty( $other_plugins ) ) : ?>
 			<div class="ddfw-dashboard-section">
 				<div class="ddfw-section-header">
-					<h2><?php esc_html_e( 'All Extensions', 'advanced-captcha' ); ?></h2>
+					<h2><?php esc_html_e( 'All Extensions', 'devdiggers-captcha' ); ?></h2>
 				</div>
 				<div class="ddfw-plugins-grid" id="extensions-grid">
 					<?php array_map( $render_card, $other_plugins ); ?>
@@ -177,8 +177,8 @@ $render_card = function ( $plugin ) {
 			<?php wp_nonce_field( 'ddfw_extensions_consent_action', 'ddfw_extensions_nonce' ); ?>
 			<input type="hidden" name="ddfw_extensions_consent" value="no" />
 			<?php echo wp_kses( str_replace( [ 'width="20"', 'height="20"' ], [ 'width="16"', 'height="16"' ], $svg_open ) . '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', $svg_tags ); ?>
-			<span><?php esc_html_e( 'This list is loaded from devdiggers.com because you allowed it.', 'advanced-captcha' ); ?></span>
-			<button type="submit"><?php esc_html_e( 'Stop loading it', 'advanced-captcha' ); ?></button>
+			<span><?php esc_html_e( 'This list is loaded from devdiggers.com because you allowed it.', 'devdiggers-captcha' ); ?></span>
+			<button type="submit"><?php esc_html_e( 'Stop loading it', 'devdiggers-captcha' ); ?></button>
 		</form>
 		<?php endif; ?>
 	</div>

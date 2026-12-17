@@ -2,7 +2,7 @@
 /**
  * Dynamically loads classes
  *
- * @package Advanced CAPTCHA
+ * @package DevDiggers CAPTCHA
  */
 
 defined( 'ABSPATH' ) || exit();

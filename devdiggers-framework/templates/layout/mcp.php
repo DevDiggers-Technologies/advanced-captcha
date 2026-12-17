@@ -75,16 +75,16 @@ $ready       = DDFW_MCP::adapter_available();
 $can_connect = $ready && DDFW_MCP_OAuth::available() && $hub->can_connect();
 
 if ( ! DDFW_MCP::abilities_available() ) {
-	$status_text = esc_html__( 'Needs WordPress 6.9 or later', 'advanced-captcha' );
-	$status_note = esc_html__( 'AI tools are built on the WordPress Abilities API, added in WordPress 6.9.', 'advanced-captcha' );
+	$status_text = esc_html__( 'Needs WordPress 6.9 or later', 'devdiggers-captcha' );
+	$status_note = esc_html__( 'AI tools are built on the WordPress Abilities API, added in WordPress 6.9.', 'devdiggers-captcha' );
 } elseif ( ! $ready ) {
-	$status_text = esc_html__( 'Needs the MCP Adapter', 'advanced-captcha' );
-	$status_note = esc_html__( 'Update WooCommerce to 10.3 or later (it includes the MCP Adapter), or install the MCP Adapter plugin.', 'advanced-captcha' );
+	$status_text = esc_html__( 'Needs the MCP Adapter', 'devdiggers-captcha' );
+	$status_note = esc_html__( 'Update WooCommerce to 10.3 or later (it includes the MCP Adapter), or install the MCP Adapter plugin.', 'devdiggers-captcha' );
 } elseif ( ! DDFW_MCP_OAuth::available() ) {
-	$status_text = esc_html__( 'Needs pretty permalinks', 'advanced-captcha' );
-	$status_note = esc_html__( 'AI apps sign in with OAuth, which needs a permalink structure other than Plain. Change it under Settings > Permalinks.', 'advanced-captcha' );
+	$status_text = esc_html__( 'Needs pretty permalinks', 'devdiggers-captcha' );
+	$status_note = esc_html__( 'AI apps sign in with OAuth, which needs a permalink structure other than Plain. Change it under Settings > Permalinks.', 'devdiggers-captcha' );
 } else {
-	$status_text = esc_html__( 'Server running', 'advanced-captcha' );
+	$status_text = esc_html__( 'Server running', 'devdiggers-captcha' );
 	$status_note = '';
 }
 
@@ -105,13 +105,13 @@ foreach ( $grouped as $abilities ) {
 
 // Why a call failed, in words.
 $reasons = [
-	'wp_error'                 => esc_html__( 'Failed', 'advanced-captcha' ),
-	'execution_failed'         => esc_html__( 'Crashed', 'advanced-captcha' ),
-	'permission_denied'        => esc_html__( 'Not allowed', 'advanced-captcha' ),
-	'not_found'                => esc_html__( 'Unknown tool', 'advanced-captcha' ),
-	'missing_parameter'        => esc_html__( 'Missing input', 'advanced-captcha' ),
-	'exception'                => esc_html__( 'Crashed', 'advanced-captcha' ),
-	'ability_retrieval_failed' => esc_html__( 'Unknown tool', 'advanced-captcha' ),
+	'wp_error'                 => esc_html__( 'Failed', 'devdiggers-captcha' ),
+	'execution_failed'         => esc_html__( 'Crashed', 'devdiggers-captcha' ),
+	'permission_denied'        => esc_html__( 'Not allowed', 'devdiggers-captcha' ),
+	'not_found'                => esc_html__( 'Unknown tool', 'devdiggers-captcha' ),
+	'missing_parameter'        => esc_html__( 'Missing input', 'devdiggers-captcha' ),
+	'exception'                => esc_html__( 'Crashed', 'devdiggers-captcha' ),
+	'ability_retrieval_failed' => esc_html__( 'Unknown tool', 'devdiggers-captcha' ),
 ];
 
 // Brand marks from Simple Icons (CC0), shown only to name the app a setup is for.
@@ -141,76 +141,76 @@ $json = function ( $value ) {
  */
 $clients = [
 	'claude'      => [
-		'label' => __( 'Claude', 'advanced-captcha' ),
-		'sub'   => __( 'Web, desktop and mobile', 'advanced-captcha' ),
+		'label' => __( 'Claude', 'devdiggers-captcha' ),
+		'sub'   => __( 'Web, desktop and mobile', 'devdiggers-captcha' ),
 		'brand' => 'claude',
 		'cloud' => true,
 		'code'  => $server_url,
-		'file'  => __( 'Server URL', 'advanced-captcha' ),
+		'file'  => __( 'Server URL', 'devdiggers-captcha' ),
 		'step'  => 1,
 		'steps' => [
-			__( 'In Claude, open Settings > Connectors and click Add custom connector.', 'advanced-captcha' ),
-			__( 'Name it DevDiggers and paste this URL:', 'advanced-captcha' ),
-			__( 'Click Connect, then Allow on the page that opens.', 'advanced-captcha' ),
+			__( 'In Claude, open Settings > Connectors and click Add custom connector.', 'devdiggers-captcha' ),
+			__( 'Name it DevDiggers and paste this URL:', 'devdiggers-captcha' ),
+			__( 'Click Connect, then Allow on the page that opens.', 'devdiggers-captcha' ),
 		],
 	],
 	'chatgpt'     => [
-		'label' => __( 'ChatGPT', 'advanced-captcha' ),
-		'sub'   => __( 'Developer mode, paid plans', 'advanced-captcha' ),
+		'label' => __( 'ChatGPT', 'devdiggers-captcha' ),
+		'sub'   => __( 'Developer mode, paid plans', 'devdiggers-captcha' ),
 		'brand' => 'openai',
 		'cloud' => true,
 		'code'  => $server_url,
-		'file'  => __( 'Server URL', 'advanced-captcha' ),
+		'file'  => __( 'Server URL', 'devdiggers-captcha' ),
 		'step'  => 1,
 		'steps' => [
-			__( 'In ChatGPT, open Settings > Apps > Advanced settings and turn on Developer mode.', 'advanced-captcha' ),
-			__( 'Click Create app, name it DevDiggers, choose OAuth and paste this URL:', 'advanced-captcha' ),
-			__( 'Click Allow on the page that opens.', 'advanced-captcha' ),
+			__( 'In ChatGPT, open Settings > Apps > Advanced settings and turn on Developer mode.', 'devdiggers-captcha' ),
+			__( 'Click Create app, name it DevDiggers, choose OAuth and paste this URL:', 'devdiggers-captcha' ),
+			__( 'Click Allow on the page that opens.', 'devdiggers-captcha' ),
 		],
 	],
 	'claude-code' => [
-		'label'  => __( 'Claude Code', 'advanced-captcha' ),
-		'sub'    => __( 'Terminal and IDE', 'advanced-captcha' ),
+		'label'  => __( 'Claude Code', 'devdiggers-captcha' ),
+		'sub'    => __( 'Terminal and IDE', 'devdiggers-captcha' ),
 		'brand'  => 'claude',
 		'code'   => 'claude mcp add --transport http devdiggers ' . $server_url,
-		'file'   => __( 'Terminal', 'advanced-captcha' ),
+		'file'   => __( 'Terminal', 'devdiggers-captcha' ),
 		'step'   => 0,
 		'prompt' => true,
 		'steps'  => [
-			__( 'Run this in a terminal:', 'advanced-captcha' ),
-			__( 'In Claude Code, type /mcp, pick devdiggers and choose Authenticate.', 'advanced-captcha' ),
-			__( 'Click Allow on the page that opens.', 'advanced-captcha' ),
+			__( 'Run this in a terminal:', 'devdiggers-captcha' ),
+			__( 'In Claude Code, type /mcp, pick devdiggers and choose Authenticate.', 'devdiggers-captcha' ),
+			__( 'Click Allow on the page that opens.', 'devdiggers-captcha' ),
 		],
 	],
 	'codex'       => [
-		'label'  => __( 'Codex', 'advanced-captcha' ),
-		'sub'    => __( 'OpenAI CLI and IDE extension', 'advanced-captcha' ),
+		'label'  => __( 'Codex', 'devdiggers-captcha' ),
+		'sub'    => __( 'OpenAI CLI and IDE extension', 'devdiggers-captcha' ),
 		'brand'  => 'openai',
 		'code'   => 'codex mcp add devdiggers --url ' . $server_url,
-		'file'   => __( 'Terminal', 'advanced-captcha' ),
+		'file'   => __( 'Terminal', 'devdiggers-captcha' ),
 		'step'   => 0,
 		'prompt' => true,
 		'steps'  => [
-			__( 'Run this in a terminal:', 'advanced-captcha' ),
-			__( 'Then run codex mcp login devdiggers and click Allow on the page that opens.', 'advanced-captcha' ),
+			__( 'Run this in a terminal:', 'devdiggers-captcha' ),
+			__( 'Then run codex mcp login devdiggers and click Allow on the page that opens.', 'devdiggers-captcha' ),
 		],
 	],
 	'cursor'      => [
-		'label'  => __( 'Cursor', 'advanced-captcha' ),
-		'sub'    => __( 'Code editor', 'advanced-captcha' ),
+		'label'  => __( 'Cursor', 'devdiggers-captcha' ),
+		'sub'    => __( 'Code editor', 'devdiggers-captcha' ),
 		'brand'  => 'cursor',
 		'code'   => $json( [ 'mcpServers' => [ 'devdiggers' => [ 'url' => $server_url ] ] ] ),
 		'file'   => '~/.cursor/mcp.json',
 		'step'   => 0,
 		'prompt' => true,
 		'steps'  => [
-			__( 'Add this to ~/.cursor/mcp.json, or under Settings > MCP > Add new server:', 'advanced-captcha' ),
-			__( 'Cursor shows Needs login next to devdiggers. Click it, then Allow on the page that opens.', 'advanced-captcha' ),
+			__( 'Add this to ~/.cursor/mcp.json, or under Settings > MCP > Add new server:', 'devdiggers-captcha' ),
+			__( 'Cursor shows Needs login next to devdiggers. Click it, then Allow on the page that opens.', 'devdiggers-captcha' ),
 		],
 	],
 	'vscode'      => [
-		'label'  => __( 'VS Code', 'advanced-captcha' ),
-		'sub'    => __( 'GitHub Copilot agent mode', 'advanced-captcha' ),
+		'label'  => __( 'VS Code', 'devdiggers-captcha' ),
+		'sub'    => __( 'GitHub Copilot agent mode', 'devdiggers-captcha' ),
 		'brand'  => 'vscode',
 		'code'   => $json(
 			[
@@ -226,29 +226,29 @@ $clients = [
 		'step'   => 0,
 		'prompt' => true,
 		'steps'  => [
-			__( 'Run MCP: Open User Configuration from the Command Palette and add this:', 'advanced-captcha' ),
-			__( 'Click Start above the server, allow the sign-in, then click Allow on the page that opens.', 'advanced-captcha' ),
+			__( 'Run MCP: Open User Configuration from the Command Palette and add this:', 'devdiggers-captcha' ),
+			__( 'Click Start above the server, allow the sign-in, then click Allow on the page that opens.', 'devdiggers-captcha' ),
 		],
 	],
 	'other'       => [
-		'label' => __( 'Other app', 'advanced-captcha' ),
-		'sub'   => __( 'Any MCP client', 'advanced-captcha' ),
+		'label' => __( 'Other app', 'devdiggers-captcha' ),
+		'sub'   => __( 'Any MCP client', 'devdiggers-captcha' ),
 		'brand' => '',
 		'code'  => $server_url,
-		'file'  => __( 'Streamable HTTP', 'advanced-captcha' ),
+		'file'  => __( 'Streamable HTTP', 'devdiggers-captcha' ),
 		'step'  => 0,
 		'steps' => [
-			__( 'Add a remote MCP server with this URL. Apps with OAuth sign-in open the approval page themselves:', 'advanced-captcha' ),
+			__( 'Add a remote MCP server with this URL. Apps with OAuth sign-in open the approval page themselves:', 'devdiggers-captcha' ),
 			/* translators: %s: server URL. */
-			sprintf( __( 'An app that only starts local commands can connect through mcp-remote: npx -y mcp-remote %s', 'advanced-captcha' ), $server_url ),
+			sprintf( __( 'An app that only starts local commands can connect through mcp-remote: npx -y mcp-remote %s', 'devdiggers-captcha' ), $server_url ),
 		],
 	],
 ];
 
 $kinds = [
-	'read'   => esc_html__( 'Read', 'advanced-captcha' ),
-	'write'  => esc_html__( 'Write', 'advanced-captcha' ),
-	'prompt' => esc_html__( 'Prompt', 'advanced-captcha' ),
+	'read'   => esc_html__( 'Read', 'devdiggers-captcha' ),
+	'write'  => esc_html__( 'Write', 'devdiggers-captcha' ),
+	'prompt' => esc_html__( 'Prompt', 'devdiggers-captcha' ),
 ];
 
 // The AI mark.
@@ -260,7 +260,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 	?>
 	<button type="button" class="ddfw-mcp-copy" <?php echo esc_attr( $attribute ); ?>="<?php echo esc_attr( $value ); ?>">
 		<?php echo wp_kses( $svg_small . $copy_icon . '</svg>', $svg_tags ); ?>
-		<span><?php esc_html_e( 'Copy', 'advanced-captcha' ); ?></span>
+		<span><?php esc_html_e( 'Copy', 'devdiggers-captcha' ); ?></span>
 	</button>
 	<?php
 };
@@ -274,12 +274,12 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 			<div class="ddfw-mcp-hero-top">
 				<div class="ddfw-mcp-hero-icon"><?php echo wp_kses( $svg_open . $hub_icon . '</svg>', $svg_tags ); ?></div>
 				<div class="ddfw-mcp-hero-text">
-					<h1><?php esc_html_e( 'AI & MCP', 'advanced-captcha' ); ?></h1>
-					<p><?php esc_html_e( 'Ask Claude, ChatGPT, Cursor or VS Code about your store in plain words. They use the tools below, with your permissions.', 'advanced-captcha' ); ?></p>
+					<h1><?php esc_html_e( 'AI & MCP', 'devdiggers-captcha' ); ?></h1>
+					<p><?php esc_html_e( 'Ask Claude, ChatGPT, Cursor or VS Code about your store in plain words. They use the tools below, with your permissions.', 'devdiggers-captcha' ); ?></p>
 				</div>
 				<button type="button" class="ddfw-button ddfw-button-primary" data-open="#ddfw-mcp-connect" <?php disabled( ! $can_connect ); ?>>
 					<?php echo wp_kses( $svg_small . '<path d="M5 12h14"/><path d="M12 5v14"/></svg>', $svg_tags ); ?>
-					<?php esc_html_e( 'Connect an app', 'advanced-captcha' ); ?>
+					<?php esc_html_e( 'Connect an app', 'devdiggers-captcha' ); ?>
 				</button>
 			</div>
 
@@ -288,7 +288,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 				<span class="ddfw-mcp-muted">
 					<?php
 					/* translators: %d: number of tools. */
-					echo esc_html( sprintf( _n( '%d tool live', '%d tools live', $live_tools, 'advanced-captcha' ), $live_tools ) );
+					echo esc_html( sprintf( _n( '%d tool live', '%d tools live', $live_tools, 'devdiggers-captcha' ), $live_tools ) );
 					?>
 				</span>
 				<?php if ( $ready ) : ?>
@@ -305,7 +305,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 
 			<?php if ( $connections ) : ?>
 				<div class="ddfw-mcp-connections">
-					<h3><?php esc_html_e( 'Connected apps', 'advanced-captcha' ); ?></h3>
+					<h3><?php esc_html_e( 'Connected apps', 'devdiggers-captcha' ); ?></h3>
 					<ul>
 						<?php foreach ( $connections as $connection ) : ?>
 							<?php $owner = get_current_user_id() !== $connection['user'] ? get_userdata( $connection['user'] ) : false; ?>
@@ -319,13 +319,13 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 									echo esc_html(
 										$connection['used']
 											/* translators: %s: time since. */
-											? sprintf( __( 'Used %s ago', 'advanced-captcha' ), human_time_diff( $connection['used'] ) )
+											? sprintf( __( 'Used %s ago', 'devdiggers-captcha' ), human_time_diff( $connection['used'] ) )
 											/* translators: %s: date. */
-											: sprintf( __( 'Allowed %s', 'advanced-captcha' ), wp_date( $date_format, $connection['created'] ) )
+											: sprintf( __( 'Allowed %s', 'devdiggers-captcha' ), wp_date( $date_format, $connection['created'] ) )
 									);
 									?>
 								</span>
-								<button type="button" class="ddfw-mcp-link-danger" data-revoke="<?php echo esc_attr( $connection['id'] ); ?>" data-user="<?php echo esc_attr( $connection['user'] ); ?>"><?php esc_html_e( 'Revoke', 'advanced-captcha' ); ?></button>
+								<button type="button" class="ddfw-mcp-link-danger" data-revoke="<?php echo esc_attr( $connection['id'] ); ?>" data-user="<?php echo esc_attr( $connection['user'] ); ?>"><?php esc_html_e( 'Revoke', 'devdiggers-captcha' ); ?></button>
 							</li>
 						<?php endforeach; ?>
 					</ul>
@@ -336,20 +336,20 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 		<!-- Tools -->
 		<div class="ddfw-dashboard-section">
 			<div class="ddfw-section-header">
-				<h2><?php esc_html_e( 'Tools', 'advanced-captcha' ); ?></h2>
+				<h2><?php esc_html_e( 'Tools', 'devdiggers-captcha' ); ?></h2>
 				<p>
 					<?php
 					echo esc_html(
 						$can_manage
-							? __( 'Read tools are on. Tools that change data stay off until you allow changes. Click a tool to try it.', 'advanced-captcha' )
-							: __( 'Only an administrator can change these switches. Click a tool to try it.', 'advanced-captcha' )
+							? __( 'Read tools are on. Tools that change data stay off until you allow changes. Click a tool to try it.', 'devdiggers-captcha' )
+							: __( 'Only an administrator can change these switches. Click a tool to try it.', 'devdiggers-captcha' )
 					);
 					?>
 				</p>
 			</div>
 
 			<?php if ( empty( $hub_plugins ) ) : ?>
-				<p class="ddfw-hub-empty"><?php esc_html_e( 'No active DevDiggers plugin offers AI tools yet.', 'advanced-captcha' ); ?></p>
+				<p class="ddfw-hub-empty"><?php esc_html_e( 'No active DevDiggers plugin offers AI tools yet.', 'devdiggers-captcha' ); ?></p>
 			<?php endif; ?>
 
 			<?php foreach ( $hub_plugins as $slug => $hub_plugin ) : ?>
@@ -366,9 +366,9 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 							<p><?php echo esc_html( $hub_plugin['description'] ); ?></p>
 						</div>
 						<?php if ( $hub_plugin['url'] ) : ?>
-							<a class="ddfw-plugin-link" href="<?php echo esc_url( $hub_plugin['url'] ); ?>"><?php esc_html_e( 'Open', 'advanced-captcha' ); ?> <span>&rarr;</span></a>
+							<a class="ddfw-plugin-link" href="<?php echo esc_url( $hub_plugin['url'] ); ?>"><?php esc_html_e( 'Open', 'devdiggers-captcha' ); ?> <span>&rarr;</span></a>
 						<?php endif; ?>
-						<label class="ddfw-mcp-switch" title="<?php esc_attr_e( 'Turn this plugin\'s tools on or off', 'advanced-captcha' ); ?>">
+						<label class="ddfw-mcp-switch" title="<?php esc_attr_e( 'Turn this plugin\'s tools on or off', 'devdiggers-captcha' ); ?>">
 							<input type="checkbox" data-key="plugin" data-id="<?php echo esc_attr( $slug ); ?>" <?php checked( $is_on ); ?> <?php disabled( ! $can_manage ); ?> aria-label="<?php echo esc_attr( $hub_plugin['name'] ); ?>" />
 							<span></span>
 						</label>
@@ -387,7 +387,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 										<strong><?php echo esc_html( $ability->get_label() ); ?></strong>
 										<span><?php echo esc_html( $ability->get_description() ); ?></span>
 									</span>
-									<span class="ddfw-mcp-try"><?php esc_html_e( 'Try', 'advanced-captcha' ); ?></span>
+									<span class="ddfw-mcp-try"><?php esc_html_e( 'Try', 'devdiggers-captcha' ); ?></span>
 								</button>
 								<?php if ( 'write' === $kind ) : ?>
 									<label class="ddfw-mcp-allow">
@@ -395,7 +395,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 											<input type="checkbox" data-key="write" data-id="<?php echo esc_attr( $ability->get_name() ); ?>" <?php checked( ! empty( $settings['writes'][ $ability->get_name() ] ) ); ?> <?php disabled( ! $can_manage ); ?> />
 											<span></span>
 										</span>
-										<?php esc_html_e( 'Allow changes', 'advanced-captcha' ); ?>
+										<?php esc_html_e( 'Allow changes', 'devdiggers-captcha' ); ?>
 									</label>
 								<?php endif; ?>
 							</li>
@@ -409,22 +409,22 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 		<div class="ddfw-dashboard-section" id="ddfw-mcp-activity">
 			<div class="ddfw-section-header ddfw-mcp-section-header">
 				<div>
-					<h2><?php esc_html_e( 'Activity', 'advanced-captcha' ); ?></h2>
+					<h2><?php esc_html_e( 'Activity', 'devdiggers-captcha' ); ?></h2>
 					<p>
 						<?php
 						echo esc_html(
 							sprintf(
 								/* translators: %d: days. */
-								_n( 'Every connection and tool call of the last %d day. Only which tool ran and when is stored, never what was asked.', 'Every connection and tool call of the last %d days. Only which tool ran and when is stored, never what was asked.', $log_days = max( 1, (int) apply_filters( 'ddfw_mcp_log_days', DDFW_MCP::LOG_DAYS ) ), 'advanced-captcha' ), // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.Found -- Shown once.
+								_n( 'Every connection and tool call of the last %d day. It stores which tool ran, when, the names of the fields sent and any error the tool returned, with email addresses blanked out. The values sent are never stored.', 'Every connection and tool call of the last %d days. It stores which tool ran, when, the names of the fields sent and any error the tool returned, with email addresses blanked out. The values sent are never stored.', $log_days = max( 1, (int) apply_filters( 'ddfw_mcp_log_days', DDFW_MCP::LOG_DAYS ) ), 'devdiggers-captcha' ), // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.Found -- Shown once.
 								$log_days
 							)
 						);
-						echo $can_manage ? '' : ' ' . esc_html__( 'You see your own calls.', 'advanced-captcha' );
+						echo $can_manage ? '' : ' ' . esc_html__( 'You see your own calls.', 'devdiggers-captcha' );
 						?>
 					</p>
 				</div>
 				<?php if ( $log['total'] && $can_manage ) : ?>
-					<button type="button" class="ddfw-button ddfw-button-secondary" id="ddfw-mcp-clear"><?php esc_html_e( 'Clear', 'advanced-captcha' ); ?></button>
+					<button type="button" class="ddfw-button ddfw-button-secondary" id="ddfw-mcp-clear"><?php esc_html_e( 'Clear', 'devdiggers-captcha' ); ?></button>
 				<?php endif; ?>
 			</div>
 
@@ -432,28 +432,28 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 				<form class="ddfw-mcp-filters" method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) . '#ddfw-mcp-activity' ); ?>">
 					<input type="hidden" name="page" value="<?php echo esc_attr( DDFW_MCP::PAGE ); ?>" />
 					<?php if ( count( $hub_plugins ) > 1 ) : ?>
-						<select name="log_plugin" class="ddfw-dash-filter-select" aria-label="<?php esc_attr_e( 'Plugin', 'advanced-captcha' ); ?>">
-							<option value=""><?php esc_html_e( 'All plugins', 'advanced-captcha' ); ?></option>
+						<select name="log_plugin" class="ddfw-dash-filter-select" aria-label="<?php esc_attr_e( 'Plugin', 'devdiggers-captcha' ); ?>">
+							<option value=""><?php esc_html_e( 'All plugins', 'devdiggers-captcha' ); ?></option>
 							<?php foreach ( $hub_plugins as $slug => $hub_plugin ) : ?>
 								<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $log_filters['plugin'], $slug ); ?>><?php echo esc_html( $hub_plugin['name'] ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					<?php endif; ?>
 					<?php if ( count( $log_apps ) > 1 ) : ?>
-						<select name="log_app" class="ddfw-dash-filter-select" aria-label="<?php esc_attr_e( 'App', 'advanced-captcha' ); ?>">
-							<option value=""><?php esc_html_e( 'All apps', 'advanced-captcha' ); ?></option>
+						<select name="log_app" class="ddfw-dash-filter-select" aria-label="<?php esc_attr_e( 'App', 'devdiggers-captcha' ); ?>">
+							<option value=""><?php esc_html_e( 'All apps', 'devdiggers-captcha' ); ?></option>
 							<?php foreach ( $log_apps as $log_app ) : ?>
 								<option value="<?php echo esc_attr( $log_app ); ?>" <?php selected( $log_filters['app'], $log_app ); ?>><?php echo esc_html( $log_app ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					<?php endif; ?>
-					<select name="log_status" class="ddfw-dash-filter-select" aria-label="<?php esc_attr_e( 'Result', 'advanced-captcha' ); ?>">
-						<option value=""><?php esc_html_e( 'All results', 'advanced-captcha' ); ?></option>
-						<option value="failed" <?php selected( $log_filters['status'], 'failed' ); ?>><?php esc_html_e( 'Failed only', 'advanced-captcha' ); ?></option>
+					<select name="log_status" class="ddfw-dash-filter-select" aria-label="<?php esc_attr_e( 'Result', 'devdiggers-captcha' ); ?>">
+						<option value=""><?php esc_html_e( 'All results', 'devdiggers-captcha' ); ?></option>
+						<option value="failed" <?php selected( $log_filters['status'], 'failed' ); ?>><?php esc_html_e( 'Failed only', 'devdiggers-captcha' ); ?></option>
 					</select>
-					<noscript><button type="submit" class="ddfw-button ddfw-button-secondary"><?php esc_html_e( 'Filter', 'advanced-captcha' ); ?></button></noscript>
+					<noscript><button type="submit" class="ddfw-button ddfw-button-secondary"><?php esc_html_e( 'Filter', 'devdiggers-captcha' ); ?></button></noscript>
 					<?php if ( $is_filtered ) : ?>
-						<a class="ddfw-mcp-link" href="<?php echo esc_url( admin_url( 'admin.php?page=' . DDFW_MCP::PAGE ) . '#ddfw-mcp-activity' ); ?>"><?php esc_html_e( 'Reset', 'advanced-captcha' ); ?></a>
+						<a class="ddfw-mcp-link" href="<?php echo esc_url( admin_url( 'admin.php?page=' . DDFW_MCP::PAGE ) . '#ddfw-mcp-activity' ); ?>"><?php esc_html_e( 'Reset', 'devdiggers-captcha' ); ?></a>
 					<?php endif; ?>
 				</form>
 			<?php endif; ?>
@@ -463,8 +463,8 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 					<?php
 					echo esc_html(
 						$is_filtered
-							? __( 'No calls match these filters.', 'advanced-captcha' )
-							: __( 'No AI activity yet. Calls show up here as soon as an app connects.', 'advanced-captcha' )
+							? __( 'No calls match these filters.', 'devdiggers-captcha' )
+							: __( 'No AI activity yet. Calls show up here as soon as an app connects.', 'devdiggers-captcha' )
 					);
 					?>
 				</p>
@@ -473,27 +473,27 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 					<table>
 						<thead>
 							<tr>
-								<th><?php esc_html_e( 'When', 'advanced-captcha' ); ?></th>
-								<th><?php esc_html_e( 'App', 'advanced-captcha' ); ?></th>
+								<th><?php esc_html_e( 'When', 'devdiggers-captcha' ); ?></th>
+								<th><?php esc_html_e( 'App', 'devdiggers-captcha' ); ?></th>
 								<?php if ( $can_manage ) : ?>
-									<th><?php esc_html_e( 'User', 'advanced-captcha' ); ?></th>
+									<th><?php esc_html_e( 'User', 'devdiggers-captcha' ); ?></th>
 								<?php endif; ?>
-								<th><?php esc_html_e( 'Action', 'advanced-captcha' ); ?></th>
-								<th><?php esc_html_e( 'Result', 'advanced-captcha' ); ?></th>
+								<th><?php esc_html_e( 'Action', 'devdiggers-captcha' ); ?></th>
+								<th><?php esc_html_e( 'Result', 'devdiggers-captcha' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
 							<?php foreach ( $log['entries'] as $entry ) : ?>
 								<?php
 								$log_user   = $entry['user'] ? get_userdata( $entry['user'] ) : false;
-								$log_action = 'initialize' === $entry['method'] ? esc_html__( 'Connected', 'advanced-captcha' ) : ( isset( $labels[ $entry['name'] ] ) ? $labels[ $entry['name'] ] : $entry['name'] );
+								$log_action = 'initialize' === $entry['method'] ? esc_html__( 'Connected', 'devdiggers-captcha' ) : ( isset( $labels[ $entry['name'] ] ) ? $labels[ $entry['name'] ] : $entry['name'] );
 								// A known tool the server did not list was switched off at the time.
-								$log_reason = 'not_found' === $entry['reason'] && isset( $labels[ $entry['name'] ] ) ? esc_html__( 'Switched off', 'advanced-captcha' ) : ( isset( $reasons[ $entry['reason'] ] ) ? $reasons[ $entry['reason'] ] : esc_html__( 'Error', 'advanced-captcha' ) );
+								$log_reason = 'not_found' === $entry['reason'] && isset( $labels[ $entry['name'] ] ) ? esc_html__( 'Switched off', 'devdiggers-captcha' ) : ( isset( $reasons[ $entry['reason'] ] ) ? $reasons[ $entry['reason'] ] : esc_html__( 'Error', 'devdiggers-captcha' ) );
 								$log_error  = $entry['error'];
 
 								// Input the tool's schema refused: the assistant sent a wrong or missing value.
 								if ( 'ability_invalid_input' === $entry['code'] ) {
-									$log_reason = esc_html__( 'Wrong input', 'advanced-captcha' );
+									$log_reason = esc_html__( 'Wrong input', 'devdiggers-captcha' );
 									$log_error  = preg_match( '/Reason:\s*(.+)$/s', $log_error, $match ) ? $match[1] : $log_error;
 								}
 
@@ -503,7 +503,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 									<td title="<?php echo esc_attr( wp_date( $date_format . ' ' . get_option( 'time_format' ), $entry['time'] ) ); ?>">
 										<?php
 										/* translators: %s: time since. */
-										echo esc_html( sprintf( __( '%s ago', 'advanced-captcha' ), human_time_diff( $entry['time'] ) ) );
+										echo esc_html( sprintf( __( '%s ago', 'devdiggers-captcha' ), human_time_diff( $entry['time'] ) ) );
 										?>
 									</td>
 									<td><?php echo esc_html( $entry['client'] ? $entry['client'] : '—' ); ?></td>
@@ -514,7 +514,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 									<?php
 									if ( $entry['arguments'] ) {
 										/* translators: %s: input names. */
-										echo ' title="' . esc_attr( sprintf( __( 'Inputs: %s', 'advanced-captcha' ), implode( ', ', $entry['arguments'] ) ) ) . '"';
+										echo ' title="' . esc_attr( sprintf( __( 'Inputs: %s', 'devdiggers-captcha' ), implode( ', ', $entry['arguments'] ) ) ) . '"';
 									}
 									?>
 									>
@@ -524,7 +524,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 										<?php endif; ?>
 									</td>
 									<td>
-										<span class="ddfw-mcp-badge <?php echo $entry['ok'] ? 'is-on' : 'is-error'; ?>"><?php echo esc_html( $entry['ok'] ? __( 'OK', 'advanced-captcha' ) : $log_reason ); ?></span>
+										<span class="ddfw-mcp-badge <?php echo $entry['ok'] ? 'is-on' : 'is-error'; ?>"><?php echo esc_html( $entry['ok'] ? __( 'OK', 'devdiggers-captcha' ) : $log_reason ); ?></span>
 										<span class="ddfw-mcp-muted"><?php echo esc_html( $entry['ms'] . ' ms' ); ?></span>
 										<?php if ( ! $entry['ok'] && $log_error ) : ?>
 											<span class="ddfw-mcp-log-error"><?php echo esc_html( $log_error ); ?></span>
@@ -544,7 +544,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 							echo esc_html(
 								sprintf(
 									/* translators: 1: first row, 2: last row, 3: total. */
-									__( '%1$d–%2$d of %3$s', 'advanced-captcha' ),
+									__( '%1$d–%2$d of %3$s', 'devdiggers-captcha' ),
 									$log_first,
 									$log_first + count( $log['entries'] ) - 1,
 									number_format_i18n( $log['total'] )
@@ -555,11 +555,11 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 						<span class="pagination-links">
 							<?php
 							$log_nav = [
-								[ 1, '«', __( 'First page', 'advanced-captcha' ), $log_filters['page'] > 1 ],
-								[ $log_filters['page'] - 1, '‹', __( 'Previous page', 'advanced-captcha' ), $log_filters['page'] > 1 ],
+								[ 1, '«', __( 'First page', 'devdiggers-captcha' ), $log_filters['page'] > 1 ],
+								[ $log_filters['page'] - 1, '‹', __( 'Previous page', 'devdiggers-captcha' ), $log_filters['page'] > 1 ],
 								null,
-								[ $log_filters['page'] + 1, '›', __( 'Next page', 'advanced-captcha' ), $log_filters['page'] < $log_pages ],
-								[ $log_pages, '»', __( 'Last page', 'advanced-captcha' ), $log_filters['page'] < $log_pages ],
+								[ $log_filters['page'] + 1, '›', __( 'Next page', 'devdiggers-captcha' ), $log_filters['page'] < $log_pages ],
+								[ $log_pages, '»', __( 'Last page', 'devdiggers-captcha' ), $log_filters['page'] < $log_pages ],
 							];
 
 							foreach ( $log_nav as $nav ) :
@@ -569,7 +569,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 										<span class="tablenav-paging-text">
 											<?php
 											/* translators: 1: page, 2: pages. */
-											echo esc_html( sprintf( __( '%1$d of %2$d', 'advanced-captcha' ), $log_filters['page'], $log_pages ) );
+											echo esc_html( sprintf( __( '%1$d of %2$d', 'devdiggers-captcha' ), $log_filters['page'], $log_pages ) );
 											?>
 										</span>
 									</span>
@@ -591,12 +591,12 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 	<!-- Connect: pick the app, then add the server there and allow the sign-in. -->
 	<dialog class="ddfw-mcp-dialog" id="ddfw-mcp-connect" aria-labelledby="ddfw-mcp-connect-title">
 		<div class="ddfw-mcp-dialog-head">
-			<h2 id="ddfw-mcp-connect-title"><?php esc_html_e( 'Connect an AI app', 'advanced-captcha' ); ?></h2>
-			<button type="button" class="ddfw-mcp-close" data-close aria-label="<?php esc_attr_e( 'Close', 'advanced-captcha' ); ?>"><?php echo wp_kses( $svg_small . $x_icon . '</svg>', $svg_tags ); ?></button>
+			<h2 id="ddfw-mcp-connect-title"><?php esc_html_e( 'Connect an AI app', 'devdiggers-captcha' ); ?></h2>
+			<button type="button" class="ddfw-mcp-close" data-close aria-label="<?php esc_attr_e( 'Close', 'devdiggers-captcha' ); ?>"><?php echo wp_kses( $svg_small . $x_icon . '</svg>', $svg_tags ); ?></button>
 		</div>
 
 		<div class="ddfw-mcp-step" data-step="pick">
-			<p class="ddfw-mcp-muted"><?php esc_html_e( 'Which app do you use?', 'advanced-captcha' ); ?></p>
+			<p class="ddfw-mcp-muted"><?php esc_html_e( 'Which app do you use?', 'devdiggers-captcha' ); ?></p>
 			<div class="ddfw-mcp-clients">
 				<?php foreach ( $clients as $client => $app ) : ?>
 					<button type="button" class="ddfw-mcp-client" data-client="<?php echo esc_attr( $client ); ?>">
@@ -613,7 +613,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 		<?php foreach ( $clients as $client => $app ) : ?>
 			<?php $code_id = 'ddfw-mcp-code-' . $client; ?>
 			<div class="ddfw-mcp-step" data-step="<?php echo esc_attr( $client ); ?>" hidden>
-				<button type="button" class="ddfw-mcp-back" data-back><?php esc_html_e( '← All apps', 'advanced-captcha' ); ?></button>
+				<button type="button" class="ddfw-mcp-back" data-back><?php esc_html_e( '← All apps', 'devdiggers-captcha' ); ?></button>
 				<div class="ddfw-mcp-setup-title">
 					<span class="ddfw-mcp-client-icon"><?php echo wp_kses( $brand_svg( $app['brand'] ), $svg_tags ); ?></span>
 					<strong><?php echo esc_html( $app['label'] ); ?></strong>
@@ -623,7 +623,7 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 					<p class="ddfw-mcp-notice">
 						<?php
 						/* translators: %s: app name. */
-						echo esc_html( sprintf( __( '%s connects from its own servers, so it reaches only a site that is online over HTTPS. This site is not, so use an app that runs on your computer, such as Claude Code.', 'advanced-captcha' ), $app['label'] ) );
+						echo esc_html( sprintf( __( '%s connects from its own servers, so it reaches only a site that is online over HTTPS. This site is not, so use an app that runs on your computer, such as Claude Code.', 'devdiggers-captcha' ), $app['label'] ) );
 						?>
 					</p>
 				<?php endif; ?>
@@ -649,20 +649,20 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 					<?php
 					$setup_prompt = sprintf(
 						/* translators: 1: app name, 2: setup snippet. */
-						__( "Add an MCP server named \"devdiggers\" to %1\$s on this computer, using this:\n\n%2\$s\n\nKeep any servers that are already set up. Then tell me how to sign in to it: I will allow the sign-in in my browser myself.", 'advanced-captcha' ),
+						__( "Add an MCP server named \"devdiggers\" to %1\$s on this computer, using this:\n\n%2\$s\n\nKeep any servers that are already set up. Then tell me how to sign in to it: I will allow the sign-in in my browser myself.", 'devdiggers-captcha' ),
 						$app['label'],
 						"```\n" . $app['code'] . "\n```"
 					);
 					?>
 					<div class="ddfw-mcp-prompt">
-						<span><?php esc_html_e( 'Or let an AI agent on this computer do it.', 'advanced-captcha' ); ?></span>
-						<button type="button" class="ddfw-mcp-link" data-copy-text="<?php echo esc_attr( $setup_prompt ); ?>"><?php esc_html_e( 'Copy setup prompt', 'advanced-captcha' ); ?></button>
+						<span><?php esc_html_e( 'Or let an AI agent on this computer do it.', 'devdiggers-captcha' ); ?></span>
+						<button type="button" class="ddfw-mcp-link" data-copy-text="<?php echo esc_attr( $setup_prompt ); ?>"><?php esc_html_e( 'Copy setup prompt', 'devdiggers-captcha' ); ?></button>
 					</div>
 				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
 
-		<p class="ddfw-mcp-fineprint"><?php esc_html_e( 'No password or key to copy: you allow the app on a WordPress page, it gets a token for this server only, and it shows up here once allowed.', 'advanced-captcha' ); ?></p>
+		<p class="ddfw-mcp-fineprint"><?php esc_html_e( 'No password or key to copy: you allow the app on a WordPress page, it gets a token for this server only, and it shows up here once allowed.', 'devdiggers-captcha' ); ?></p>
 	</dialog>
 
 	<!-- Try: a side panel with the tool's inputs and its response. -->
@@ -672,16 +672,16 @@ $copy_button = function ( $attribute, $value ) use ( $svg_small, $copy_icon, $sv
 				<span class="ddfw-mcp-chip" id="ddfw-mcp-try-kind"></span>
 				<h2 id="ddfw-mcp-try-title"></h2>
 			</div>
-			<button type="button" class="ddfw-mcp-close" data-close aria-label="<?php esc_attr_e( 'Close', 'advanced-captcha' ); ?>"><?php echo wp_kses( $svg_small . $x_icon . '</svg>', $svg_tags ); ?></button>
+			<button type="button" class="ddfw-mcp-close" data-close aria-label="<?php esc_attr_e( 'Close', 'devdiggers-captcha' ); ?>"><?php echo wp_kses( $svg_small . $x_icon . '</svg>', $svg_tags ); ?></button>
 		</div>
 		<p class="ddfw-mcp-muted" id="ddfw-mcp-try-description"></p>
 		<form id="ddfw-mcp-run">
 			<div class="ddfw-mcp-inputs" id="ddfw-mcp-inputs"></div>
-			<button type="submit" class="ddfw-button ddfw-button-primary" id="ddfw-mcp-run-button"><?php esc_html_e( 'Run', 'advanced-captcha' ); ?></button>
+			<button type="submit" class="ddfw-button ddfw-button-primary" id="ddfw-mcp-run-button"><?php esc_html_e( 'Run', 'devdiggers-captcha' ); ?></button>
 		</form>
 		<div class="ddfw-mcp-output" hidden>
 			<div class="ddfw-mcp-output-head">
-				<span><?php esc_html_e( 'What the assistant gets', 'advanced-captcha' ); ?></span>
+				<span><?php esc_html_e( 'What the assistant gets', 'devdiggers-captcha' ); ?></span>
 				<span id="ddfw-mcp-output-status"></span>
 			</div>
 			<pre><code id="ddfw-mcp-output"></code></pre>
